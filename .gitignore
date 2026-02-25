@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.pyright/
+build/
+dist/
+*.egg-info/
+
+# Reproducible generated media and run artifacts
+data/fixtures/*.mp4
+data/fixtures/real_*
+data/fixtures/contact_*
+models/*.task
+runs/

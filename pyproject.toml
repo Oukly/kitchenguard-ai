@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kitchenguard-ai"
+version = "0.1.0"
+description = "A recorded-video prototype for reviewable zone-sequence events."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "mediapipe==0.10.35",
+    "numpy>=2.5.1",
+    "opencv-contrib-python==5.0.0.93",
+    "pillow==12.3.0",
+    "structlog>=26.1.0",
+    "torch>=2.13.0",
+    "torchvision>=0.28.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.411",
+    "pytest>=9.1.1",
+    "ruff>=0.16.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kitchenguard"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
