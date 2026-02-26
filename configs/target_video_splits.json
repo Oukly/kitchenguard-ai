@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "split_unit": "whole_video",
+  "videos": [
+    {
+      "filename": "IMG_5659.MOV",
+      "role": "adaptation_train",
+      "sha256": "64ca6959f017e2ecad5bfb71c7910f3fd8251dfadfab23bd8714f491795f3fbc",
+      "width": 1920,
+      "height": 1080,
+      "frames": 412,
+      "duration_s": 13.745,
+      "candidate_frames": 35
+    },
+    {
+      "filename": "IMG_5660.MOV",
+      "role": "adaptation_train",
+      "sha256": "7868d62c669cbc92b1258b1ff9cbfb349bc715550ba9056a6bc26d3dcf293179",
+      "width": 1920,
+      "height": 1080,
+      "frames": 490,
+      "duration_s": 16.348333,
+      "candidate_frames": 35
+    },
+    {
+      "filename": "IMG_5661.MOV",
+      "role": "adaptation_train",
+      "sha256": "cdfa2cd65a0a2790851d5ad9da716bbb67d980ceb91993b7d0f99f8c4b6eff99",
+      "width": 1920,
+      "height": 1080,
+      "frames": 467,
+      "duration_s": 15.578333,
+      "candidate_frames": 35
+    },
+    {
+      "filename": "IMG_5664.MOV",
+      "role": "adaptation_train",
+      "sha256": "0e9e453943295ccf9ef8940c02ce6bd79eeb20b9e01100f4a8a887f5574b4853",
+      "width": 1920,
+      "height": 1080,
+      "frames": 545,
+      "duration_s": 18.1817,
+      "candidate_frames": 35
+    },
+    {
+      "filename": "IMG_5665.MOV",
+      "role": "target_validation",
+      "sha256": "c2be24d587b5834b940405972e92af93ef0e96bd39d368d283a92a103db3cf70",
+      "width": 1920,
+      "height": 1080,
+      "frames": 407,
+      "duration_s": 13.5767,
+      "candidate_frames": 35
+    },
+    {
+      "filename": "IMG_5662.MOV",
+      "role": "staged_held_out",
+      "sha256": "b059043568c40a926f6444a86feeb75b0e4b4d8b328cd35c2614cfe1ca337997",
+      "width": 1920,
+      "height": 1080,
+      "frames": 736,
+      "duration_s": 24.553333,
+      "candidate_frames": 20
+    },
+    {
+      "filename": "IMG_5666.MOV",
+      "role": "showcase",
+      "sha256": "c267e12a09d8804728fafc30a85c410740eb4018e68a1e7b851432d2f5078687",
+      "width": 1920,
+      "height": 1080,
+      "frames": 655,
+      "duration_s": 21.8517,
+      "candidate_frames": 18
+    }
+  ],
+  "blind_test": {
+    "status": "not_recorded",
+    "rule": "Record and hash only after dataset, checkpoint, thresholds, tracker, and ONNX artifacts are frozen."
+  }
+}

@@ -1,18 +1,18 @@
 # KitchenGuard AI
 
-KitchenGuard is a small computer-vision project for reviewing recorded kitchen
-video.
-
-It currently has two demos:
+KitchenGuard is a computer-vision project for reviewing recorded kitchen video.
+It has three paths:
 
 - Track a staged object moving from a source zone to a preparation zone.
 - Track a hand and flag possible overlap with a configured food region.
+- Detect and temporarily track `hand`, `utensil`, and `food_container`.
 
-The second demo uses MediaPipe hand landmarks. It draws a padded outline around
-the hand, compares that outline with a polygon drawn around the food, and waits
-for the overlap to persist before creating a review event.
+The contact demo uses MediaPipe landmarks and a padded outline around the hand.
+It compares that outline with a fixed polygon around the food and waits for the
+overlap to persist before creating a review event.
 
-This is a recorded-video prototype, not a live monitoring system.
+The learned detector is separate from that decision. Its boxes can be drawn on
+the video, but they do not change the existing MediaPipe contact events.
 
 ## Setup
 
@@ -29,22 +29,8 @@ mkdir -p models
 curl -L https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task -o models/hand_landmarker.task
 ```
 
-The contact command checks the model against the SHA-256 and version recorded in
+The contact command checks that file against
 [`models/hand_landmarker.json`](models/hand_landmarker.json).
-
-## Run the basic zone demo
-
-Create the synthetic video:
-
-```text
-uv run python -m kitchenguard.synthetic_fixture --output data/fixtures/demo.mp4
-```
-
-Process it:
-
-```text
-uv run python -m kitchenguard.cli --input data/fixtures/demo.mp4 --zones configs/demo_zones.json --output runs/demo
-```
 
 ## Run the hand–food demo
 
@@ -52,38 +38,52 @@ Use a fixed-camera recording and a config whose dimensions and food polygon
 match that video:
 
 ```text
-uv run python -m kitchenguard.contact_cli --input /path/to/video.mov --config configs/contact_demo.json --model models/hand_landmarker.task --output runs/contact_demo
+uv run python -m kitchenguard.contact_cli \
+  --input /path/to/video.mov \
+  --config configs/contact_demo.json \
+  --model models/hand_landmarker.task \
+  --output runs/contact_demo
 ```
 
-Add `--overwrite` if you intentionally want to replace an existing run.
+Each run writes an annotated video, `events.jsonl`, `run_summary.json`, and
+evidence clips. `review` means the 2D hand outline stayed over the configured
+region long enough. `unclear` means visibility or tracking was lost while a
+possible overlap was still being evaluated.
 
-Each run writes:
+## Run learned detection
+
+After training a checkpoint and exporting its matching manifest:
 
 ```text
-annotated.mp4
-events.jsonl
-run_summary.json
-clips/
+uv run python -m kitchenguard.learned_cli \
+  --input /path/to/video.mov \
+  --model models/kitchenguard_yolo26n.onnx \
+  --manifest models/kitchenguard_yolo26n.json \
+  --tracker bytetrack \
+  --output runs/learned_demo
 ```
 
-`review` means the temporary 2D hand outline overlapped the configured food
-region for at least the configured duration. `unclear` means visibility or
-temporary tracking was lost while a possible overlap was still being evaluated.
+This writes `annotated.mp4`, `detections.jsonl`, `tracks.jsonl`, and
+`run_summary.json`.
+
+To draw the learned objects on the contact demo, add `--object-model`,
+`--object-manifest`, and `--show-object-tracks` to the contact command. The
+contact-event JSON stays unchanged.
 
 ## Current status
 
-The hand–food pipeline has been tested with four fixed-camera recordings:
+The original zone and hand-contact demos are working. The ML extension now has
+dataset acquisition and validation tools, YOLO26 training/export commands,
+PyTorch and ONNX inference, ByteTrack, tracking metrics, parity checks, and a
+small C++ ONNX runner.
 
-- sustained hand overlap produced one `review`;
-- a fork entering while the hand stayed outside produced no event;
-- a detected hand moving near the food produced no event;
-- losing hand visibility during a pending overlap produced one `unclear`.
+Python 3.14, MPS training, ONNX export, Python inference, C++ inference, and
+Python/C++ parity have passed a real smoke gate. The final detector experiments
+have not been run yet: the selected public images and target frames still need
+manual box review. The blind video is intentionally recorded only after the
+dataset, model, threshold, tracker, and ONNX file are frozen.
 
-A separate 1080p showcase combines the fork, an unmonitored perfume prop, and
-direct hand overlap in one take. The perfume and fork captions are demo
-annotations; the project does not detect or classify those objects.
-
-For the code map, pipeline flow, and extension points, see
+The code map and exact experiment commands are in
 [`docs/architecture.md`](docs/architecture.md).
 
 ## Tests
@@ -92,16 +92,21 @@ For the code map, pipeline flow, and extension points, see
 uv run pytest -q
 uv run ruff check .
 uv run pyright
+
+cmake -S cpp -B cpp/build
+cmake --build cpp/build
+ctest --test-dir cpp/build --output-on-failure
 ```
 
-The current suite has 63 tests.
+The current Python suite has 88 tests. The repository is licensed under
+AGPL-3.0-only.
 
-## Important limitation
+## Limits
 
-KitchenGuard only measures overlap in a 2D image. It does not prove physical
-contact, detect contamination, decide whether someone did something wrong, or
-determine whether a hand is bare or gloved. The camera and configured regions
-must stay fixed.
+KitchenGuard measures overlap in a 2D image. It does not prove physical contact,
+detect contamination, decide whether someone did something wrong, or determine
+whether a hand is bare or gloved. The camera and configured regions must stay
+fixed.
 
-This is a demo for generating evidence that a person can review, not an
-automatic safety or compliance decision.
+This is a recorded-video review tool, not an automatic safety or compliance
+decision.

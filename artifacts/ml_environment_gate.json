@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-07-26",
+  "purpose": "Python 3.14 compatibility and real execution gate, not a detector experiment",
+  "environment": {
+    "python": "3.14.6",
+    "macos": "26.5.2",
+    "hardware": "Apple M3 Pro",
+    "ultralytics": "8.4.106",
+    "torch": "2.13.0",
+    "onnx": "1.22.0",
+    "onnxruntime": "1.28.0",
+    "opencv_contrib_python": "5.0.0.93",
+    "mediapipe": "0.10.35",
+    "trackeval": "1.3.0",
+    "lap": "0.5.13"
+  },
+  "checks": {
+    "yolo26n_inference": "passed",
+    "one_epoch_mps_training": "passed",
+    "nms_free_onnx_export_opset_17": "passed",
+    "python_onnx_inference": "passed",
+    "cpp_onnx_inference": "passed",
+    "python_cpp_lossless_fixture_parity": {
+      "status": "passed",
+      "frames": 2,
+      "matched_detections": 168,
+      "minimum_box_iou": 1.0,
+      "maximum_score_difference": 0.0
+    }
+  },
+  "smoke_artifacts": {
+    "temporary_dataset_sha256": "6a61f0a8e01d54e05503b6b5c23362f0f2bd7d37e713e2448dca42113011320e",
+    "pytorch_sha256": "f7c138c48c98350244d2d0afa1f1d46db7349c9add4a0ffa26ec647d789af24a",
+    "onnx_sha256": "ccd1195005ea7873d170bc5fc72820b1865ead5a9ecaf66393fa2e8db16de7bd",
+    "retained_in_git": false
+  },
+  "boundary": "The smoke model used a tiny synthetic dataset and is not a KitchenGuard detector or performance result."
+}

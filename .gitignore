@@ -14,4 +14,14 @@ data/fixtures/*.mp4
 data/fixtures/real_*
 data/fixtures/contact_*
 models/*.task
+models/*.onnx
+models/*.pt
+models/*.torchscript
+data/open_images/
+data/ml_dataset/
+data/annotations/
+artifacts/generated/
+.dvc/cache/
+.deps/
+cpp/build/
 runs/

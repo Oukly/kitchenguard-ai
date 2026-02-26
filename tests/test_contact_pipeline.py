@@ -12,7 +12,9 @@ from kitchenguard.contact_pipeline import (
     run_contact_pipeline,
 )
 from kitchenguard.hand_landmarker import DetectedHand
+from kitchenguard.learned_tracker import ClassAwareCentroidTracker
 from kitchenguard.synthetic_fixture import inspect_video
+from kitchenguard.types import BoundingBox, Detection
 
 
 def write_video(path: Path, *, frame_count: int = 20) -> None:
@@ -91,6 +93,19 @@ class FakeLandmarker:
 
     def close(self) -> None:
         self.closed = True
+
+
+class FakeObjectDetector:
+    def detect(self, frame: np.ndarray) -> list[Detection]:
+        assert frame.shape == (120, 160, 3)
+        return [
+            Detection(
+                BoundingBox(5, 5, 35, 35),
+                label="utensil",
+                confidence=0.8,
+                class_id=1,
+            )
+        ]
 
 
 def run_fake(
@@ -207,3 +222,25 @@ def test_contact_pipeline_preserves_overwrite_safety(tmp_path: Path) -> None:
     result, _fake = run_fake(tmp_path, inside=True, overwrite=True)
     assert result.review_events == 1
     assert len(tuple(result.paths.clips_dir.glob("event_*.mp4"))) == 1
+
+
+def test_learned_overlay_does_not_change_contact_events(tmp_path: Path) -> None:
+    baseline, _fake = run_fake(tmp_path, inside=True, output_name="baseline")
+    input_path = tmp_path / "input.mp4"
+    config_path = tmp_path / "contact.json"
+    with_overlay = run_contact_pipeline(
+        input_path,
+        config_path,
+        None,
+        tmp_path / "overlay",
+        landmarker=FakeLandmarker(inside=True),
+        object_detector=FakeObjectDetector(),
+        object_tracker=ClassAwareCentroidTracker(),
+    )
+
+    assert with_overlay.paths.events_jsonl.read_bytes() == (
+        baseline.paths.events_jsonl.read_bytes()
+    )
+    summary = json.loads(with_overlay.paths.run_summary.read_text(encoding="utf-8"))
+    assert summary["learned_overlay"]["enabled"] is True
+    assert summary["learned_overlay"]["affects_contact_events"] is False

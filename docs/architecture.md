@@ -1,219 +1,438 @@
 # Architecture
 
-This document is the technical map for KitchenGuard. Start with the README if
-you only want to run the demos. Read this when you want to understand the code
-or change how detections become review events.
+This is the technical map for KitchenGuard: what runs, why the pipelines are
+separate, where data and model contracts live, and how to reproduce the ML
+experiments.
 
-## What the system does
+## System boundaries
 
-KitchenGuard processes recorded video and writes:
+KitchenGuard processes recorded video. It does not run a live camera or make an
+automatic compliance decision.
 
-- an annotated MP4;
-- newline-delimited JSON events;
-- a measured run summary; and
-- short MP4/JSON evidence pairs around each event.
+There are three pipelines:
 
-There are two independent pipelines:
+1. An HSV demo that tracks a staged object between configured zones.
+2. A MediaPipe pipeline that measures possible 2D hand overlap with one
+   configured food region.
+3. A learned detector for `hand`, `utensil`, and `food_container`, followed by
+   temporary object tracking.
 
-1. A colored-object pipeline for source-to-preparation movement.
-2. A MediaPipe hand pipeline for possible overlap with one configured food
-   region.
+The third pipeline does not control the second one. Learned detections are
+overlay-only when added to a contact run. This keeps existing contact events
+stable while the learned model is trained and evaluated independently.
 
-They share tracking, evidence buffering, and output preparation, but have
-separate perception and event logic.
-
-## Repository map
+## Code map
 
 ```text
 src/kitchenguard/
-├── cli.py                 source-to-preparation command
-├── pipeline.py            source-to-preparation video loop
-├── detector.py            HSV detector and detector protocol
-├── zones.py               polygon membership
-├── event_engine.py        source-to-preparation state machine
-├── contact_cli.py         hand–food command
-├── contact_pipeline.py    hand–food video loop and annotations
-├── contact_config.py      strict contact configuration
-├── hand_landmarker.py     MediaPipe adapter and model validation
-├── hand_geometry.py       landmarks, proxy mask, overlap, fingertips
-├── contact_engine.py      contact state machine
-├── tracker.py             anonymous centroid tracking
-├── clip_buffer.py         bounded pre/post-event evidence
-├── run_output.py          safe output-path preparation
-└── types.py               shared boxes, points, tracks, and events
+├── cli.py                       HSV zone command
+├── pipeline.py                  HSV video loop
+├── contact_cli.py               MediaPipe contact command
+├── contact_pipeline.py          contact video loop and optional object overlay
+├── hand_landmarker.py           MediaPipe adapter and model validation
+├── hand_geometry.py             landmarks, hand proxy, overlap, fingertips
+├── contact_engine.py            contact timing and uncertainty state machine
+├── learned_cli.py               learned detection and tracking command
+├── learned_pipeline.py          learned recorded-video loop and JSONL outputs
+├── learned_detector.py          PyTorch, ONNX, and COCO-baseline adapters
+├── learned_preprocessing.py     shared NMS-free preprocessing and decoding
+├── learned_tracker.py           class-aware centroid and ByteTrack wrappers
+├── model_manifest.py            immutable deployment and checksum contract
+├── dataset_cli.py               Open Images acquisition and video sampling
+├── ml_dataset.py                mappings, manifests, audit flags, split checks
+├── ml_cli.py                    train, evaluate, and export commands
+├── detection_evaluation.py      three-class detection metrics
+├── tracking_evaluation.py       HOTA, IDF1, switches, fragments, recall
+├── parity_cli.py                order-independent runtime parity check
+├── benchmark_cli.py             Python runtime benchmark
+├── tracker.py                   original anonymous centroid tracker
+├── clip_buffer.py               contact evidence buffering
+├── run_output.py                safe output-path preparation
+└── types.py                     shared immutable records
 
-configs/                   example polygons and thresholds
-models/                    model manifest; task binary is ignored
-tests/                     unit and end-to-end pipeline tests
-runs/                      generated output; ignored by Git
+cpp/
+├── CMakeLists.txt
+├── setup_onnxruntime.sh         pinned archive URL and SHA-256
+├── include/
+├── src/                         C++17 ONNX Runtime video runner
+└── tests/                       preprocessing and decode CTest
+
+configs/ml_phase.yaml            dataset, model, and experiment contract
+configs/target_video_splits.json fixed whole-video split and source hashes
+artifacts/                       committed raw compatibility results
 ```
 
-## Source-to-preparation pipeline
+Images, recordings, datasets, weights, ONNX files, C++ dependencies, and run
+outputs are ignored by Git. Their IDs, splits, provenance, settings, and hashes
+are tracked.
 
-`kitchenguard.cli` calls `pipeline.run_pipeline`.
+## Existing contact path
 
-For each frame:
+For every frame:
 
 ```text
 BGR frame
-  → HSVColorDetector
-  → bounding boxes
-  → CentroidTracker
-  → source/preparation polygon membership
-  → EventEngine
-  → annotations and evidence output
-```
-
-The HSV detector is intentionally simple. It gives the temporal pipeline
-deterministic input and can be replaced behind the `Detector` protocol without
-rewriting tracking or event logic.
-
-## Hand–food pipeline
-
-`kitchenguard.contact_cli` calls `contact_pipeline.run_contact_pipeline`.
-
-For each frame:
-
-```text
-BGR frame
-  → contiguous RGB frame
-  → MediaPipe Hand Landmarker in VIDEO mode
+  → contiguous RGB MediaPipe input
   → 21 normalized landmarks
   → clipped pixel landmarks
-  → padded convex-hull hand proxy
-  → temporary tracking
-  → food overlap and fingertip checks
+  → padded convex-hull hand mask
+  → temporary centroid track
+  → food-region overlap and fingertip membership
   → ContactEventEngine
-  → annotations and evidence output
+  → annotations, JSON event, and evidence clip
 ```
 
-### Landmarks and proxy geometry
-
-`hand_landmarker.py` hides MediaPipe behind a small protocol. Tests inject a fake
-implementation, so the test suite does not download or load the real model.
-
-`hand_geometry.py`:
-
-1. converts normalized points with `round(value * (dimension - 1))`;
-2. rejects invalid or non-finite landmarks;
-3. clips points to the frame;
-4. fills the 21-point convex hull;
-5. dilates it with an elliptical padding kernel; and
-6. keeps the binary mask as the source of truth for area calculations.
-
-Overlap is:
+The hand mask, not its display contour, is the source of truth for overlap:
 
 ```text
 area(hand proxy AND food region) / area(hand proxy)
 ```
 
-Fingertip indices `4`, `8`, `12`, `16`, and `20` count as inside when they are
-on or within the polygon boundary.
+The state machine starts a candidate only with reliable continuity. Persistent
+overlap emits `review`; visibility loss, ambiguous association, track loss, or
+video end during a candidate emits `unclear`. An emitted temporary track is
+consumed so it cannot create duplicate events.
 
-### Temporary tracking
+The MediaPipe task binary is checked against
+`models/hand_landmarker.json` before a run starts.
 
-The proxy bounding box is passed to `CentroidTracker` with the label
-`hand_proxy`. IDs are short-lived and anonymous. MediaPipe handedness may be
-written as a diagnostic label but is never used as identity.
+## Learned model contract
 
-The fixed-camera assumption matters here. Camera movement invalidates both the
-configured polygon and distance-based tracking.
+The deployment taxonomy is fixed:
 
-### Contact state machine
+| ID | Class | Meaning |
+|---:|---|---|
+| 0 | `hand` | Human hand |
+| 1 | `utensil` | Fork, spoon, knife, or kitchen knife |
+| 2 | `food_container` | Plate, bowl, mixing bowl, or serving tray |
 
-`ContactEventEngine` keeps one state per temporary track:
+YOLO26n uses its default one-to-one, end-to-end head throughout training,
+validation, export, Python inference, and C++ inference:
 
-| State | Meaning |
-|---|---|
-| `IDLE` | No active possible overlap |
-| `CANDIDATE` | Reliable overlap is being timed |
-| `REVIEW_EMITTED` | Persistent overlap event written |
-| `UNCLEAR_EMITTED` | Pending overlap ended with uncertainty |
+- input: static `1 × 3 × 640 × 640`, FP32;
+- output: `1 × 300 × 6`;
+- row: `[x1, y1, x2, y2, score, class_id]`;
+- no NMS;
+- opset 17 for ONNX.
 
-A reliable observation enters `CANDIDATE` when overlap meets the configured
-ratio or at least one fingertip is inside the food polygon.
+`ModelManifest` records the classes, input dimensions, RGB/NCHW normalization,
+letterbox padding color, confidence threshold, output shape, license, dataset
+hash, and both PyTorch and ONNX hashes. Python validates the correct hash from
+the model suffix. The C++ runner validates the ONNX hash before creating a
+session.
 
-From `CANDIDATE`:
+Both ONNX runtimes use the same preprocessing:
 
-- continuous overlap for the configured duration emits `review`;
-- an early clean end returns to `IDLE`;
-- lost visibility, ambiguous association, track loss, or video end emits
-  `unclear`.
+1. aspect-preserving resize;
+2. centered padding with `(114, 114, 114)`;
+3. BGR to RGB;
+4. `float32` and `[0,1]`;
+5. HWC to contiguous NCHW;
+6. box mapping back through the recorded scale and padding.
 
-An emitted track is consumed for the remainder of the run to prevent duplicate
-events.
+`parity_cli` matches results by frame, class, and best box IoU rather than
+assuming equally scored detections have the same row order.
 
-## Event and evidence output
+## Dataset design
 
-The contact event shape is:
+Open Images mappings are pinned in `ml_dataset.py` and
+`configs/ml_phase.yaml`. The acquisition code:
 
-```json
-{
-  "event_type": "possible_direct_hand_food_contact",
-  "temporary_hand_track_id": 1,
-  "food_region": "food",
-  "start_time_s": 3.4,
-  "end_time_s": 4.0,
-  "status": "review",
-  "utensil_status": "not_evaluated",
-  "reason": "hand proxy persistently overlapped configured food region"
-}
+- streams official annotation and metadata CSV files;
+- selects a seeded, balanced subset;
+- preserves official train, validation, and test membership;
+- retains CC BY 2.0 attribution listed by Open Images;
+- writes YOLO labels and content hashes;
+- marks every selected image as requiring manual audit.
+
+Hard negatives are selected from bottle, perfume, cosmetics, phone, cup, mug,
+vase, and empty-surface candidates only when the imported annotations contain
+no target box. They still require visual review because a missing annotation
+does not prove that a target object is absent.
+
+Target footage uses whole videos as the split unit:
+
+| Role | Videos | Candidate frames |
+|---|---|---:|
+| Adaptation training | 5659, 5660, 5661, 5664 | 140 total |
+| Target validation | 5665 | 35 |
+| Staged held-out case study | 5662 | 20 |
+| Showcase | 5666 | 18 |
+
+These candidates have already been extracted under the ignored
+`data/ml_dataset/candidates/` directory. Their original video hashes and roles
+are committed in `configs/target_video_splits.json`; the portable timestamps and
+frame hashes are in `artifacts/target_frame_candidates.json`.
+
+`dataset_cli validate` rejects unreadable images, missing or malformed labels,
+invalid boxes, duplicate image content, and one source-video stem appearing in
+more than one split.
+
+## Dataset workflow
+
+Acquire each official Open Images split separately. The full train CSV is large
+and is streamed instead of loaded into memory:
+
+```text
+uv run python -m kitchenguard.dataset_cli open-images \
+  --annotations https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv \
+  --metadata https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv \
+  --split train \
+  --per-class-images 300 \
+  --hard-negative-images 150 \
+  --output data/open_images
 ```
 
-`clip_buffer.py` retains a bounded frame window. When an event is emitted, it
-writes the requested pre-event frames and continues collecting post-event
-frames. The companion JSON records requested and actual intervals and whether
-the clip is complete.
+Use the corresponding validation and test URLs in `configs/ml_phase.yaml` for
+those splits.
 
-`run_output.py` only replaces known generated files when `--overwrite` is used.
-Unrelated files inside the output directory are preserved.
+Before training, manually inspect every imported positive box and hard negative.
+Annotate the target candidates with the same three IDs. Build separate dataset
+roots for:
 
-## Configuration
+- Open Images only;
+- Open Images plus adaptation-training frames.
 
-Contact configuration is validated before output writers open. Important
-settings are:
+Do not put 5662, 5665, or 5666 into training. Run:
 
-- exact frame width and height;
-- one named food polygon;
-- MediaPipe confidence thresholds;
-- hand-proxy padding;
-- tracker distance, missing-frame, and ambiguity limits;
-- overlap ratio and duration;
-- pre/post-event clip duration.
+```text
+uv run python -m kitchenguard.dataset_cli validate \
+  --dataset data/ml_dataset/merged
+```
 
-The input video dimensions must exactly match the config. Polygons use pixel
-coordinates with `x` increasing rightward and `y` downward.
+The manifests begin with `manual_audit_complete: false`. Change that only after
+the review is actually finished.
 
-## Model validation
+## Detector experiments
 
-The ignored `models/hand_landmarker.task` file is checked before every contact
-run. `models/hand_landmarker.json` pins:
+Experiment 0 is the unchanged COCO YOLO26n model. COCO maps fork, knife, spoon,
+and bowl into the KitchenGuard taxonomy, but has no hand or plate class. Those
+are reported as taxonomy gaps:
 
-- the official download URL;
-- expected filename;
-- MediaPipe version; and
-- SHA-256.
+```text
+uv run python -m kitchenguard.ml_cli evaluate \
+  --dataset data/ml_dataset/open_images \
+  --split validation \
+  --coco-baseline \
+  --device mps \
+  --output artifacts/generated/experiment_0.json
+```
 
-A missing, renamed, modified, or version-mismatched model stops the run before
-outputs are written.
+Train public-data and adapted models with the same seed and settings:
 
-## Where to make changes
+```text
+uv run python -m kitchenguard.ml_cli train \
+  --data data/ml_dataset/open_images/dataset.yaml \
+  --model yolo26n.pt \
+  --name experiment_1_public \
+  --output runs/training
 
-- Replace colored-object perception: implement `Detector` in `detector.py`.
-- Change proxy geometry: edit and test `hand_geometry.py`.
-- Change contact timing or uncertainty behavior: edit `contact_engine.py`.
-- Add annotation fields: edit drawing helpers in `contact_pipeline.py`.
-- Change evidence timing or writing: edit `clip_buffer.py`.
-- Add configuration fields: update `contact_config.py`, its serializer, and
-  validation tests together.
+uv run python -m kitchenguard.ml_cli train \
+  --data data/ml_dataset/adapted/dataset.yaml \
+  --model yolo26n.pt \
+  --name experiment_2_adapted \
+  --output runs/training
+```
 
-Run `pytest`, Ruff, and Pyright after changes. Pipeline tests use deterministic
-synthetic video and fake hand landmarks, while real model/video runs remain
-manual acceptance checks.
+Training uses 640-pixel input, MPS, at most 100 epochs, patience 20, seed 2026,
+train-only augmentation, and the NMS-free head. Checkpoint selection uses
+validation data only.
 
-## Boundaries
+After Experiment 1, classify false positives, false negatives, and missed
+intervals. Add at most 300 targeted public images and 40 additional frames from
+the four adaptation videos, audit them, and retrain once. Preserve both dataset
+manifests and both result sets.
 
-The hand pipeline measures 2D overlap with a manually configured region. It does
-not prove physical contact or detect food, utensils, perfume, gloves,
-contamination, wrongdoing, or compliance. Version 1 supports recorded video,
-one food region, and at most one detected hand.
+Select the deployment checkpoint by target-validation macro recall. Within one
+percentage point, prefer lower false positives per minute; if still tied,
+prefer lower p95 inference latency. mAP50 and mAP50–95 remain descriptive.
+
+## Export and recorded-video inference
+
+Freeze the confidence threshold on target validation, then export:
+
+```text
+uv run python -m kitchenguard.ml_cli export \
+  --checkpoint runs/training/experiment_2_adapted/weights/best.pt \
+  --data data/ml_dataset/adapted/dataset.yaml \
+  --dataset-manifest data/ml_dataset/adapted/manifest.json \
+  --model-output models/kitchenguard_yolo26n.onnx \
+  --manifest-output models/kitchenguard_yolo26n.json \
+  --confidence-threshold 0.25
+```
+
+The `0.25` above is an example; use the frozen validation result.
+
+Run learned detection and tracking:
+
+```text
+uv run python -m kitchenguard.learned_cli \
+  --input video.mov \
+  --model models/kitchenguard_yolo26n.onnx \
+  --manifest models/kitchenguard_yolo26n.json \
+  --tracker bytetrack \
+  --output runs/learned_demo
+```
+
+The pipeline writes one detection row and one tracking row per input frame.
+Tracking is class-aware, so identities are never associated across classes.
+
+## Tracking case study
+
+Annotate persistent identities at about 5 FPS in 5662, 5665, and 5666. Ground
+truth uses:
+
+```json
+{"frame_index":0,"tracks":[{"track_id":1,"class_id":0,"box":[10,20,50,80]}]}
+```
+
+Evaluate centroid and ByteTrack outputs generated from the same recorded
+detections:
+
+```text
+uv run python -m kitchenguard.tracking_case_study_cli \
+  --ground-truth data/annotations/IMG_5662_tracks.jsonl \
+  --predictions runs/learned_5662/tracks.jsonl \
+  --output artifacts/generated/tracking_5662.json
+```
+
+The report includes HOTA, IDF1, ID switches, fragmentation, track recall, and
+MOTA, overall and per class. It is explicitly labeled a staged case study, not
+a general MOT benchmark.
+
+ByteTrack should become the default only if it reduces identity errors or
+fragmentation without materially lowering track recall.
+
+## C++ runner and parity
+
+Download the pinned ONNX Runtime 1.28.0 macOS ARM64 archive and build:
+
+```text
+./cpp/setup_onnxruntime.sh
+cmake -S cpp -B cpp/build
+cmake --build cpp/build
+ctest --test-dir cpp/build --output-on-failure
+```
+
+Run normal video inference:
+
+```text
+cpp/build/kg_onnx_runner \
+  --model models/kitchenguard_yolo26n.onnx \
+  --manifest models/kitchenguard_yolo26n.json \
+  --input video.mov \
+  --output runs/cpp_demo
+```
+
+For the planned benchmark:
+
+```text
+cpp/build/kg_onnx_runner \
+  --model models/kitchenguard_yolo26n.onnx \
+  --manifest models/kitchenguard_yolo26n.json \
+  --input benchmark.mov \
+  --output runs/cpp_benchmark \
+  --frames 500 \
+  --warmup-frames 30 \
+  --runs 5
+```
+
+The C++ runner writes an annotated video, detection JSONL, and raw/summary timing
+JSON for decode, preprocessing, inference, postprocessing, detector total, and
+end-to-end latency, plus FPS and peak resident memory.
+
+Compare any two runtime outputs:
+
+```text
+uv run python -m kitchenguard.parity_cli \
+  --reference runs/python_onnx/detections.jsonl \
+  --candidate runs/cpp_demo/detections.jsonl \
+  --output artifacts/generated/python_cpp_parity.json
+```
+
+The default gate is identical classes, score difference at most `1e-4`, and box
+IoU at least `0.99`.
+
+## Runtime benchmarks
+
+Python benchmarking uses the same 500 decoded frames, 30 warm-up frames, and
+five runs:
+
+```text
+uv run python -m kitchenguard.benchmark_cli \
+  --input benchmark.mov \
+  --pt models/kitchenguard_yolo26n.pt \
+  --onnx models/kitchenguard_yolo26n.onnx \
+  --manifest models/kitchenguard_yolo26n.json \
+  --output artifacts/generated/python_benchmarks.json
+```
+
+This runs PyTorch CPU, PyTorch MPS, and Python ONNX Runtime CPU. Combine it with
+the C++ timing JSON; do not claim a speedup or real-time rate until the frozen
+model has been measured.
+
+## Showcase overlay
+
+Add learned labels to a contact run:
+
+```text
+uv run python -m kitchenguard.contact_cli \
+  --input data/fixtures/contact_showcase_5666.mp4 \
+  --config configs/contact_showcase.json \
+  --model models/hand_landmarker.task \
+  --output runs/contact_showcase_learned \
+  --object-model models/kitchenguard_yolo26n.onnx \
+  --object-manifest models/kitchenguard_yolo26n.json \
+  --show-object-tracks
+```
+
+The named acceptance check is: label the hand, fork, and plate/bowl; do not give
+the perfume bottle a KitchenGuard class; keep the existing direct-hand review
+event; and produce no contact event from fork or perfume motion.
+
+The test suite verifies that enabling the overlay leaves contact-event JSON
+unchanged.
+
+## Freeze and blind video
+
+Before recording the blind 20–30 second video, freeze and hash:
+
+- dataset manifest;
+- checkpoint;
+- model head and class map;
+- confidence threshold;
+- tracker configuration;
+- ONNX file;
+- Python and C++ preprocessing.
+
+Record a different fixed-camera setup with one food container, one fork, one
+perfume or cosmetic bottle, direct hand motion, fork-only contact, near motion,
+and perfume contact. Hash the original before inference. Run the frozen Python
+and C++ paths once and publish the results without tuning.
+
+Until that happens, `configs/target_video_splits.json` deliberately records the
+blind test as `not_recorded`.
+
+## Current verified state
+
+`artifacts/ml_environment_gate.json` records the completed compatibility smoke
+gate on Apple M3 Pro:
+
+- Python 3.14 import and inference;
+- one real MPS training epoch;
+- NMS-free opset-17 ONNX export;
+- Python and C++ ONNX inference;
+- exact Python/C++ detection parity on two lossless fixture frames.
+
+That smoke model used a tiny synthetic dataset and is not a trained
+KitchenGuard result. Public-data acquisition, manual auditing, full experiments,
+tracker annotations, final benchmarks, showcase acceptance, and the blind
+recording remain experiment work rather than completed results.
+
+## Claim boundary
+
+The project reports 2D configured-region overlap for human review. It does not
+prove contact, detect food itself, reason about utensil contact, classify bare
+versus gloved hands, detect contamination, establish wrongdoing, or determine
+compliance. Detection and tracking results from these recordings are staged
+case studies, not broad kitchen accuracy claims.

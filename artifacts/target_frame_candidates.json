@@ -1,0 +1,1760 @@
+{
+  "schema_version": 1,
+  "split_unit": "whole_video",
+  "manual_annotation_complete": false,
+  "videos": [
+    {
+      "source_video": "IMG_5659.MOV",
+      "source_video_sha256": "64ca6959f017e2ecad5bfb71c7910f3fd8251dfadfab23bd8714f491795f3fbc",
+      "role": "adaptation_train",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5659_000000.jpg",
+          "sha256": "1ddb8ac4050eb535502f41b1a16781f70a9151c72d5470f8a8aa548e75222901",
+          "difference_hash": "9e667737ffefffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 15,
+          "timestamp_s": 0.50042476,
+          "image": "IMG_5659_000015.jpg",
+          "sha256": "732dfe56ca27628fac9da6e178907624ec067c42dded8565c156e34951318dc3",
+          "difference_hash": "9e66f737ffffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 23,
+          "timestamp_s": 0.76731796,
+          "image": "IMG_5659_000023.jpg",
+          "sha256": "f72a4ac13ee9585b3d2bea88b6814ee33455b8e52cbec0b696707647278a28ba",
+          "difference_hash": "9c667737ffffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 47,
+          "timestamp_s": 1.56799757,
+          "image": "IMG_5659_000047.jpg",
+          "sha256": "c70d22f2bd74f8d1bafcdf831f6a1dabfe0ebfeb2a4f93ebadb2d3f78590dcb6",
+          "difference_hash": "9c667737f7ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 59,
+          "timestamp_s": 1.96833738,
+          "image": "IMG_5659_000059.jpg",
+          "sha256": "f8006c40e6064521828b6f62146c7df3fa159049440ab97add5f24dcfebaa21f",
+          "difference_hash": "9e667535f7ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 71,
+          "timestamp_s": 2.36867718,
+          "image": "IMG_5659_000071.jpg",
+          "sha256": "542e993271adc1bedf5ccb3bd75a2a5475dd7bd3b336a0770fbaae31a2354def",
+          "difference_hash": "c6667535e7ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 90,
+          "timestamp_s": 3.00254854,
+          "image": "IMG_5659_000090.jpg",
+          "sha256": "ca21431d3eebcbe8c27b901d4fb84082aa5c22147114676337361bfa7296d43f",
+          "difference_hash": "46647635e3ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 98,
+          "timestamp_s": 3.26944175,
+          "image": "IMG_5659_000098.jpg",
+          "sha256": "64625521216a408003fefa8d832ed9907e6e865741a435ded3ba80d1ad97b959",
+          "difference_hash": "46747635e7ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 110,
+          "timestamp_s": 3.66978155,
+          "image": "IMG_5659_000110.jpg",
+          "sha256": "048049f7a482e067ba73a095ebd074deb4ed17809e363928f57f1c58d34a5113",
+          "difference_hash": "46747434e3ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 118,
+          "timestamp_s": 3.93667476,
+          "image": "IMG_5659_000118.jpg",
+          "sha256": "d272b883ae51b952d17936215fec9b15df7be1a7fcfd1769976149cc4a030937",
+          "difference_hash": "61717131e1ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 130,
+          "timestamp_s": 4.33701456,
+          "image": "IMG_5659_000130.jpg",
+          "sha256": "fd76b19233f6ba743a833beff362fd6318dbe948f7070a735056f19d4884ecaf",
+          "difference_hash": "677757a7edffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 138,
+          "timestamp_s": 4.60390777,
+          "image": "IMG_5659_000138.jpg",
+          "sha256": "3bada0e17c31fa0cda23c2b33caf3d2657a10166b003fa65d244fd10fc760ef9",
+          "difference_hash": "e77757b6e1ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 146,
+          "timestamp_s": 4.87080097,
+          "image": "IMG_5659_000146.jpg",
+          "sha256": "f1cd4ca7500db34d8a68d3a18acef20e793cec0923e0f883ad0e39d70e653fa7",
+          "difference_hash": "a77757b7f1ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 158,
+          "timestamp_s": 5.27114078,
+          "image": "IMG_5659_000158.jpg",
+          "sha256": "7f09a94e7f9de3cbc695e73f1728a246e256a56e2b7a45517c44b552932f2b22",
+          "difference_hash": "a73717b7f5ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 165,
+          "timestamp_s": 5.50467233,
+          "image": "IMG_5659_000165.jpg",
+          "sha256": "1ffd0db6a59101a726decfbd75b77208a0197f8591e02e80272d31da7fa59124",
+          "difference_hash": "a3373797c4fbffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 181,
+          "timestamp_s": 6.03845874,
+          "image": "IMG_5659_000181.jpg",
+          "sha256": "03fc244b1c1cd93a6e28955add75f63e2e9abab3e3181aadc59883bd53d06d9d",
+          "difference_hash": "e3333797e4fbffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 193,
+          "timestamp_s": 6.43879854,
+          "image": "IMG_5659_000193.jpg",
+          "sha256": "49dfc6722f90d5b8a8d5f8b87158cdec6aa2b7455906f69fdd917e42046b5533",
+          "difference_hash": "e3333797e0fbffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 205,
+          "timestamp_s": 6.83913835,
+          "image": "IMG_5659_000205.jpg",
+          "sha256": "b308733d4f8debeaea34d33a4b8b95fa6696ed615c62085a28529e1d07886a63",
+          "difference_hash": "e3372797c0ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 213,
+          "timestamp_s": 7.10603155,
+          "image": "IMG_5659_000213.jpg",
+          "sha256": "2372a1b2ce5f6f6ca34d34f0bbe9880215e7ea27c09065f410e208e8bd5103ca",
+          "difference_hash": "e7272d9dc8ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 221,
+          "timestamp_s": 7.37292476,
+          "image": "IMG_5659_000221.jpg",
+          "sha256": "0f4d9a9fff68edadc3a7c5dabc89496ed02d11d996aac319da93b18300f9b198",
+          "difference_hash": "c7adad9dc8ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 233,
+          "timestamp_s": 7.77326456,
+          "image": "IMG_5659_000233.jpg",
+          "sha256": "eeb3f8b8442457d7f357fbbec4056b7d8dbd45137a8b7026e8d9082585658c0c",
+          "difference_hash": "cdadad9dd09fff7f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 241,
+          "timestamp_s": 8.04015777,
+          "image": "IMG_5659_000241.jpg",
+          "sha256": "899f49e5688fe330837a01188a04b50f5ce00d8144609e01cdc4f51963adfd64",
+          "difference_hash": "cc8dad9dc0ddff7f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 252,
+          "timestamp_s": 8.40713592,
+          "image": "IMG_5659_000252.jpg",
+          "sha256": "dca46ca108ddf234125544a8a3003519a56fa855ea68d6c9abb0b3e8ee21ebcc",
+          "difference_hash": "cc8cad9dc09dff7f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 268,
+          "timestamp_s": 8.94092233,
+          "image": "IMG_5659_000268.jpg",
+          "sha256": "b9c6c9be94de8f8c21383be04042191a17d887532e77e5959f710a9de503a8ff",
+          "difference_hash": "ce8e8d9dc09dff7f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 288,
+          "timestamp_s": 9.60815534,
+          "image": "IMG_5659_000288.jpg",
+          "sha256": "de6bd0382d82188d4bff7b573b59dc81be5a3c1bfc2d6f09d6ba3e74024abba5",
+          "difference_hash": "8e8cad9dc09dff7f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 300,
+          "timestamp_s": 10.00849515,
+          "image": "IMG_5659_000300.jpg",
+          "sha256": "9a6485283cb60943e52e4d04028524bbfac1f23e8fc8f155ca7e4e3e4747bc55",
+          "difference_hash": "85adad9dc89dffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 308,
+          "timestamp_s": 10.27538835,
+          "image": "IMG_5659_000308.jpg",
+          "sha256": "54dcb6dc713482520b534e0d49686481efc8877c6f9182d38b0d916fe91b415b",
+          "difference_hash": "b3272797c4bbffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 320,
+          "timestamp_s": 10.67572816,
+          "image": "IMG_5659_000320.jpg",
+          "sha256": "023e330d74f9d7e863148f4f47a3999670fe17c7aab83ff91b4b79c46ebb09c5",
+          "difference_hash": "a1735333c2ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 328,
+          "timestamp_s": 10.94262136,
+          "image": "IMG_5659_000328.jpg",
+          "sha256": "d70cfb8aa5cea89e8e580a25d31fcdfc76d72a803f4cc1ada6beac80d97f0b92",
+          "difference_hash": "61735333e2ffffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 351,
+          "timestamp_s": 11.70993932,
+          "image": "IMG_5659_000351.jpg",
+          "sha256": "f1fa4abecdfab960506b1973f72abe5104c5dde86f765e8f2740afb5c227d264",
+          "difference_hash": "63735333e2fbffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 371,
+          "timestamp_s": 12.37717233,
+          "image": "IMG_5659_000371.jpg",
+          "sha256": "6cce7ef98aab02b10ded9c87e97af3926ae4a589905968599297adbcacc865a8",
+          "difference_hash": "e3735333f3f7ffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 379,
+          "timestamp_s": 12.64406553,
+          "image": "IMG_5659_000379.jpg",
+          "sha256": "8c61e468352e3722149c441bd54c7a8a796d553e1933b683bd204dcc20521c1b",
+          "difference_hash": "e8785838f0f5ffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 391,
+          "timestamp_s": 13.04440534,
+          "image": "IMG_5659_000391.jpg",
+          "sha256": "a05405f6b81a9a08ad81b164221e387283895f477172fa2d614d7bfc2dda1c37",
+          "difference_hash": "c27a5a3af1f7ffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 399,
+          "timestamp_s": 13.31129854,
+          "image": "IMG_5659_000399.jpg",
+          "sha256": "771540af532f771a4a95f4dfa3cb0f2bc582aff86365b308b24abfcf51ce2f34",
+          "difference_hash": "4aeafa32f1f7ffff",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 411,
+          "timestamp_s": 13.71163835,
+          "image": "IMG_5659_000411.jpg",
+          "sha256": "3ca627bf1e2e608e32d36d195625878e2764c7830138ef0ce06fa985d49ddbfa",
+          "difference_hash": "c6e6b675f1f7ffff",
+          "requires_manual_annotation": true
+        }
+      ]
+    },
+    {
+      "source_video": "IMG_5660.MOV",
+      "source_video_sha256": "7868d62c669cbc92b1258b1ff9cbfb349bc715550ba9056a6bc26d3dcf293179",
+      "role": "adaptation_train",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5660_000000.jpg",
+          "sha256": "e9146602d104ab5fd0bdb30ec2e70798a1bb86502e18b1e3cf2f5f13c870c940",
+          "difference_hash": "f0c93b38be6f5b6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 14,
+          "timestamp_s": 0.46709524,
+          "image": "IMG_5660_000014.jpg",
+          "sha256": "5f11dd1cd96ae917feb67ebb4a1f1dc16d92f77171998f6169b13a983edddb85",
+          "difference_hash": "f0cb3b38be6f5b6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 65,
+          "timestamp_s": 2.16865646,
+          "image": "IMG_5660_000065.jpg",
+          "sha256": "2e798b142cc8d3b414b6cc695d7af4350813ab443bef62069049e1aca8135d2e",
+          "difference_hash": "f0c93b38bf6f5bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 75,
+          "timestamp_s": 2.50229592,
+          "image": "IMG_5660_000075.jpg",
+          "sha256": "b8ed2b546fd6f429e0ddcce6a48fd4cb8502abdfb4f460434b0da16fb6ac25b6",
+          "difference_hash": "f0c93b38ff6f6db3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 84,
+          "timestamp_s": 2.80257143,
+          "image": "IMG_5660_000084.jpg",
+          "sha256": "31cf97444cd0c1b3acbe1415f2f9e4f1daa59e006f664d300ae80d4fb84f0fe7",
+          "difference_hash": "f0c93b38fdaf6fb7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 94,
+          "timestamp_s": 3.13621088,
+          "image": "IMG_5660_000094.jpg",
+          "sha256": "1032bc6b5b13c5f696e83906beb71e389626e38c03f4c740cb91be598877181f",
+          "difference_hash": "f0c93b38fdaf6dd7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 117,
+          "timestamp_s": 3.90358163,
+          "image": "IMG_5660_000117.jpg",
+          "sha256": "5cc083561d87b578567d2a9233b786c54630589d9a3d63540005220e92d727d6",
+          "difference_hash": "f0c93b38ffaf5dab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 141,
+          "timestamp_s": 4.70431633,
+          "image": "IMG_5660_000141.jpg",
+          "sha256": "72639490e9518de306a8038cdb0fac7c4b77b0728b3ecc81bd2e61104e4b21fc",
+          "difference_hash": "f0c93b38ff6f5db3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 150,
+          "timestamp_s": 5.00459184,
+          "image": "IMG_5660_000150.jpg",
+          "sha256": "d8434a93ae38377fa03a7caffc85c14fa5502a730ab9347056a27f5447c85772",
+          "difference_hash": "f0c93b38bf6f6bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 173,
+          "timestamp_s": 5.77196259,
+          "image": "IMG_5660_000173.jpg",
+          "sha256": "ba1f8dd6a9484fd2bc0627347dd097fb62604623ffec6206a8b17e67b24f4843",
+          "difference_hash": "f0c93b38bf6f5dab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 183,
+          "timestamp_s": 6.10560204,
+          "image": "IMG_5660_000183.jpg",
+          "sha256": "1f9cfd3d5ed1be896052cd1e1ed4e11bdd3122a6b0a0b5148fd4296a45149577",
+          "difference_hash": "f0c93b387f6b5bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 197,
+          "timestamp_s": 6.57269728,
+          "image": "IMG_5660_000197.jpg",
+          "sha256": "5a3896877d4351cdbe1f6ea4a4cf3cb4f2623a89674c089455583c99d6503dfa",
+          "difference_hash": "f0c93b397f6d5bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 211,
+          "timestamp_s": 7.03979252,
+          "image": "IMG_5660_000211.jpg",
+          "sha256": "633fb49c59d11039783017cb58aeb670a5351ce8f824d6a7e4a8c61101811a6a",
+          "difference_hash": "f0c93b3f7c6f5bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 220,
+          "timestamp_s": 7.34006803,
+          "image": "IMG_5660_000220.jpg",
+          "sha256": "ae0240ace00bca6a4f6d43df73e320cc473f597adc7c002b90320842c436e78d",
+          "difference_hash": "f0c93b3f7e6f5bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 230,
+          "timestamp_s": 7.67370748,
+          "image": "IMG_5660_000230.jpg",
+          "sha256": "e9e66ab7ed4dae67f3102f388d31ffdffa6cc109890262c4642cde46b97f5f86",
+          "difference_hash": "f0c93b3fbe6f5dab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 239,
+          "timestamp_s": 7.97398299,
+          "image": "IMG_5660_000239.jpg",
+          "sha256": "2234e2c744d24d007590b970c9c24c75660280ed2d09c15c43f4e94b4cb2bb17",
+          "difference_hash": "f0c93b3fbe6f5b6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 249,
+          "timestamp_s": 8.30762245,
+          "image": "IMG_5660_000249.jpg",
+          "sha256": "337e98ac5bd0ed40803850f8019e6d1448487b4348f7af354b1106356ed3c869",
+          "difference_hash": "f0c93b3ebe6f6bab",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 263,
+          "timestamp_s": 8.77471769,
+          "image": "IMG_5660_000263.jpg",
+          "sha256": "a8d59f189dd162a7bd76641f8eeb17bd39cfaee9c951b1c9bfb5b00ebc9473ea",
+          "difference_hash": "f8c8383cfdbf6f73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 272,
+          "timestamp_s": 9.0749932,
+          "image": "IMG_5660_000272.jpg",
+          "sha256": "fa0f069105a1e6458e9f425d27919ecac8bfe19f2b32cbc2ea8e507f2f05786b",
+          "difference_hash": "f0c83338ffaf5f73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 282,
+          "timestamp_s": 9.40863265,
+          "image": "IMG_5660_000282.jpg",
+          "sha256": "360cdd2986cd92296806991eda04fb6b78852be85cbb410979d89b5cc8a277bc",
+          "difference_hash": "f8c12739fd9fdf73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 291,
+          "timestamp_s": 9.70890816,
+          "image": "IMG_5660_000291.jpg",
+          "sha256": "9e84062e984f2568ca5367cca99dbf59e27d22b0b7c4ac4395a456dd146389f5",
+          "difference_hash": "f8c12f38fc9fdf73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 305,
+          "timestamp_s": 10.1760034,
+          "image": "IMG_5660_000305.jpg",
+          "sha256": "28e8e280f3f8f1b63a3a8b3b1068fa73a811c955eaf5dafdbad3bf16f58b96ef",
+          "difference_hash": "f8c12f38fc5edf53",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 319,
+          "timestamp_s": 10.64309864,
+          "image": "IMG_5660_000319.jpg",
+          "sha256": "bb04ff70bc7785e764b2430b7485216a44a70d65b1083bc5f7f2f74eed0fdf77",
+          "difference_hash": "f8c12f38fc9edff3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 343,
+          "timestamp_s": 11.44383333,
+          "image": "IMG_5660_000343.jpg",
+          "sha256": "889c5d03dc4d1e6d07f07c303d150dce563f207c4ca141909e61a291814f9efa",
+          "difference_hash": "f8c12f38fc6eef73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 352,
+          "timestamp_s": 11.74410884,
+          "image": "IMG_5660_000352.jpg",
+          "sha256": "a3bd30319749050f48904863a965609e3638cd7b2f509c433263ff7ab64a633e",
+          "difference_hash": "f8c02038fd6fdf73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 362,
+          "timestamp_s": 12.0777483,
+          "image": "IMG_5660_000362.jpg",
+          "sha256": "8ea69807cd5cdba8ad0891939a6a1e11bf8103e35002d1f9ce23cef6a6b2dee9",
+          "difference_hash": "f8c8383fbf5fdb6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 371,
+          "timestamp_s": 12.37802381,
+          "image": "IMG_5660_000371.jpg",
+          "sha256": "e5157ca11558e2cb7fe0ecb60911291258341705c68a5d8d3a2aaa31ac5f15ea",
+          "difference_hash": "f0c93b3bff9feb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 380,
+          "timestamp_s": 12.67829932,
+          "image": "IMG_5660_000380.jpg",
+          "sha256": "46540da31aaec9cfe8ec9cdca36ee261000a64dac8863002781118785e922d52",
+          "difference_hash": "f0c93b38bf9feb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 394,
+          "timestamp_s": 13.14539456,
+          "image": "IMG_5660_000394.jpg",
+          "sha256": "cd405d4fc4a4d583bc35bef51aa66a0146a28367ec43eeb9546177a163429a99",
+          "difference_hash": "f0c93b39bf5f6b73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 427,
+          "timestamp_s": 14.24640476,
+          "image": "IMG_5660_000427.jpg",
+          "sha256": "b9839783afe0a8a0fe8fd08d967c10c3bf87cfa1218c740f6bf65a30e81dc9f1",
+          "difference_hash": "f0c93b39bf9feb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 441,
+          "timestamp_s": 14.7135,
+          "image": "IMG_5660_000441.jpg",
+          "sha256": "dd47d6567ec26a072ea195fec11baefec1083760955eae65b2db7412752a7660",
+          "difference_hash": "f0c93b38ffafeb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 451,
+          "timestamp_s": 15.04713946,
+          "image": "IMG_5660_000451.jpg",
+          "sha256": "d78552136d0c670b66171aded280ca8004a73b32647cc7414cf2669306b39320",
+          "difference_hash": "f0c93b38ffafef73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 460,
+          "timestamp_s": 15.34741497,
+          "image": "IMG_5660_000460.jpg",
+          "sha256": "972abd4de1ac932c6d0bf757358c19aa810baa1083ca4a420ca356a2cd750e9e",
+          "difference_hash": "f0c93b38ff9eeb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 474,
+          "timestamp_s": 15.8145102,
+          "image": "IMG_5660_000474.jpg",
+          "sha256": "6efde312b61c7ff570e36a8f62bfaf7e3d2102e6d3a2be79dc2c39463b48e349",
+          "difference_hash": "f0c93b387e5feb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 489,
+          "timestamp_s": 16.31496939,
+          "image": "IMG_5660_000489.jpg",
+          "sha256": "bfc94b65ac022a4304118bb59b56ee1e2dbc552050385d6d07185b69329ba305",
+          "difference_hash": "f0cb3b38fe5deb73",
+          "requires_manual_annotation": true
+        }
+      ]
+    },
+    {
+      "source_video": "IMG_5661.MOV",
+      "source_video_sha256": "cdfa2cd65a0a2790851d5ad9da716bbb67d980ceb91993b7d0f99f8c4b6eff99",
+      "role": "adaptation_train",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5661_000000.jpg",
+          "sha256": "5919ee2144479314e33d13064fe51d914ac8c116f587eb0e739c60d5f3c7126d",
+          "difference_hash": "f08b3338bbadafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 4,
+          "timestamp_s": 0.13344754,
+          "image": "IMG_5661_000004.jpg",
+          "sha256": "2ce901b358530ba197ea713e962507ec2eee68ed2a6733d6730ed787a4ddd3b2",
+          "difference_hash": "f0cb3338bbadafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 22,
+          "timestamp_s": 0.73396146,
+          "image": "IMG_5661_000022.jpg",
+          "sha256": "21d7f263865d94ea62f79d5f9957eea2c749e1c0a0e3b372856a15303430cf72",
+          "difference_hash": "f0cb3338bbbeafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 31,
+          "timestamp_s": 1.03421842,
+          "image": "IMG_5661_000031.jpg",
+          "sha256": "4c7b2bdb0cc83967609334197fd0a1dd466dc85b58a9d328ca427caf9407e2d5",
+          "difference_hash": "f0cb3338bdaeafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 44,
+          "timestamp_s": 1.46792291,
+          "image": "IMG_5661_000044.jpg",
+          "sha256": "9ff6d12b5345072e26e7870814a76a45678b46b160bb4cbcbe4cdc1811dbc417",
+          "difference_hash": "f08b3338bbaeafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 49,
+          "timestamp_s": 1.63473233,
+          "image": "IMG_5661_000049.jpg",
+          "sha256": "6ba895e35aa59b2121c3435a36c9d4ec5617d42e667d3fff5f99e069dd843a4d",
+          "difference_hash": "f0cb3338bdbeafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 129,
+          "timestamp_s": 4.30368308,
+          "image": "IMG_5661_000129.jpg",
+          "sha256": "2faa341a7940334b757955e7fedc896085965cb6eee6af9103f41db11884abd6",
+          "difference_hash": "f0cb33387baeafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 134,
+          "timestamp_s": 4.47049251,
+          "image": "IMG_5661_000134.jpg",
+          "sha256": "ec19d6df3008be6b9cea174b19672d49fbdc6e8f513f5c296522975e62fff4ec",
+          "difference_hash": "f0cb33387badafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 138,
+          "timestamp_s": 4.60394004,
+          "image": "IMG_5661_000138.jpg",
+          "sha256": "2be0ba4b952d5b03d54c066bfa5cd9650e2704a4b0ff583e68c491ee8f48a55e",
+          "difference_hash": "f0cb33387b9ddfd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 147,
+          "timestamp_s": 4.904197,
+          "image": "IMG_5661_000147.jpg",
+          "sha256": "28c062866a177b8849238ff610d9c13c7eb199add631a386d9d9582647e0eec9",
+          "difference_hash": "f0cb33387fad6fd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 152,
+          "timestamp_s": 5.07100642,
+          "image": "IMG_5661_000152.jpg",
+          "sha256": "a035cf17ba9d9cb192eb65972923a539c4281a16d5fad3083db4c55ac915a904",
+          "difference_hash": "f0cb333b7fbf6fd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 156,
+          "timestamp_s": 5.20445396,
+          "image": "IMG_5661_000156.jpg",
+          "sha256": "910175e9d064668af7185f51afc8244f14b6b0868d0dda2b92242c276900de6a",
+          "difference_hash": "f0cb333d7fbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 170,
+          "timestamp_s": 5.67152034,
+          "image": "IMG_5661_000170.jpg",
+          "sha256": "45538db624d2014b7ec42e66e9f1a681b4abaa1822dc5181ce2c7d111e4b16e5",
+          "difference_hash": "f0cb333f7fbf6fd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 192,
+          "timestamp_s": 6.4054818,
+          "image": "IMG_5661_000192.jpg",
+          "sha256": "058de2bd703c742cfa5f4027f909332e435c775448dd8adfb21d9e125ade2006",
+          "difference_hash": "f0cb323d7fbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 197,
+          "timestamp_s": 6.57229122,
+          "image": "IMG_5661_000197.jpg",
+          "sha256": "2698219052f49c2986bf9793925e2e50819974ef106bd939c6cb0ac3099675db",
+          "difference_hash": "f08b333a7fbeafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 206,
+          "timestamp_s": 6.87254818,
+          "image": "IMG_5661_000206.jpg",
+          "sha256": "dff18cf9cef55e824599eef52227e79b0b280a0f077fce03174067d390d95f28",
+          "difference_hash": "f0cb33387fbdafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 210,
+          "timestamp_s": 7.00599572,
+          "image": "IMG_5661_000210.jpg",
+          "sha256": "916811c060e1107bd353769a7240605d4249c1c64477bd17920c3e018d06a537",
+          "difference_hash": "f0cb33387dbdafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 219,
+          "timestamp_s": 7.30625268,
+          "image": "IMG_5661_000219.jpg",
+          "sha256": "73c96b99b60892b2b03e17ba275de0b0766214e3951133daf0102c17d1889bb1",
+          "difference_hash": "f08b33387dbdafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 246,
+          "timestamp_s": 8.20702355,
+          "image": "IMG_5661_000246.jpg",
+          "sha256": "545fb2bbeeff9a8c74e9d270d24944806f3f115ce97f69f1d089868582eba93a",
+          "difference_hash": "f0cb333c7fbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 273,
+          "timestamp_s": 9.10779443,
+          "image": "IMG_5661_000273.jpg",
+          "sha256": "42eb629366341791fa32616f2a016ed23628caf23da46c5a306b7279e72ba7e3",
+          "difference_hash": "f0cb333cbfbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 282,
+          "timestamp_s": 9.40805139,
+          "image": "IMG_5661_000282.jpg",
+          "sha256": "6a610ef7d7d7ade23d1dda9af40e74445d2943fe51d8e6656d6f6f2507c43ac6",
+          "difference_hash": "f0cb333abfbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 313,
+          "timestamp_s": 10.44226981,
+          "image": "IMG_5661_000313.jpg",
+          "sha256": "f0174c5737c2890df55ee10c5547fc2fd89cd39f95c7a5fc3b59b157c6fec64e",
+          "difference_hash": "f0cb333e7fbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 318,
+          "timestamp_s": 10.60907923,
+          "image": "IMG_5661_000318.jpg",
+          "sha256": "b4b87ce3cdebf6d6aaa88ca09c1337447d105fd83c2f9604e1501ef96fc1f321",
+          "difference_hash": "f0cb3b3fbfbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 327,
+          "timestamp_s": 10.90933619,
+          "image": "IMG_5661_000327.jpg",
+          "sha256": "c0f0223ea2fabb5390457a026f0897aba7f94db09b18030aa5cbc0c249f9903c",
+          "difference_hash": "f0cb333fdfdfdbd7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 331,
+          "timestamp_s": 11.04278373,
+          "image": "IMG_5661_000331.jpg",
+          "sha256": "694b08e9a5933404e27a5bedf0a434e172bfbf7be95e987342bfbe5708035288",
+          "difference_hash": "f0cb333fdf5fdbd7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 336,
+          "timestamp_s": 11.20959315,
+          "image": "IMG_5661_000336.jpg",
+          "sha256": "1661b37b87d4db5dcd7ac3a75c827788e145fa21880433e2818129b26ccb23e5",
+          "difference_hash": "f0cb3339bfdfafd7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 345,
+          "timestamp_s": 11.50985011,
+          "image": "IMG_5661_000345.jpg",
+          "sha256": "cdd2d7b4b6568caff04abb984d01097bc89556e73bc3194cb242994e83cf03e6",
+          "difference_hash": "f0cb33387fbfafd7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 349,
+          "timestamp_s": 11.64329764,
+          "image": "IMG_5661_000349.jpg",
+          "sha256": "d975cb719fd10657c05540a1dcf28ad9b8b2949682fae9a1ac4425b35bc3d4f1",
+          "difference_hash": "f0cb33387fbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 353,
+          "timestamp_s": 11.77674518,
+          "image": "IMG_5661_000353.jpg",
+          "sha256": "0af1d3a01a31954111ca51ce107055163be2a8eabf17b002e22e48f56040f297",
+          "difference_hash": "f0cb33397fbfafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 407,
+          "timestamp_s": 13.57828694,
+          "image": "IMG_5661_000407.jpg",
+          "sha256": "dc8243f9f962d28b93bc7de38937918491455a80e43636929433adecd0ccfdca",
+          "difference_hash": "f0cb333c7ebdafd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 412,
+          "timestamp_s": 13.74509636,
+          "image": "IMG_5661_000412.jpg",
+          "sha256": "d3de04b4e49cd61962f43966e25257ff0f8d9b669d11aefa8138c2e4b1d5de34",
+          "difference_hash": "f0cb33387ead9fd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 416,
+          "timestamp_s": 13.8785439,
+          "image": "IMG_5661_000416.jpg",
+          "sha256": "7131326470ccd1af30b5f474aaf7f4ab83d040fde4278685bb0c3d43216a4f89",
+          "difference_hash": "f08b3338fe9f9fd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 430,
+          "timestamp_s": 14.34561028,
+          "image": "IMG_5661_000430.jpg",
+          "sha256": "576ebf7a47c8add34af6f1f06b08aac8e4d3f4017e74b22741c65c71a45b27c5",
+          "difference_hash": "f08b3338fd5fdf53",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 434,
+          "timestamp_s": 14.47905782,
+          "image": "IMG_5661_000434.jpg",
+          "sha256": "6c2383fcf2b79fa0f50f1192ada0d6fec30090b2b55d357e4f58118045ada5fd",
+          "difference_hash": "f0cb3338fd5fdfd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 466,
+          "timestamp_s": 15.54663812,
+          "image": "IMG_5661_000466.jpg",
+          "sha256": "fc2e234e02fb7ac48b1195c8595c10921c5635e5772bfbca378906a55a0e67a2",
+          "difference_hash": "f0cb3378fd5fefd7",
+          "requires_manual_annotation": true
+        }
+      ]
+    },
+    {
+      "source_video": "IMG_5662.MOV",
+      "source_video_sha256": "b059043568c40a926f6444a86feeb75b0e4b4d8b328cd35c2614cfe1ca337997",
+      "role": "staged_held_out",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5662_000000.jpg",
+          "sha256": "daf4fad575aed8c3cc0d7795b222d91baf5aa630eb3de248427c05b10922ad2a",
+          "difference_hash": "f08b33787abdaed3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 30,
+          "timestamp_s": 1.00088315,
+          "image": "IMG_5662_000030.jpg",
+          "sha256": "a33c11726acabd793dfb5295f095ba130e48e2a06b786cb20bae477a88265767",
+          "difference_hash": "f08b33787abb76d6",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 37,
+          "timestamp_s": 1.23442255,
+          "image": "IMG_5662_000037.jpg",
+          "sha256": "a6bce78015e9b8495db9b97b77bfd2cc8b6bd0291f14ef406e251bdc208e4ffd",
+          "difference_hash": "f08b33387dbd6ed2",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 86,
+          "timestamp_s": 2.86919837,
+          "image": "IMG_5662_000086.jpg",
+          "sha256": "7db845525cd53ae6f2a2b1ae81b9e678c71de1b4a19aae18d1e4e538a03bfab5",
+          "difference_hash": "f0cb3338fdab6ed3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 117,
+          "timestamp_s": 3.90344429,
+          "image": "IMG_5662_000117.jpg",
+          "sha256": "ada3bdb96498500d5167365d1117c9460602a411f92f0a15022b75bb37f9cf09",
+          "difference_hash": "f0cb3378fdbbadd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 154,
+          "timestamp_s": 5.13786685,
+          "image": "IMG_5662_000154.jpg",
+          "sha256": "717bae55468883572e9a034f418449a1bf397687f1d52047eb9bbb81c0671ebc",
+          "difference_hash": "f08b33397bb86dd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 166,
+          "timestamp_s": 5.53822011,
+          "image": "IMG_5662_000166.jpg",
+          "sha256": "6c2204b2a5d178666e5928ff776c31f17282f86d88e33927cdb38fa5f769a752",
+          "difference_hash": "f0cb333b79ac6ab3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 172,
+          "timestamp_s": 5.73839674,
+          "image": "IMG_5662_000172.jpg",
+          "sha256": "cf7852890abf409835b5dca893895570442255b08759e5bcc49283f2802023e7",
+          "difference_hash": "f0cb333b79ac6dd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 185,
+          "timestamp_s": 6.17211277,
+          "image": "IMG_5662_000185.jpg",
+          "sha256": "661f4c35a4505c3529c0fe399d9fdcf8ec634001cd0bbc836c35c98784af55fa",
+          "difference_hash": "f0cb333b7cb66dd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 191,
+          "timestamp_s": 6.3722894,
+          "image": "IMG_5662_000191.jpg",
+          "sha256": "fa52d14bb9815e8360648ff1d62a42a491f5329a37d98b3607ff02773550540b",
+          "difference_hash": "f08b333b7dbaadd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 277,
+          "timestamp_s": 9.24148777,
+          "image": "IMG_5662_000277.jpg",
+          "sha256": "dbf7f2f630f15b277a940c3bd7616f3f5d2851cf9353fd79a2e504ceeb1dd6b3",
+          "difference_hash": "f08a33797eaa6bd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 333,
+          "timestamp_s": 11.10980299,
+          "image": "IMG_5662_000333.jpg",
+          "sha256": "6fec0904522a64af1a95f7d7dfab49f52ccdd990eb8714bb1b22f404248fee60",
+          "difference_hash": "f08b333b7dae6bd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 339,
+          "timestamp_s": 11.30997962,
+          "image": "IMG_5662_000339.jpg",
+          "sha256": "af750a5b832ea65672d6eaf07376a8407942fe3a19a1b74593394a6fff5d0432",
+          "difference_hash": "f08b33797daaabd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 352,
+          "timestamp_s": 11.74369565,
+          "image": "IMG_5662_000352.jpg",
+          "sha256": "dbac5dc345220d4e75a094e28f6de318498380f9c28c64b6e114dd43d0f59c7a",
+          "difference_hash": "f0ca33397eaaadd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 623,
+          "timestamp_s": 20.78500679,
+          "image": "IMG_5662_000623.jpg",
+          "sha256": "c196c3f595af517435f20d998406ba6a0154ad447856e806fe0878624fd3343c",
+          "difference_hash": "f08b333bb9daadd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 679,
+          "timestamp_s": 22.65332201,
+          "image": "IMG_5662_000679.jpg",
+          "sha256": "b2a34f6d4462b4d0c1a1a88b3628c4367ea5db9c8f6fdd558a981b3b84ad22cd",
+          "difference_hash": "f0cb33387dbab5d3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 691,
+          "timestamp_s": 23.05367527,
+          "image": "IMG_5662_000691.jpg",
+          "sha256": "0a7f3bba293326e8fc6d8b461c3aa58d2ba43ce8bcd5a5f444a16013e0f164c4",
+          "difference_hash": "f08b33387daa6dd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 697,
+          "timestamp_s": 23.2538519,
+          "image": "IMG_5662_000697.jpg",
+          "sha256": "82838ba1a90d2fdab92a8a1bebd805fc20fab08daf74408a1299f8ba231ac5fd",
+          "difference_hash": "f0cb3338fd5e5dd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 704,
+          "timestamp_s": 23.4873913,
+          "image": "IMG_5662_000704.jpg",
+          "sha256": "47b29edf064d3a819e8e1c2d30afa58e49da59803f0e05768974ff2d743108e8",
+          "difference_hash": "f08b3338fc5d5bd3",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 722,
+          "timestamp_s": 24.0879212,
+          "image": "IMG_5662_000722.jpg",
+          "sha256": "32fa6a4966eaae6e359d7f11ad0155a760e980f5a2de8f42afad73f420660655",
+          "difference_hash": "f0cb3338fd9e5bcb",
+          "requires_manual_annotation": true
+        }
+      ]
+    },
+    {
+      "source_video": "IMG_5664.MOV",
+      "source_video_sha256": "0e9e453943295ccf9ef8940c02ce6bd79eeb20b9e01100f4a8a887f5574b4853",
+      "role": "adaptation_train",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5664_000000.jpg",
+          "sha256": "680b11c4b816c6b9c5d1ff2d64060498a898600e42de1967ea1cc366b34a2050",
+          "difference_hash": "f0cb3338bc5dba6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 10,
+          "timestamp_s": 0.33360856,
+          "image": "IMG_5664_000010.jpg",
+          "sha256": "9d25c39bfe9bab93f346a5f409fd10150a0786ef2cfc80ac2e4cc11959654e79",
+          "difference_hash": "f0cb33387addba6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 26,
+          "timestamp_s": 0.86738226,
+          "image": "IMG_5664_000026.jpg",
+          "sha256": "42f6ef0c9b6569269a722ed2da3429f30e051f63bdb27e0f5615cb95995efbb0",
+          "difference_hash": "f0cb333875dbba6a",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 88,
+          "timestamp_s": 2.93575535,
+          "image": "IMG_5664_000088.jpg",
+          "sha256": "96b8b067ad39e7534726754e2c852c2f92900429dabec92ca85677dcfcdfe46c",
+          "difference_hash": "f0cb333876dbba5b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 146,
+          "timestamp_s": 4.87068502,
+          "image": "IMG_5664_000146.jpg",
+          "sha256": "4a9c446cba589625e56132d5f1be2e6ed82fdb0c5b66fb0cb949d4d27f95ffd3",
+          "difference_hash": "f0cb33385d5bba5b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 167,
+          "timestamp_s": 5.571263,
+          "image": "IMG_5664_000167.jpg",
+          "sha256": "d09076a2c69e795c3c070257d9033295e1bca1aec700fff9ec312ae4fbd7b967",
+          "difference_hash": "f0cb33395f9b3999",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 177,
+          "timestamp_s": 5.90487156,
+          "image": "IMG_5664_000177.jpg",
+          "sha256": "3a515a314b779b91dc32ae418c5d28ea5efd906bca13cdb6674d8872f97a8c10",
+          "difference_hash": "f0cb333b5e573859",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 188,
+          "timestamp_s": 6.27184098,
+          "image": "IMG_5664_000188.jpg",
+          "sha256": "d1017cfe7d8e0f9e25028e3f77813729530f755405d1f021448ad3a0df470d08",
+          "difference_hash": "f0cb33375e9f3859",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 193,
+          "timestamp_s": 6.43864526,
+          "image": "IMG_5664_000193.jpg",
+          "sha256": "8c023400995ee8558f7b33107b9b2cd2c649ef626606fce0b16a80767cf20c98",
+          "difference_hash": "f08b333fbcae6251",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 198,
+          "timestamp_s": 6.60544954,
+          "image": "IMG_5664_000198.jpg",
+          "sha256": "1b03dd8d5edefa5c98e464599aefd036b81acafe0756c80b18f88767d44c5abe",
+          "difference_hash": "f08b333fbc9e326b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 209,
+          "timestamp_s": 6.97241896,
+          "image": "IMG_5664_000209.jpg",
+          "sha256": "eb34d964b758a3e6c558ef53bce7a41f93349d16310b2865dbd533c60b1a2bb4",
+          "difference_hash": "f08b333cb8dc63b5",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 214,
+          "timestamp_s": 7.13922324,
+          "image": "IMG_5664_000214.jpg",
+          "sha256": "b97fda41aef2c75e789d51cece024cd3aced9435da7b07c1e18486ba13b0495c",
+          "difference_hash": "f08b333af2bdb359",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 219,
+          "timestamp_s": 7.30602752,
+          "image": "IMG_5664_000219.jpg",
+          "sha256": "155f125bd54f35e1dc59e96e11131e21de795c6d1674742ad4cffbe3efc304f0",
+          "difference_hash": "f08b333af2f95b4d",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 224,
+          "timestamp_s": 7.4728318,
+          "image": "IMG_5664_000224.jpg",
+          "sha256": "df48c747ed18debecfe2e5accae81dce49969cccc5168be82fa9c47ee132b036",
+          "difference_hash": "f08b333862b95ea7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 230,
+          "timestamp_s": 7.67299694,
+          "image": "IMG_5664_000230.jpg",
+          "sha256": "7eeaecfc3eaa628d7fe68fad77d898ffc6a1f39ef85f3d83464e0c12b005de76",
+          "difference_hash": "f08b3378e47b4ea6",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 240,
+          "timestamp_s": 8.0066055,
+          "image": "IMG_5664_000240.jpg",
+          "sha256": "166b9a5258cc96af0a17aada043e4779f1686b778d891e7532a9c49cbfc6280b",
+          "difference_hash": "f08b3371e5721c8b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 256,
+          "timestamp_s": 8.5403792,
+          "image": "IMG_5664_000256.jpg",
+          "sha256": "9f5f0079721c8ef71ec3c987f5e9b129d413c20cde5943a1c92ea890b99972bb",
+          "difference_hash": "f08b3378c9f68c85",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 261,
+          "timestamp_s": 8.70718349,
+          "image": "IMG_5664_000261.jpg",
+          "sha256": "5eb7be8a4fc4cfb680b79e2950f3b2db6726a1d4374b9fa41b861ca32f26a8c5",
+          "difference_hash": "f08b33f9f9e68c85",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 287,
+          "timestamp_s": 9.57456575,
+          "image": "IMG_5664_000287.jpg",
+          "sha256": "302320dd18177800b0aff030d028c06187695417e0bf71ad3264e21eb532d413",
+          "difference_hash": "f08b33f8c9e68c47",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 298,
+          "timestamp_s": 9.94153517,
+          "image": "IMG_5664_000298.jpg",
+          "sha256": "b61dd39aeb31968cbe3b9fbc15cd19fbb16b594fbe2009ac8e93e1e813f676d6",
+          "difference_hash": "f08b3371d1ec8887",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 355,
+          "timestamp_s": 11.84310398,
+          "image": "IMG_5664_000355.jpg",
+          "sha256": "cb9abfe3296ce2a0c8cf9e4a79dd6808ad30cf55bc4d01992941adad7e012aaa",
+          "difference_hash": "f08b3370f5e68c47",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 360,
+          "timestamp_s": 12.00990826,
+          "image": "IMG_5664_000360.jpg",
+          "sha256": "d6f17a0ab6bc6f11d01418198529683c5fa8141f863e0c574ee44d1b27a2c7dc",
+          "difference_hash": "f08b3370fc768c87",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 366,
+          "timestamp_s": 12.21007339,
+          "image": "IMG_5664_000366.jpg",
+          "sha256": "611d081cb0b8703f6e3816600b64e627728d84e71eee8caca961815b94c3ff71",
+          "difference_hash": "f08b3378fa730e87",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 371,
+          "timestamp_s": 12.37687768,
+          "image": "IMG_5664_000371.jpg",
+          "sha256": "f06da9f235a9d4dd18c2bf383fb7a0478d3ca705e86b10114ee90410ece0380e",
+          "difference_hash": "f08b33387d790b85",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 376,
+          "timestamp_s": 12.54368196,
+          "image": "IMG_5664_000376.jpg",
+          "sha256": "af16e44a3f7add644a0a4849b21a8de94c0b4abc7b894f640bd6dead32fc8d7c",
+          "difference_hash": "f08b333cb29c1387",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 387,
+          "timestamp_s": 12.91065138,
+          "image": "IMG_5664_000387.jpg",
+          "sha256": "dbfea019792aa6606033833ea101c36fa6386c4a0f1444a39436d47f0f3df19f",
+          "difference_hash": "f08b333bb6b39a4b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 392,
+          "timestamp_s": 13.07745566,
+          "image": "IMG_5664_000392.jpg",
+          "sha256": "ef9bdb96dd0157467984fdfee9466cc5c8fdd79faf3bfafd13448a0df56e5c50",
+          "difference_hash": "f0cb33397bb92e2b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 397,
+          "timestamp_s": 13.24425994,
+          "image": "IMG_5664_000397.jpg",
+          "sha256": "b35fbc8da1794e693a9d63e6cc5cb7d78a14684b449c7f8cf4463fe877814596",
+          "difference_hash": "f0cb3338bcddba56",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 402,
+          "timestamp_s": 13.41106422,
+          "image": "IMG_5664_000402.jpg",
+          "sha256": "aba8aa8b4bb6a1ec938786c514a6416f2a115f606ffe6e809900106a68f07ee3",
+          "difference_hash": "f0cb3338dedf3d97",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 408,
+          "timestamp_s": 13.61122936,
+          "image": "IMG_5664_000408.jpg",
+          "sha256": "f410e879a29bfdf2ba4ff6920a49dcab30f22fcc22bb7bb19bda21c138a22c09",
+          "difference_hash": "f0cb33387d7d3e9e",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 418,
+          "timestamp_s": 13.94483792,
+          "image": "IMG_5664_000418.jpg",
+          "sha256": "79624ed6a0fd8b99be05d5564849bc33a76a2cff9a4f1b9daed91c737e7e89bf",
+          "difference_hash": "f0cb3338bddf7bdc",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 423,
+          "timestamp_s": 14.1116422,
+          "image": "IMG_5664_000423.jpg",
+          "sha256": "8a8bb6ab54a80af97e8306d949b8e21ef830b5d30a27c67819b4c83fed440cd4",
+          "difference_hash": "f0cb3338bdafdb6c",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 428,
+          "timestamp_s": 14.27844648,
+          "image": "IMG_5664_000428.jpg",
+          "sha256": "582aa206d186772f54ecfa0b3e08709cd91fecd0cdcebdf7a70c458e5db2986f",
+          "difference_hash": "f0cb3338bdafeb75",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 491,
+          "timestamp_s": 16.38018043,
+          "image": "IMG_5664_000491.jpg",
+          "sha256": "8b07b6d3d3e7248d29bd640edec3c91e5ff0ee70da4e4f656aa9e1bd392a6493",
+          "difference_hash": "f0cb3338bdeedb73",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 538,
+          "timestamp_s": 17.94814067,
+          "image": "IMG_5664_000538.jpg",
+          "sha256": "bda1beb7a4a2cdcc85e6ee45468a2ce28adc669c44bc4f21650aaa150a75b138",
+          "difference_hash": "f0cb33387bed7bf5",
+          "requires_manual_annotation": true
+        }
+      ]
+    },
+    {
+      "source_video": "IMG_5665.MOV",
+      "source_video_sha256": "c2be24d587b5834b940405972e92af93ef0e96bd39d368d283a92a103db3cf70",
+      "role": "target_validation",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5665_000000.jpg",
+          "sha256": "ee439c04866b7d5b94c43424096bd698ba8852b511bf5b79e593fa51e0300603",
+          "difference_hash": "f0cb3338bb9d9b55",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 50,
+          "timestamp_s": 1.66809992,
+          "image": "IMG_5665_000050.jpg",
+          "sha256": "642ee186436d133e1e0f5ac09686a0d785c089223624ba67a0e7cb13aed0f582",
+          "difference_hash": "f0cb3338bdae9d55",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 54,
+          "timestamp_s": 1.80154791,
+          "image": "IMG_5665_000054.jpg",
+          "sha256": "f6912563b44c7bcce6b4246ab20a0537fabdf159981f260e6955acec80ac6aba",
+          "difference_hash": "f0cb3338bdd6ad96",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 58,
+          "timestamp_s": 1.9349959,
+          "image": "IMG_5665_000058.jpg",
+          "sha256": "4e713a2e84b092e47021d7a03f6af076c71c371cb37eb65b652aaa38bebe93bf",
+          "difference_hash": "f0cb3338de5b2d97",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 66,
+          "timestamp_s": 2.20189189,
+          "image": "IMG_5665_000066.jpg",
+          "sha256": "18bbe67bae5b8cd614b098a64c2a81b58f0392e097b7b6b409ca620128b30690",
+          "difference_hash": "f0cb3338ded79e57",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 70,
+          "timestamp_s": 2.33533989,
+          "image": "IMG_5665_000070.jpg",
+          "sha256": "3315b465f35d6a2e03b46a31a3f3534914258cdbdca48e69ae62e3ff3f25065a",
+          "difference_hash": "f0cb3338beaf9e4f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 89,
+          "timestamp_s": 2.96921785,
+          "image": "IMG_5665_000089.jpg",
+          "sha256": "03fec5a91e56aa7b42f07e996ba9cb9991e74e5dcd15bafa3b20e4a5b04d0a42",
+          "difference_hash": "f0cb3338deaf5f4f",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 109,
+          "timestamp_s": 3.63645782,
+          "image": "IMG_5665_000109.jpg",
+          "sha256": "691ffc45773db6e5926e85f95bbe696b96388d7c62ece71fba4dd3d3825305e4",
+          "difference_hash": "f0cb33387a5dbb5b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 121,
+          "timestamp_s": 4.0368018,
+          "image": "IMG_5665_000121.jpg",
+          "sha256": "07536553002aee7bc9d3e72d18371df63dcbcdc14dd8daa3c6c432b3b3b280a9",
+          "difference_hash": "f0cb33387a9d3b5d",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 136,
+          "timestamp_s": 4.53723178,
+          "image": "IMG_5665_000136.jpg",
+          "sha256": "e57f7af36912b9948a5fe4b70b06609a6bf634a87fd17243bd9f6fe50a355d75",
+          "difference_hash": "f0cb33387daf3b6b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 148,
+          "timestamp_s": 4.93757576,
+          "image": "IMG_5665_000148.jpg",
+          "sha256": "e6a505b24c597c52ed48d21e6095fb656e96927b9d73b557689ab5bcbba50526",
+          "difference_hash": "f0cb3338bd9fbb67",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 152,
+          "timestamp_s": 5.07102375,
+          "image": "IMG_5665_000152.jpg",
+          "sha256": "b6c4dc16e6d4eaa4b212ffb4af7f49f568d07f65fb9247153660feff37047082",
+          "difference_hash": "f0cb3338bd9ddb97",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 160,
+          "timestamp_s": 5.33791974,
+          "image": "IMG_5665_000160.jpg",
+          "sha256": "e48a2b73894d8a267d5f411a9970662d5bbb5dd7a449f55f5e65160466972217",
+          "difference_hash": "f08b3338bc9bb78b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 171,
+          "timestamp_s": 5.70490172,
+          "image": "IMG_5665_000171.jpg",
+          "sha256": "8a6fd1000ca060a0a7d4970fd80a41dc7033e67fccfea9823270a635ef60fa31",
+          "difference_hash": "f08b3338a98f9f83",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 175,
+          "timestamp_s": 5.83834971,
+          "image": "IMG_5665_000175.jpg",
+          "sha256": "c44a1310e767497b02ad2fbefd62e7e3192a0b70ca5a4b79d4245c0dde81997d",
+          "difference_hash": "f08b3338989e1f83",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 179,
+          "timestamp_s": 5.97179771,
+          "image": "IMG_5665_000179.jpg",
+          "sha256": "fbe9bacc65eaec5e55a2c0652bbaf2875a281e556147b2117745dc5dffa67d2a",
+          "difference_hash": "f08b3338979c1f81",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 187,
+          "timestamp_s": 6.23869369,
+          "image": "IMG_5665_000187.jpg",
+          "sha256": "8b5b4a36d6c1ba6983924864ae5ff14d5e10da37618f3cf645bbdd2c231d0c53",
+          "difference_hash": "f08b33307c7d0781",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 191,
+          "timestamp_s": 6.37214169,
+          "image": "IMG_5665_000191.jpg",
+          "sha256": "004df6d46e04d11c1f8ab22a220581ceb6f1f6af5ba71c2d79b2df438a70dcb3",
+          "difference_hash": "f08b333b38bea3c2",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 195,
+          "timestamp_s": 6.50558968,
+          "image": "IMG_5665_000195.jpg",
+          "sha256": "466d4c222a75ba0f700a059e6ef8a8e80614e7cfc053e600d5da6083ec1088af",
+          "difference_hash": "f08b333bb8be5368",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 203,
+          "timestamp_s": 6.77248567,
+          "image": "IMG_5665_000203.jpg",
+          "sha256": "85f5464c901a1c4479e7958e041b9898cf4f2620ec67842100ecd91b02ffc7d3",
+          "difference_hash": "f08b333f78be8b27",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 206,
+          "timestamp_s": 6.87257166,
+          "image": "IMG_5665_000206.jpg",
+          "sha256": "c764bc91bede4caabbd34128a3b96dd3a51a716a25f6f42d655c1088c484c3b9",
+          "difference_hash": "f08b331a789e8527",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 210,
+          "timestamp_s": 7.00601966,
+          "image": "IMG_5665_000210.jpg",
+          "sha256": "f0b994400d18491340d7c69ee48bea853b8725ddbab468f7b83161b61e197ca9",
+          "difference_hash": "f08b3338788e8512",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 222,
+          "timestamp_s": 7.40636364,
+          "image": "IMG_5665_000222.jpg",
+          "sha256": "9c2f611822911bdc50c52b41455d78e746301a2f30af4fa4c172be6d89f71bda",
+          "difference_hash": "f08b331a389e8693",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 226,
+          "timestamp_s": 7.53981163,
+          "image": "IMG_5665_000226.jpg",
+          "sha256": "78cb562ff7437422fa6b088892e2d615984a863b1d2dced37ae27d39e52935b0",
+          "difference_hash": "f08b3318389e858b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 234,
+          "timestamp_s": 7.80670762,
+          "image": "IMG_5665_000234.jpg",
+          "sha256": "820d2133c19a20544a2cb240b78be6d421774b8a8e4feb7d6f58359c37846e81",
+          "difference_hash": "f08b3338789c4392",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 292,
+          "timestamp_s": 9.74170352,
+          "image": "IMG_5665_000292.jpg",
+          "sha256": "b83dbe6b58025a7c14e0f4dc99a289bb07117aa9971c11f9df7c172726baf7ef",
+          "difference_hash": "f08b33380c020b8b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 296,
+          "timestamp_s": 9.87515152,
+          "image": "IMG_5665_000296.jpg",
+          "sha256": "36a2ead4d40946ec4a1261434dc26e6d5096bc94b709c8c40efa942ed61a4f5d",
+          "difference_hash": "f8c929170915178b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 300,
+          "timestamp_s": 10.00859951,
+          "image": "IMG_5665_000300.jpg",
+          "sha256": "f4cc1980c22f862945bfc25aec4ad647d489b46b8928163cbf2c8fa5907e1de6",
+          "difference_hash": "f8c825314f5b2f8b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 308,
+          "timestamp_s": 10.2754955,
+          "image": "IMG_5665_000308.jpg",
+          "sha256": "715479d39aa70b9bcc35e713744bb025b1b64815f60ec38248e8e0ffaa1fe299",
+          "difference_hash": "f08b333098c9ae1e",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 312,
+          "timestamp_s": 10.40894349,
+          "image": "IMG_5665_000312.jpg",
+          "sha256": "cd8e18ec6131e8af72bdbf5d6e521fa050cdf3d5631ddd2bf0e90c0a1b8fca1b",
+          "difference_hash": "f08b33385dae5d9d",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 316,
+          "timestamp_s": 10.54239148,
+          "image": "IMG_5665_000316.jpg",
+          "sha256": "81f5f6fb1116777723b6250882feb3a0ab1beb0e677d04e49bf7afe95076a9d9",
+          "difference_hash": "f08b33385fdfbf5b",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 386,
+          "timestamp_s": 12.87773137,
+          "image": "IMG_5665_000386.jpg",
+          "sha256": "9493862b6c15d8a48d773154f7a6a4d28e647e7e91c8f466dfe3d57b17500185",
+          "difference_hash": "f0cb33387eefbfdd",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 394,
+          "timestamp_s": 13.14462735,
+          "image": "IMG_5665_000394.jpg",
+          "sha256": "c6d85273bbc8971e6a33d18f5a318e585c18e6eba7558b92dd49c432a6177bed",
+          "difference_hash": "f0cb3338bedf7bbd",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 398,
+          "timestamp_s": 13.27807535,
+          "image": "IMG_5665_000398.jpg",
+          "sha256": "ea12e65ba90be619b45f9fe9ea965779ebb029723fa2ee092d65b60a107922e7",
+          "difference_hash": "f0cb33387d7f3b9a",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 406,
+          "timestamp_s": 13.54497133,
+          "image": "IMG_5665_000406.jpg",
+          "sha256": "bf64b2772a6ebc93e4a2ad29f6a363106bbfe09036e6ee64bc4bedd01df5606e",
+          "difference_hash": "f0cb33387afb3e9e",
+          "requires_manual_annotation": true
+        }
+      ]
+    },
+    {
+      "source_video": "IMG_5666.MOV",
+      "source_video_sha256": "c267e12a09d8804728fafc30a85c410740eb4018e68a1e7b851432d2f5078687",
+      "role": "showcase",
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "IMG_5666_000000.jpg",
+          "sha256": "2d17cf1213c73645a186c91fe8ff771731b4678e834dad13f31164d5fe1477ae",
+          "difference_hash": "bcb9adbcfff7efb7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 27,
+          "timestamp_s": 0.90075573,
+          "image": "IMG_5666_000027.jpg",
+          "sha256": "13aed27b5b486300ae97d4e6931ac3166d61fc765a553bf36b22e05bcfcbe78f",
+          "difference_hash": "bcb9adbcffdfd7b7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 49,
+          "timestamp_s": 1.63470483,
+          "image": "IMG_5666_000049.jpg",
+          "sha256": "9d6aac6ee5406c431b2862da1a6d320b0b3303cd9d0e5845a444b3500d37b50a",
+          "difference_hash": "bcbdadbcffffefef",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 60,
+          "timestamp_s": 2.00167939,
+          "image": "IMG_5666_000060.jpg",
+          "sha256": "3cc1d27ff4ee5a2d798e9efa8f155c67e166f5d34710d0261ec940406f95412f",
+          "difference_hash": "bcbdadbefff7f7f7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 137,
+          "timestamp_s": 4.57050127,
+          "image": "IMG_5666_000137.jpg",
+          "sha256": "d0616173cd56400d7f9c69562790d7fd6137b0f983ef5d973bdfd6d82beb41df",
+          "difference_hash": "bcbdadbcfef2f1eb",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 142,
+          "timestamp_s": 4.73730789,
+          "image": "IMG_5666_000142.jpg",
+          "sha256": "ae5655e77e67e7bc641e86bacfb6cc6685eae5668318a794d3e4e11552a3b0f0",
+          "difference_hash": "bcbdadbcf6f3f1f7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 159,
+          "timestamp_s": 5.30445038,
+          "image": "IMG_5666_000159.jpg",
+          "sha256": "588e8120e0de0e836540307c0e3bb358e5c6aec4fb872818ff7d7646531055b7",
+          "difference_hash": "bcbda5bef7f5f1ea",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 164,
+          "timestamp_s": 5.471257,
+          "image": "IMG_5666_000164.jpg",
+          "sha256": "53f09bb80b6777979384cc96a6ab8ee9367fd26d9dbe2a83e038ffba262445e9",
+          "difference_hash": "bcbda5befbf9f1f2",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 186,
+          "timestamp_s": 6.20520611,
+          "image": "IMG_5666_000186.jpg",
+          "sha256": "e580b67a7908ff6ae1dc9fd9c1007c1762c3c71ac6611058e99abd7f3f8b1f8a",
+          "difference_hash": "bcbda5befff9f1e9",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 219,
+          "timestamp_s": 7.30612977,
+          "image": "IMG_5666_000219.jpg",
+          "sha256": "52dc4571b9d04caa837280039bfe7bcb3d88365976ec0fc213585be4eb7511ca",
+          "difference_hash": "bcbdadbffedfdfbf",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 346,
+          "timestamp_s": 11.54301781,
+          "image": "IMG_5666_000346.jpg",
+          "sha256": "3a04522a146bc5e63b5fc8d52ed21e77673d664bc431f5923e02b4104c98c529",
+          "difference_hash": "bcb9a5bcfff7f7fb",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 390,
+          "timestamp_s": 13.01091603,
+          "image": "IMG_5666_000390.jpg",
+          "sha256": "d1c856d789867580c617d1352dabffd8a6acabc25bce8cbac516c402ccc109fe",
+          "difference_hash": "3cb9a5bc3ff7f7f7",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 533,
+          "timestamp_s": 17.78158524,
+          "image": "IMG_5666_000533.jpg",
+          "sha256": "09b8bc9578baae6a18908e9e127aef5fb52cea4d5defee6f01fc96d414b1e4ef",
+          "difference_hash": "bcbcadbfbffff7ef",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 544,
+          "timestamp_s": 18.1485598,
+          "image": "IMG_5666_000544.jpg",
+          "sha256": "0a6822488f03fd085607cb3e9321c343dc5c4ca1e1a3c1964244b46e9663c986",
+          "difference_hash": "bcbcadbfb6f3e7eb",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 566,
+          "timestamp_s": 18.88250891,
+          "image": "IMG_5666_000566.jpg",
+          "sha256": "5aba37dd4c6fbeeebbce2792c464cf78cbe0dc976bd91ae503216f6308a6323a",
+          "difference_hash": "bcbeadbdf7f7efeb",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 588,
+          "timestamp_s": 19.61645802,
+          "image": "IMG_5666_000588.jpg",
+          "sha256": "0f68bf83233de0b39830c16a6b2fc2497012821cd671b9be95d5582a1ba06251",
+          "difference_hash": "bcbcadb7f6f6ebeb",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 593,
+          "timestamp_s": 19.78326463,
+          "image": "IMG_5666_000593.jpg",
+          "sha256": "1be126b70d9c8abccbbe8e95d7d0e6b3ea97ce29c2c1315f77922735da01f6fb",
+          "difference_hash": "bcbdadbcb3f3f7eb",
+          "requires_manual_annotation": true
+        },
+        {
+          "frame_index": 599,
+          "timestamp_s": 19.98343257,
+          "image": "IMG_5666_000599.jpg",
+          "sha256": "6d629aa79da81a5752b86eb8803d3a9c91de69effeda217d9113c4f0dba24a84",
+          "difference_hash": "bcbdadbcfcf5f1ea",
+          "requires_manual_annotation": true
+        }
+      ]
+    }
+  ]
+}

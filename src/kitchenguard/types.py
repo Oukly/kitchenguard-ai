@@ -4,6 +4,7 @@ Image coordinates use x to the right and y downward. Bounding boxes use
 half-open XYXY coordinates, so x_max and y_max are excluded.
 """
 
+import math
 from dataclasses import dataclass
 
 type Point = tuple[int, int]
@@ -43,11 +44,17 @@ class BoundingBox:
 
 @dataclass(frozen=True, slots=True)
 class Detection:
-    """A neutral frame-level detection without an invented confidence score."""
+    """A frame-level detection from either deterministic or learned perception."""
 
     box: BoundingBox
     label: str = "colored_target"
+    confidence: float = 1.0
+    class_id: int | None = None
 
     def __post_init__(self) -> None:
         if not self.label.strip():
             raise ValueError("Detection label must not be empty")
+        if not math.isfinite(self.confidence) or not 0.0 <= self.confidence <= 1.0:
+            raise ValueError("Detection confidence must be finite and within [0, 1]")
+        if self.class_id is not None and self.class_id < 0:
+            raise ValueError("Detection class_id must be non-negative when provided")

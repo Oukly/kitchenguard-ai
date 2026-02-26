@@ -8,6 +8,7 @@ from pathlib import Path
 import structlog
 
 from kitchenguard.contact_pipeline import run_contact_pipeline
+from kitchenguard.learned_detector import create_learned_detector
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -21,6 +22,26 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--output", type=Path, required=True, help="Run output directory")
     parser.add_argument("--overwrite", action="store_true", help="Replace known run outputs")
+    parser.add_argument(
+        "--object-model",
+        type=Path,
+        help="Optional learned .onnx or .pt model used only for annotations",
+    )
+    parser.add_argument(
+        "--object-manifest",
+        type=Path,
+        help="Manifest matching --object-model",
+    )
+    parser.add_argument(
+        "--object-device",
+        default="cpu",
+        help="PyTorch device when --object-model is a .pt checkpoint",
+    )
+    parser.add_argument(
+        "--show-object-tracks",
+        action="store_true",
+        help="Overlay learned classes and temporary tracks without changing events",
+    )
     return parser
 
 
@@ -45,14 +66,39 @@ def configure_logging() -> None:
 
 
 def main() -> None:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    if args.show_object_tracks and (
+        args.object_model is None or args.object_manifest is None
+    ):
+        parser.error(
+            "--show-object-tracks requires --object-model and --object-manifest"
+        )
+    if not args.show_object_tracks and (
+        args.object_model is not None or args.object_manifest is not None
+    ):
+        parser.error(
+            "--object-model and --object-manifest require --show-object-tracks"
+        )
     configure_logging()
+    object_detector = None
+    if args.show_object_tracks:
+        object_model = args.object_model
+        object_manifest = args.object_manifest
+        assert isinstance(object_model, Path)
+        assert isinstance(object_manifest, Path)
+        object_detector = create_learned_detector(
+            object_model,
+            object_manifest,
+            device=args.object_device,
+        )
     result = run_contact_pipeline(
         args.input,
         args.config,
         args.model,
         args.output,
         overwrite=args.overwrite,
+        object_detector=object_detector,
     )
     structlog.get_logger().info(
         "contact_run_complete",

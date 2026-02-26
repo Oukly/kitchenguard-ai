@@ -24,6 +24,7 @@ from kitchenguard.contact_engine import (
     ContinuityStatus,
     HandObservation,
 )
+from kitchenguard.detector import Detector
 from kitchenguard.hand_geometry import (
     FINGERTIP_INDICES,
     HandProxy,
@@ -39,6 +40,9 @@ from kitchenguard.hand_landmarker import (
     ModelAssetMetadata,
     validate_model_asset,
 )
+from kitchenguard.learned_pipeline import draw_learned_objects
+from kitchenguard.learned_tracker import ClassAwareByteTracker, LearnedObjectTracker
+from kitchenguard.model_manifest import ModelManifest
 from kitchenguard.run_output import RunPaths, prepare_output
 from kitchenguard.tracker import CentroidTracker
 from kitchenguard.types import Detection
@@ -77,6 +81,7 @@ class ContactPipelineRunResult:
     clip_results: tuple[EvidenceClipResult, ...]
     config: ContactConfig
     model_metadata: ModelAssetMetadata | None
+    learned_overlay_model: dict[str, object] | None
 
     def to_summary_dict(self) -> dict[str, object]:
         model: dict[str, object]
@@ -102,6 +107,11 @@ class ContactPipelineRunResult:
             "clips_written": len(self.clip_results),
             "complete_clips": sum(result.complete for result in self.clip_results),
             "model": model,
+            "learned_overlay": {
+                "enabled": self.learned_overlay_model is not None,
+                "model": self.learned_overlay_model,
+                "affects_contact_events": False,
+            },
             "packages": {
                 "mediapipe": mp.__version__,
                 "opencv": cv2.__version__,
@@ -135,6 +145,15 @@ def _write_events(
             unclear += 1
     output.flush()
     return review, unclear
+
+
+def _overlay_model_metadata(detector: Detector | None) -> dict[str, object] | None:
+    if detector is None:
+        return None
+    manifest = getattr(detector, "manifest", None)
+    if isinstance(manifest, ModelManifest):
+        return manifest.to_dict()
+    return {"adapter": "injected_test_double"}
 
 
 def _draw_food_region(
@@ -244,6 +263,8 @@ def run_contact_pipeline(
     *,
     overwrite: bool = False,
     landmarker: HandLandmarker | None = None,
+    object_detector: Detector | None = None,
+    object_tracker: LearnedObjectTracker | None = None,
 ) -> ContactPipelineRunResult:
     """Run the full recorded-video contact path and write its output bundle."""
     started_at = time.perf_counter()
@@ -322,6 +343,13 @@ def run_contact_pipeline(
         minimum_overlap_ratio=config.minimum_overlap_ratio,
         minimum_contact_duration_s=config.minimum_contact_duration_s,
     )
+    active_object_tracker = (
+        object_tracker
+        if object_tracker is not None
+        else ClassAwareByteTracker()
+        if object_detector is not None
+        else None
+    )
     food_mask = polygon_mask(
         config.food_region.polygon,
         frame_width=width,
@@ -360,6 +388,17 @@ def run_contact_pipeline(
                     cv2.cvtColor(typed_frame, cv2.COLOR_BGR2RGB),
                 )
                 detected_hands = active_landmarker.detect(rgb_frame, timestamp_ms)
+                object_detections: list[Detection] = []
+                object_tracks = ()
+                if object_detector is not None:
+                    if active_object_tracker is None:
+                        raise RuntimeError("Object tracker was not initialized")
+                    object_detections = object_detector.detect(typed_frame)
+                    object_update = active_object_tracker.update(
+                        object_detections,
+                        frame_shape=(height, width),
+                    )
+                    object_tracks = object_update.tracked_detections
                 proxies: list[HandProxy] = []
                 for hand in detected_hands:
                     landmarks_px = normalized_landmarks_to_pixels(
@@ -446,8 +485,15 @@ def run_contact_pipeline(
                             )
                         )
 
+                annotated_base = _draw_food_region(typed_frame, config)
+                if object_detector is not None:
+                    annotated_base = draw_learned_objects(
+                        annotated_base,
+                        object_detections,
+                        object_tracks,
+                    )
                 annotated = _draw_event_banner(
-                    _draw_hands(_draw_food_region(typed_frame, config), rendered_hands),
+                    _draw_hands(annotated_base, rendered_hands),
                     frame_events,
                 )
                 writer.write(annotated)
@@ -498,6 +544,7 @@ def run_contact_pipeline(
         clip_results=clip_writer.completed_clips,
         config=config,
         model_metadata=model_metadata,
+        learned_overlay_model=_overlay_model_metadata(object_detector),
     )
     paths.run_summary.write_text(
         json.dumps(result.to_summary_dict(), indent=2) + "\n",

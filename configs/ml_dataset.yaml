@@ -1,0 +1,8 @@
+path: ../data/ml_dataset/merged
+train: images/train
+val: images/validation
+test: images/test
+names:
+  0: hand
+  1: utensil
+  2: food_container

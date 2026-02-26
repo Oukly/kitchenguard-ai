@@ -1,0 +1,60 @@
+schema_version: 1
+seed: 2026
+
+classes:
+  0: hand
+  1: utensil
+  2: food_container
+
+open_images:
+  version: V7
+  initial_per_class_images: 300
+  initial_hard_negative_images: 150
+  improvement_round:
+    maximum_public_images: 300
+    maximum_target_frames: 40
+  class_map:
+    /m/0k65p: hand
+    /m/0dt3t: utensil
+    /m/0cmx8: utensil
+    /m/04ctx: utensil
+    /m/058qzx: utensil
+    /m/050gv4: food_container
+    /m/04kkgm: food_container
+    /m/03hj559: food_container
+    /m/0h8n27j: food_container
+  sources:
+    train:
+      annotations: https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv
+      metadata: https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv
+    validation:
+      annotations: https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv
+      metadata: https://storage.googleapis.com/openimages/2018_04/validation/validation-images-with-rotation.csv
+    test:
+      annotations: https://storage.googleapis.com/openimages/v5/test-annotations-bbox.csv
+      metadata: https://storage.googleapis.com/openimages/2018_04/test/test-images-with-rotation.csv
+
+training:
+  model: yolo26n.pt
+  input_size: 640
+  maximum_epochs: 100
+  patience: 20
+  device: mps
+  end2end: true
+  nms: false
+
+export:
+  format: onnx
+  opset: 17
+  batch: 1
+  input_size: 640
+  dynamic: false
+  precision: fp32
+  end2end: true
+  output_shape: [1, 300, 6]
+
+selection:
+  primary: target_validation_macro_recall
+  first_tie_break: false_positives_per_video_minute
+  second_tie_break: p95_inference_latency
+  recall_tie_margin_percentage_points: 1.0

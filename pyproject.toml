@@ -7,15 +7,25 @@ name = "kitchenguard-ai"
 version = "0.1.0"
 description = "A recorded-video prototype for reviewable zone-sequence events."
 readme = "README.md"
+license = "AGPL-3.0-only"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "mediapipe==0.10.35",
+    "lap==0.5.13",
     "numpy>=2.5.1",
+    "onnx==1.22.0",
+    "onnxruntime==1.28.0",
+    "onnxslim==0.1.94",
     "opencv-contrib-python==5.0.0.93",
     "pillow==12.3.0",
+    "psutil==7.2.2",
+    "pyyaml==6.0.3",
+    "requests==2.34.2",
     "structlog>=26.1.0",
     "torch>=2.13.0",
     "torchvision>=0.28.0",
+    "trackeval==1.3.0",
+    "ultralytics==8.4.106",
 ]
 
 [dependency-groups]
@@ -43,3 +53,12 @@ packages = ["src/kitchenguard"]
 include = ["src", "tests"]
 pythonVersion = "3.14"
 typeCheckingMode = "standard"
+
+[tool.uv]
+# Ultralytics and TrackEval declare opencv-python, but KitchenGuard already uses
+# the API-compatible contrib distribution. Installing both corrupts the shared
+# cv2 namespace, so exclude only those transitive declarations.
+exclude-dependencies = [
+    { package = { name = "ultralytics" }, dependencies = ["opencv-python"] },
+    { package = { name = "trackeval" }, dependencies = ["opencv-python"] },
+]
