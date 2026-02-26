@@ -26,6 +26,7 @@ dependencies = [
     "torchvision>=0.28.0",
     "trackeval==1.3.0",
     "ultralytics==8.4.106",
+    "transformers==5.14.1",
 ]
 
 [dependency-groups]

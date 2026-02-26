@@ -40,6 +40,8 @@ src/kitchenguard/
 ├── model_manifest.py            immutable deployment and checksum contract
 ├── dataset_cli.py               Open Images acquisition and video sampling
 ├── ml_dataset.py                mappings, manifests, audit flags, split checks
+├── autolabel_cli.py             local Grounding DINO labeling command
+├── autolabel.py                 prompt mapping, filtering, YOLO labels, previews
 ├── ml_cli.py                    train, evaluate, and export commands
 ├── detection_evaluation.py      three-class detection metrics
 ├── tracking_evaluation.py       HOTA, IDF1, switches, fragments, recall
@@ -186,9 +188,26 @@ uv run python -m kitchenguard.dataset_cli open-images \
 Use the corresponding validation and test URLs in `configs/ml_phase.yaml` for
 those splits.
 
-Before training, manually inspect every imported positive box and hard negative.
-Annotate the target candidates with the same three IDs. Build separate dataset
-roots for:
+Target-frame boxes can be generated locally instead of drawn from scratch:
+
+```text
+uv run python -m kitchenguard.autolabel_cli \
+  --images data/ml_dataset/annotation_upload/adaptation_train \
+  --output data/ml_dataset/autolabeled/adaptation_train \
+  --split train \
+  --device mps
+```
+
+The command uses the Apache-2.0 Grounding DINO Tiny model and writes YOLO labels,
+a dataset YAML file, a JSON report, and 12-frame review sheets. It prompts for
+hands, forks, spoons, knives, plates, and bowls. Perfume and cosmetic bottles are
+explicit hard negatives used to suppress overlapping false utensil/container
+boxes. Images are processed locally; the output is still marked as requiring
+human review.
+
+Review the contact sheets for missed objects and wrong boxes instead of drawing
+every box. Imported Open Images positives and hard negatives also need this
+audit. Build separate dataset roots for:
 
 - Open Images only;
 - Open Images plus adaptation-training frames.
@@ -425,9 +444,11 @@ gate on Apple M3 Pro:
 - exact Python/C++ detection parity on two lossless fixture frames.
 
 That smoke model used a tiny synthetic dataset and is not a trained
-KitchenGuard result. Public-data acquisition, manual auditing, full experiments,
-tracker annotations, final benchmarks, showcase acceptance, and the blind
-recording remain experiment work rather than completed results.
+KitchenGuard result. Grounding DINO has generated first-pass labels for all 213
+target frames, and their review sheets have been checked for systematic errors.
+Public-data acquisition and audit, full experiments, tracker annotations, final
+benchmarks, showcase acceptance, and the blind recording remain experiment work
+rather than completed results.
 
 ## Claim boundary
 
