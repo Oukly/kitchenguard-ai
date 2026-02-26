@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "human_reviewed_plus_ai_unreviewed_classes",
+  "base_dataset": "data/ml_dataset/autolabeled/showcase",
+  "reviewed_export": "data/ml_dataset/annotated show case.zip",
+  "split": "test",
+  "images": 18,
+  "reviewed_classes": [
+    "hand",
+    "food_container"
+  ],
+  "ai_retained_classes": [
+    "utensil"
+  ],
+  "instances_by_class": {
+    "hand": 9,
+    "utensil": 6,
+    "food_container": 18
+  }
+}

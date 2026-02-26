@@ -8,8 +8,24 @@ classes:
 
 open_images:
   version: V7
-  initial_per_class_images: 300
-  initial_hard_negative_images: 150
+  initial_selection:
+    train:
+      per_class_images: 250
+      hard_negative_candidates: 80
+    validation:
+      per_class_images: 60
+      hard_negative_candidates: 20
+    test:
+      per_class_images: 60
+      hard_negative_candidates: 20
+  post_audit:
+    images: 1125
+    target_instances:
+      hand: 1077
+      utensil: 707
+      food_container: 1014
+    clean_hard_negatives: 21
+    quarantined_hard_negative_candidates: 99
   improvement_round:
     maximum_public_images: 300
     maximum_target_frames: 40

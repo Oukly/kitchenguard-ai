@@ -5,18 +5,23 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 
-from kitchenguard.detection_evaluation import evaluate_detector
+from kitchenguard.detection_evaluation import (
+    evaluate_detector,
+    select_confidence_threshold,
+)
 from kitchenguard.learned_detector import (
     CocoBaselineDetector,
     create_learned_detector,
 )
 from kitchenguard.model_manifest import (
     ModelManifest,
+    load_model_manifest,
     sha256_file,
     write_model_manifest,
 )
@@ -45,12 +50,26 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--device", default="cpu")
     evaluate.add_argument("--output", type=Path, required=True)
 
+    threshold = commands.add_parser("select-threshold")
+    threshold.add_argument("--dataset", type=Path, required=True)
+    threshold.add_argument("--split", required=True)
+    threshold.add_argument("--model", type=Path, required=True)
+    threshold.add_argument("--manifest", type=Path, required=True)
+    threshold.add_argument("--device", default="cpu")
+    threshold.add_argument("--output", type=Path, required=True)
+    threshold.add_argument(
+        "--update-manifest",
+        action="store_true",
+        help="Write the selected threshold back to --manifest.",
+    )
+
     export = commands.add_parser("export")
     export.add_argument("--checkpoint", type=Path, required=True)
     export.add_argument("--data", type=Path, required=True)
     export.add_argument("--dataset-manifest", type=Path, required=True)
     export.add_argument("--model-output", type=Path, required=True)
     export.add_argument("--manifest-output", type=Path, required=True)
+    export.add_argument("--model-name")
     export.add_argument("--confidence-threshold", type=float, required=True)
     return parser
 
@@ -75,7 +94,7 @@ def _train(args: argparse.Namespace) -> None:
         device=args.device,
         seed=args.seed,
         deterministic=True,
-        project=str(args.output),
+        project=str(args.output.resolve()),
         name=args.name,
         exist_ok=False,
         end2end=True,
@@ -142,7 +161,7 @@ def _export(args: argparse.Namespace) -> None:
     args.model_output.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(exported, args.model_output)
     manifest = ModelManifest(
-        model_name=args.checkpoint.stem,
+        model_name=args.model_name or args.checkpoint.stem,
         framework="ultralytics-yolo26-onnx",
         classes=_dataset_classes(args.data),
         input_width=640,
@@ -163,12 +182,43 @@ def _export(args: argparse.Namespace) -> None:
     )
 
 
+def _select_threshold(args: argparse.Namespace) -> None:
+    detector = create_learned_detector(
+        args.model,
+        args.manifest,
+        device=args.device,
+    )
+    report = select_confidence_threshold(
+        detector,
+        args.dataset,
+        args.split,
+        args.output,
+    )
+    if args.update_manifest:
+        manifest = load_model_manifest(args.manifest)
+        write_model_manifest(
+            args.manifest,
+            replace(
+                manifest,
+                confidence_threshold=cast(float, report["selected_threshold"]),
+            ),
+        )
+        report["updated_manifest"] = str(args.manifest)
+        args.output.write_text(
+            json.dumps(report, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    print(json.dumps(report, indent=2))
+
+
 def main() -> None:
     args = build_parser().parse_args()
     if args.command == "train":
         _train(args)
     elif args.command == "evaluate":
         _evaluate(args)
+    elif args.command == "select-threshold":
+        _select_threshold(args)
     else:
         _export(args)
 

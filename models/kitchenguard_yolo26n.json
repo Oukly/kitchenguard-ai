@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "model_name": "kitchenguard_yolo26n",
+  "framework": "ultralytics-yolo26-onnx",
+  "classes": [
+    "hand",
+    "utensil",
+    "food_container"
+  ],
+  "input": {
+    "width": 640,
+    "height": 640,
+    "layout": "NCHW",
+    "dtype": "float32",
+    "color_order": "RGB",
+    "normalization": "[0,1]",
+    "letterbox": true,
+    "padding_color": [
+      114,
+      114,
+      114
+    ]
+  },
+  "confidence_threshold": 0.25,
+  "end2end": true,
+  "nms": false,
+  "output_shape": [
+    1,
+    300,
+    6
+  ],
+  "dataset_sha256": "d3f4fde82f760251a68403cd422cf8624416c438c9a1b35b63803bf75459990c",
+  "weights_sha256": "1af28593ef19c0180dc426f3fe31aea40efdcc9cc6a684beb1e77be919147de7",
+  "artifacts": {
+    "onnx_sha256": "1af28593ef19c0180dc426f3fe31aea40efdcc9cc6a684beb1e77be919147de7",
+    "pytorch_sha256": "ba1572f7864641cbfbd22d978e5aeb61fb81fb1c8b8e22da2c5564239f626aa0"
+  },
+  "license": "AGPL-3.0-only"
+}

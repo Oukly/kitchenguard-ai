@@ -1,0 +1,14 @@
+{
+  "experiment": "experiment_1_public",
+  "model_start": "yolo26n.pt",
+  "data": "data/ml_dataset/public_only/dataset.yaml",
+  "epochs_requested": 100,
+  "patience": 20,
+  "seed": 2026,
+  "device": "mps",
+  "end2end": true,
+  "input_size": 640,
+  "save_dir": "runs/detect/runs/ml/experiment_1_public",
+  "best_checkpoint": "runs/detect/runs/ml/experiment_1_public/weights/best.pt",
+  "last_checkpoint": "runs/detect/runs/ml/experiment_1_public/weights/last.pt"
+}

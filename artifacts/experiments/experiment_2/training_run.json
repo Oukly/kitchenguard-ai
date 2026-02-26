@@ -1,0 +1,14 @@
+{
+  "experiment": "experiment_2_adapted",
+  "model_start": "runs/detect/runs/ml/experiment_1_public/weights/best.pt",
+  "data": "data/ml_dataset/adapted_improved/dataset.yaml",
+  "epochs_requested": 100,
+  "patience": 20,
+  "seed": 2026,
+  "device": "mps",
+  "end2end": true,
+  "input_size": 640,
+  "save_dir": "runs/ml/experiment_2_adapted",
+  "best_checkpoint": "runs/ml/experiment_2_adapted/weights/best.pt",
+  "last_checkpoint": "runs/ml/experiment_2_adapted/weights/last.pt"
+}

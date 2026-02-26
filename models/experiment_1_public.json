@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "model_name": "experiment_1_public",
+  "framework": "ultralytics-yolo26-onnx",
+  "classes": [
+    "hand",
+    "utensil",
+    "food_container"
+  ],
+  "input": {
+    "width": 640,
+    "height": 640,
+    "layout": "NCHW",
+    "dtype": "float32",
+    "color_order": "RGB",
+    "normalization": "[0,1]",
+    "letterbox": true,
+    "padding_color": [
+      114,
+      114,
+      114
+    ]
+  },
+  "confidence_threshold": 0.3,
+  "end2end": true,
+  "nms": false,
+  "output_shape": [
+    1,
+    300,
+    6
+  ],
+  "dataset_sha256": "dd149e7b06440b05f5b96c957eb3ab98a487b55c105d316a66082af109ae25ed",
+  "weights_sha256": "64219d929b77b0ff505d5557c9928e6068a5daba861852963d50d5d6459ef466",
+  "artifacts": {
+    "onnx_sha256": "64219d929b77b0ff505d5557c9928e6068a5daba861852963d50d5d6459ef466",
+    "pytorch_sha256": "5ad34f59374285380fe2e99cc305e97df302dca60d696c701fb4ce78e7097b47"
+  },
+  "license": "AGPL-3.0-only"
+}

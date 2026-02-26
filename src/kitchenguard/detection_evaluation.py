@@ -213,10 +213,118 @@ def evaluate_detector(
         "map50_95": float(np.mean(all_ap_values)),
         "per_class_at_iou_0_50": per_threshold["0.50"],
         "per_iou_threshold": per_threshold,
-        "taxonomy_note": (
-            "The unmodified COCO baseline has no hand or plate category; "
-            "unsupported classes therefore have zero recall."
+    }
+    taxonomy_note = getattr(detector, "taxonomy_note", None)
+    if taxonomy_note is not None:
+        report["taxonomy_note"] = str(taxonomy_note)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def select_confidence_threshold(
+    detector: EvaluatedDetector,
+    dataset_root: Path,
+    split: str,
+    output_path: Path,
+    *,
+    thresholds: tuple[float, ...] = (
+        0.05,
+        0.10,
+        0.15,
+        0.20,
+        0.25,
+        0.30,
+        0.35,
+        0.40,
+        0.45,
+        0.50,
+    ),
+) -> dict[str, object]:
+    """Select a frozen threshold on validation data using macro F1."""
+    if not thresholds or any(not 0.0 <= value <= 1.0 for value in thresholds):
+        raise ValueError("thresholds must contain values within [0, 1]")
+    if tuple(sorted(set(thresholds))) != thresholds:
+        raise ValueError("thresholds must be unique and increasing")
+    images, ground_truth = _load_ground_truth(dataset_root, split)
+    predictions: list[ScoredPrediction] = []
+    for image_path, image in images:
+        predictions.extend(
+            ScoredPrediction(image_path.stem, detection)
+            for detection in detector.detect(image)
+        )
+    candidates: list[dict[str, object]] = []
+    for threshold in thresholds:
+        filtered = [
+            prediction
+            for prediction in predictions
+            if prediction.detection.confidence >= threshold
+        ]
+        per_class = {
+            name: _class_metrics(class_id, filtered, ground_truth, 0.5)
+            for name, class_id in CLASS_IDS.items()
+        }
+        represented = [
+            metrics
+            for metrics in per_class.values()
+            if int(metrics["ground_truth"]) > 0
+        ]
+        if not represented:
+            raise ValueError(
+                f"Validation split {split!r} contains no target-class ground truth"
+            )
+        macro_precision = float(
+            np.mean([float(metrics["precision"]) for metrics in represented])
+        )
+        macro_recall = float(
+            np.mean([float(metrics["recall"]) for metrics in represented])
+        )
+        macro_f1 = (
+            2 * macro_precision * macro_recall / (macro_precision + macro_recall)
+            if macro_precision + macro_recall
+            else 0.0
+        )
+        candidates.append(
+            {
+                "threshold": threshold,
+                "predictions": len(filtered),
+                "false_positives": sum(
+                    int(metrics["false_positives"])
+                    for metrics in per_class.values()
+                ),
+                "macro_precision": macro_precision,
+                "macro_recall": macro_recall,
+                "macro_f1": macro_f1,
+                "per_class_at_iou_0_50": per_class,
+            }
+        )
+    selected = max(
+        candidates,
+        key=lambda candidate: (
+            cast(float, candidate["macro_f1"]),
+            cast(float, candidate["macro_recall"]),
+            -cast(int, candidate["false_positives"]),
+            cast(float, candidate["threshold"]),
         ),
+    )
+    report: dict[str, object] = {
+        "split": split,
+        "images": len(images),
+        "selection_rule": (
+            "highest macro F1 over represented classes; then higher macro recall; "
+            "then fewer false positives across every class; then higher threshold"
+        ),
+        "represented_classes": [
+            name
+            for name, metrics in cast(
+                dict[str, dict[str, float | int]],
+                candidates[0]["per_class_at_iou_0_50"],
+            ).items()
+            if int(metrics["ground_truth"]) > 0
+        ],
+        "selected_threshold": selected["threshold"],
+        "selected": selected,
+        "candidates": candidates,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

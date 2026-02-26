@@ -93,6 +93,7 @@ class UltralyticsDetector:
         device: str = "cpu",
         validate_checksum: bool = True,
     ) -> None:
+        import torch
         from ultralytics import YOLO
 
         self.model_path = model_path
@@ -102,57 +103,32 @@ class UltralyticsDetector:
             validate_model_file(model_path, self.manifest)
         self._model: Any = YOLO(str(model_path))
         self._device = device
+        self._torch: Any = torch
+        self._module: Any = self._model.model.to(device).eval()
         self.last_timing = DetectionTiming(0.0, 0.0, 0.0)
 
     def detect(self, frame: NDArray[np.uint8]) -> list[Detection]:
-        started = time.perf_counter()
-        results = self._model.predict(
-            frame,
-            imgsz=(self.manifest.input_height, self.manifest.input_width),
-            conf=self.manifest.confidence_threshold,
-            device=self._device,
-            end2end=True,
-            verbose=False,
+        preprocess_started = time.perf_counter()
+        prepared = preprocess_bgr(frame, self.manifest)
+        tensor = self._torch.from_numpy(prepared.tensor).to(self._device)
+        inference_started = time.perf_counter()
+        with self._torch.inference_mode():
+            raw_output = self._module(tensor)
+        output = raw_output[0] if isinstance(raw_output, (tuple, list)) else raw_output
+        postprocess_started = time.perf_counter()
+        detections = decode_end2end_output(
+            cast(
+                "NDArray[np.floating]",
+                output.detach().cpu().numpy(),
+            ),
+            prepared.transform,
+            self.manifest,
         )
-        inference_finished = time.perf_counter()
-        boxes = results[0].boxes
-        detections: list[Detection] = []
-        if boxes is not None:
-            for coordinates, confidence, class_value in zip(
-                boxes.xyxy.cpu().numpy(),
-                boxes.conf.cpu().numpy(),
-                boxes.cls.cpu().numpy(),
-                strict=True,
-            ):
-                class_id = int(class_value)
-                if not 0 <= class_id < len(self.manifest.classes):
-                    raise ValueError(f"Model returned an unknown class index: {class_id}")
-                x_min, y_min, x_max, y_max = coordinates.tolist()
-                integer_x_min = max(0, min(int(np.floor(x_min)), frame.shape[1] - 1))
-                integer_y_min = max(0, min(int(np.floor(y_min)), frame.shape[0] - 1))
-                integer_x_max = max(0, min(int(np.ceil(x_max)), frame.shape[1]))
-                integer_y_max = max(0, min(int(np.ceil(y_max)), frame.shape[0]))
-                if integer_x_max <= integer_x_min or integer_y_max <= integer_y_min:
-                    continue
-                detections.append(
-                    Detection(
-                        box=BoundingBox(
-                            integer_x_min,
-                            integer_y_min,
-                            integer_x_max,
-                            integer_y_max,
-                        ),
-                        label=self.manifest.classes[class_id],
-                        confidence=float(confidence),
-                        class_id=class_id,
-                    )
-                )
         finished = time.perf_counter()
-        speed = results[0].speed
         self.last_timing = DetectionTiming(
-            preprocess_ms=float(speed.get("preprocess", 0.0)),
-            inference_ms=float(speed.get("inference", (inference_finished - started) * 1000)),
-            postprocess_ms=float(speed.get("postprocess", (finished - inference_finished) * 1000)),
+            preprocess_ms=(inference_started - preprocess_started) * 1000,
+            inference_ms=(postprocess_started - inference_started) * 1000,
+            postprocess_ms=(finished - postprocess_started) * 1000,
         )
         return detections
 
@@ -160,6 +136,10 @@ class UltralyticsDetector:
 class CocoBaselineDetector:
     """Unmodified COCO model mapped only where its taxonomy overlaps ours."""
 
+    taxonomy_note = (
+        "The unmodified COCO baseline has no hand or plate category; "
+        "unsupported classes therefore have zero recall."
+    )
     _COCO_TO_TARGET = {
         42: ("utensil", 1),  # fork
         43: ("utensil", 1),  # knife

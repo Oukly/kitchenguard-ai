@@ -1,0 +1,3251 @@
+{
+  "schema_version": 1,
+  "source": "Open Images V7",
+  "annotations_source": "data/open_images/cache/test-annotations-bbox.csv",
+  "metadata_source": "data/open_images/cache/test-images-with-rotation.csv",
+  "annotation_license": "CC BY 4.0",
+  "image_license_filter": "CC BY 2.0 as listed by Open Images",
+  "class_map": {
+    "/m/0k65p": "hand",
+    "/m/0dt3t": "utensil",
+    "/m/0cmx8": "utensil",
+    "/m/04ctx": "utensil",
+    "/m/058qzx": "utensil",
+    "/m/050gv4": "food_container",
+    "/m/04kkgm": "food_container",
+    "/m/03hj559": "food_container",
+    "/m/0h8n27j": "food_container"
+  },
+  "class_ids": {
+    "hand": 0,
+    "utensil": 1,
+    "food_container": 2
+  },
+  "split": "test",
+  "manual_audit_complete": false,
+  "images": [
+    {
+      "image_id": "00b729b5187a1898",
+      "split": "test",
+      "image_path": "images/test/00b729b5187a1898.jpg",
+      "label_path": "labels/test/00b729b5187a1898.txt",
+      "sha256": "62e91f49d6ab43636237d1acafa14c15001f167143a282a25157725645bfb30b",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/04dr76w"
+      ],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/9/8300/7791361008_f82b983ebe_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lauraritchie/7791361008",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Laura Ritchie",
+        "title": "Wine"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "01e8801080744de2",
+      "split": "test",
+      "image_path": "images/test/01e8801080744de2.jpg",
+      "label_path": "labels/test/01e8801080744de2.txt",
+      "sha256": "c4130cde8fa2a300b6856d4d7845b6846da9c2c52e44ab3fab6aaaab51a7a709",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/44/172332715_35038df561_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/greencolander/172332715",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Michelle Tribe",
+        "title": "Chocolate covered Baklava"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "025d691725d76090",
+      "split": "test",
+      "image_path": "images/test/025d691725d76090.jpg",
+      "label_path": "labels/test/025d691725d76090.txt",
+      "sha256": "6b66fe4ac5b1f5c045d70fb08ea6a78e5e7e81ea1e8632152c405e03f9117644",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/1193/4601000979_d352d27646_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/magro-family/4601000979",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Julie Magro",
+        "title": "Measuring Spoons"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "028fe4c3f3ffd473",
+      "split": "test",
+      "image_path": "images/test/028fe4c3f3ffd473.jpg",
+      "label_path": "labels/test/028fe4c3f3ffd473.txt",
+      "sha256": "b4ac988de4f15c9aedf607796529c95553183b3786bec7c380703bb81b6790f7",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/8060/8183126241_576dc2da05_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jaxstrong/8183126241",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "JaxStrong",
+        "title": "Col. Carl Crumpler, U.S. Air Force; Capt. Shawn Jones, U.S. Army Corps of Engineers"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "04e9f42b51f842aa",
+      "split": "test",
+      "image_path": "images/test/04e9f42b51f842aa.jpg",
+      "label_path": "labels/test/04e9f42b51f842aa.txt",
+      "sha256": "cacce4cc907cedb9182e0a55ee1e08c61bdffc25a900d36fb92cd2390e0a656c",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/050k8"
+      ],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/6/5051/5567660959_ac882f4a31_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ikkoskinen/5567660959",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "IK&#x27;s World Trip",
+        "title": "280320113947"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "05d6c9b8d140ea0e",
+      "split": "test",
+      "image_path": "images/test/05d6c9b8d140ea0e.jpg",
+      "label_path": "labels/test/05d6c9b8d140ea0e.txt",
+      "sha256": "1697cd08dd22107d40e06cf7f35c46c623fbfeb4fabd6bcd140c95e9d1b21edf",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/4/3814/9771294265_32b956be12_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/trocaire/9771294265",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Trocaire",
+        "title": "DSC_6089"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "0716cb09167f9a44",
+      "split": "test",
+      "image_path": "images/test/0716cb09167f9a44.jpg",
+      "label_path": "labels/test/0716cb09167f9a44.txt",
+      "sha256": "997d99f7e47fd067fe6780621dda7794e8ea7695172ae74c5cf1d4076b1ea882",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/2057/2099405126_77c50e09b1_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/purpleslog/2099405126",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Purple Slog",
+        "title": "Thanksgiving 2007 - Cranberries Jello Mold"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "072a8545e84e26ad",
+      "split": "test",
+      "image_path": "images/test/072a8545e84e26ad.jpg",
+      "label_path": "labels/test/072a8545e84e26ad.txt",
+      "sha256": "949f6c38e6f6dd4f9545d09b5cce2afd0d86a059e69a6bea9854fa5ae19d1249",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/4/3074/2787632104_0784abe6aa_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/faceme/2787632104",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "FaceMePLS",
+        "title": "Jolanda en Raymond"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "0c7095d53636155f",
+      "split": "test",
+      "image_path": "images/test/0c7095d53636155f.jpg",
+      "label_path": "labels/test/0c7095d53636155f.txt",
+      "sha256": "f16accb5b4ee1431dd671a35147558aeaf240f4c9de18ffe274e0e420942e8d6",
+      "target_box_count": 5,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/1/696/20648447812_b8eb8b48f9_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/eschipul/20648447812",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ed Schipul",
+        "title": "SXSW Interactive 2015"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "0fb3b09b91685b46",
+      "split": "test",
+      "image_path": "images/test/0fb3b09b91685b46.jpg",
+      "label_path": "labels/test/0fb3b09b91685b46.txt",
+      "sha256": "5ce755c3ce14cb73a09df17419795f6fb8fe866b68ab49abac1c53e22cddc2d7",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02jvh9",
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/4128/4967650364_6b23e0e7de_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/26219475@N04/4967650364",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Mgoncalles",
+        "title": "Um bom caf\u00e9 !!!!!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "125cdbbd5197b4b3",
+      "split": "test",
+      "image_path": "images/test/125cdbbd5197b4b3.jpg",
+      "label_path": "labels/test/125cdbbd5197b4b3.txt",
+      "sha256": "6f3d71cd3b7db84f97292c18dda961b5f2e3675921e62afc6fba24605768e436",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/181/429674426_8e1b9e39d6_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/diongillard/429674426",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "dion gillard",
+        "title": "Latte"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "151ff0336676b9b4",
+      "split": "test",
+      "image_path": "images/test/151ff0336676b9b4.jpg",
+      "label_path": "labels/test/151ff0336676b9b4.txt",
+      "sha256": "e9049a5ec875cf043c2880b744b638c5350cb018151926ce67672a4be7e62065",
+      "target_box_count": 4,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/7203/6884580009_286715ca4d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/angryjuliemonday/6884580009",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "AngryJulieMonday",
+        "title": "My mommy got me two pieces of vintage aqua colored Pyrex with the farmer print for Valentine's Day. Husband does not get it. Giggle!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "1b6739208c0538b2",
+      "split": "test",
+      "image_path": "images/test/1b6739208c0538b2.jpg",
+      "label_path": "labels/test/1b6739208c0538b2.txt",
+      "sha256": "f684fb5faf52a3d0364fb1c79aa897fdbe3310d1b0923a308954719a3eea1ed2",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/3480/3197736453_18a867a816_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lobsterstew/3197736453",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "J B",
+        "title": "Some Silverware"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "1baa5d0377fb101f",
+      "split": "test",
+      "image_path": "images/test/1baa5d0377fb101f.jpg",
+      "label_path": "labels/test/1baa5d0377fb101f.txt",
+      "sha256": "c4cc8faab1a5fa369e965fa4a663c9807a21b596cb7dca8fa14bedbd03838930",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/9/8655/15934040475_17c1f9b5d9_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/carol_caniato/15934040475",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Carol Caniato",
+        "title": "jasmine (2)"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "1c5263a9e48f0f08",
+      "split": "test",
+      "image_path": "images/test/1c5263a9e48f0f08.jpg",
+      "label_path": "labels/test/1c5263a9e48f0f08.txt",
+      "sha256": "b3b410561ccdd51b00653f749b77c402199b090d388b38bdd69dc9f361264a44",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/5/4033/5077909463_ded3a3228d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/creative_tools/5077909463",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Creative Tools",
+        "title": "CreativeTools.se - PackshotCreator - IKEA gaffel"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "1d4f499f6e674b98",
+      "split": "test",
+      "image_path": "images/test/1d4f499f6e674b98.jpg",
+      "label_path": "labels/test/1d4f499f6e674b98.txt",
+      "sha256": "3a4c3139c2edcefad092af71c58ad1c95c06f147ded5f135a6dc7675db9e4e33",
+      "target_box_count": 15,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/3/2842/10896197543_7f1ba71a21_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/usstheodoreroosevelt/10896197543",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Official USS Theodore Roosevelt (CVN 71) Page",
+        "title": "131116-N-RB391-010"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "1f9d2b68c6803f37",
+      "split": "test",
+      "image_path": "images/test/1f9d2b68c6803f37.jpg",
+      "label_path": "labels/test/1f9d2b68c6803f37.txt",
+      "sha256": "0daeacb65ab0dde968445e5a092b59fb04798728503464f8e369fa2bca51cdec",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/5111/7394414428_8f03d793e7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lac-bac/7394414428",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "BiblioArchives / LibraryArchives",
+        "title": "Hat label showing a lion with a stack of top hats / \u00c9tiquette \u00e0 chapeau repr\u00e9sentant un lion et une pile de chapeaux haut-de-forme"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2145c2e6ac5f4016",
+      "split": "test",
+      "image_path": "images/test/2145c2e6ac5f4016.jpg",
+      "label_path": "labels/test/2145c2e6ac5f4016.txt",
+      "sha256": "c58a2f0cb7c996f2d98686dff27bf865bd605ec0a848ccb47a656abfc3ad4628",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/4101/4793996839_ab789088fc_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/centralasian/4793996839",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "cea +",
+        "title": "fork off"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2167755de02e7112",
+      "split": "test",
+      "image_path": "images/test/2167755de02e7112.jpg",
+      "label_path": "labels/test/2167755de02e7112.txt",
+      "sha256": "c3f1cdc439b49cfd266cc5e240297fa074d9bf3af1f2ffb8053750289420aeee",
+      "target_box_count": 4,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/8155/7707728016_5a85a5cecb_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/striker2k/7707728016",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "striker2k",
+        "title": "Untitled"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "23e120fa89b8d858",
+      "split": "test",
+      "image_path": "images/test/23e120fa89b8d858.jpg",
+      "label_path": "labels/test/23e120fa89b8d858.txt",
+      "sha256": "553e8478991a6d3623095de6709ea68cf980eddab8cddd57b7104b02e0480b0f",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/7/6214/7014394529_2745e0d168_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/felixchia/7014394529",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Felix Chia",
+        "title": "My #foodporn series. | Anderson's Chocolate Ice Cream."
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "25cb5067f51d9c15",
+      "split": "test",
+      "image_path": "images/test/25cb5067f51d9c15.jpg",
+      "label_path": "labels/test/25cb5067f51d9c15.txt",
+      "sha256": "d7b390a795f8750d51bc2ccf00c2d6629efab2725ad39dd49d547eea074d43d9",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/7031/6492095385_8781f52460_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/harunoriyukamu/6492095385",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Masahiro HIRAYAMA",
+        "title": "\u30b0\u30ec\u30a4\u30c8\u30d5\u30eb\u30c7\u30c3\u30c9\u306b\u30de\u30fc\u30b1\u30c6\u30a3\u30f3\u30b0\u3092\u5b66\u3076 (Marketing Lessons from the GRATEFUL DEAD, Japanese edition)"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "27622c023dc85d0e",
+      "split": "test",
+      "image_path": "images/test/27622c023dc85d0e.jpg",
+      "label_path": "labels/test/27622c023dc85d0e.txt",
+      "sha256": "711ec0abab7d593197ccfdcec9a4f3e713092dc6f369810da63f594a108e3515",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/1/67/163851819_77316bb710_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/sarchi/163851819",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "_sarchi",
+        "title": "gHDRt map'd plate forks'"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2780dd25363cfb14",
+      "split": "test",
+      "image_path": "images/test/2780dd25363cfb14.jpg",
+      "label_path": "labels/test/2780dd25363cfb14.txt",
+      "sha256": "dec9b103deafa88eb61590896f1d90b7e9d1e82776c0c8a7f5890a28dcd6829a",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/7354/13340848223_992e970fcb_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/scrappapervlog/13340848223",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Mike Petrucci",
+        "title": "DSCN0780"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "28844106bf5deb91",
+      "split": "test",
+      "image_path": "images/test/28844106bf5deb91.jpg",
+      "label_path": "labels/test/28844106bf5deb91.txt",
+      "sha256": "a88171465d2e2899c677f391d41cc1287e15677a61966ccd8b2f588fb03e8c0f",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/5123/5232969218_1f9461e192_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/superwebdeveloper/5232969218",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "MartialArtsNomad.com",
+        "title": "Walter Barrios vs Ryan Ince"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "288eb74462b9d89f",
+      "split": "test",
+      "image_path": "images/test/288eb74462b9d89f.jpg",
+      "label_path": "labels/test/288eb74462b9d89f.txt",
+      "sha256": "021f183f977cf1504aa2536ae90ee03645b06ed9379d6a33c93f2c2daa3f4b83",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/6/5272/5839876723_63c17b9807_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/navalhistory/5839876723/in/album-72157623493140446/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Naval History &amp; Heritage Command",
+        "title": "87-227-A Salver, Presentation,  HMS Intrepid"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "288fcd48426ea0c3",
+      "split": "test",
+      "image_path": "images/test/288fcd48426ea0c3.jpg",
+      "label_path": "labels/test/288fcd48426ea0c3.txt",
+      "sha256": "8486d68d4d97aaf67893eacb617d44e73b88a6c934904749dc34664ff143a134",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/171/477540443_5a02764bcb_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/chiste/477540443",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Carlos Vidal",
+        "title": "Diego Muller"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "29e8c90291e4eb29",
+      "split": "test",
+      "image_path": "images/test/29e8c90291e4eb29.jpg",
+      "label_path": "labels/test/29e8c90291e4eb29.txt",
+      "sha256": "3dfc653fe7850d6d4d283b8766e43fd459906e239b2db5aed324456d85b9115d",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/6/5106/5625873771_ee6f14ef3d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/juxdotcom/5625873771",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jux",
+        "title": "Bowl"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2b8c2ec994078713",
+      "split": "test",
+      "image_path": "images/test/2b8c2ec994078713.jpg",
+      "label_path": "labels/test/2b8c2ec994078713.txt",
+      "sha256": "ab3118a133a2d70203e0ca79efeed3ef6e0e89a01fcff5874dd90e5f585cc38d",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/7016/6790413397_18d0891e91_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/moverelbigote/6790413397",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Mover el Bigote",
+        "title": "Burgos | Richis | Aros de cebolla"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2d92e6a4e8cc083b",
+      "split": "test",
+      "image_path": "images/test/2d92e6a4e8cc083b.jpg",
+      "label_path": "labels/test/2d92e6a4e8cc083b.txt",
+      "sha256": "c12dd8e950d0a768eea54fb8b4ae1fff4f5750f8e9bf8f2179d89d84cf609193",
+      "target_box_count": 3,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/4/3132/3126638672_d224b8ab44_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/scottkeddy/3126638672",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "skeddy in NYC",
+        "title": "cappuccino dog (coffee) CIMG0108"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2e07294b3b2c6cb8",
+      "split": "test",
+      "image_path": "images/test/2e07294b3b2c6cb8.jpg",
+      "label_path": "labels/test/2e07294b3b2c6cb8.txt",
+      "sha256": "a69a7689ce13ffcfc77c11aa8c38cc9986de2edd7f22becc6ab50ba5ab7897eb",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/8/7025/6545666147_9bb4e4e1c3_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/andreasivarsson/6545666147",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Andreas Ivarsson",
+        "title": "London julshopping 2LAX11"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "2ee3afdd30073015",
+      "split": "test",
+      "image_path": "images/test/2ee3afdd30073015.jpg",
+      "label_path": "labels/test/2ee3afdd30073015.txt",
+      "sha256": "a034cdb5309db1557d9695c7fa421723fc1c95393f77d5e008ff7e77c03c6110",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/8306/8020996620_407db0c1b7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rais58/8020996620",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "khaled  abdelmoumen",
+        "title": "nazi spoon from WW2"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3118b7968521d6dd",
+      "split": "test",
+      "image_path": "images/test/3118b7968521d6dd.jpg",
+      "label_path": "labels/test/3118b7968521d6dd.txt",
+      "sha256": "5e1fc41ea5103198d23f85ea9aa9607f7c3a04a822880cb651856e5fb3f06676",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/6/5578/14862596185_787368ba78_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/aramek/14862596185",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ty Konzak",
+        "title": "Baby Raccoon"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "315e0e7f1f83980c",
+      "split": "test",
+      "image_path": "images/test/315e0e7f1f83980c.jpg",
+      "label_path": "labels/test/315e0e7f1f83980c.txt",
+      "sha256": "8ed93c964087fc1d786907fb0feb01a6540b0ad45b695baac3ab3d801b97f74a",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/3/2477/3729366193_89e2dc2a17_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/handvapensamlingen/3729366193",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Askild Antonsen",
+        "title": "FMU.201296"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "31fb2c34bfc10ac5",
+      "split": "test",
+      "image_path": "images/test/31fb2c34bfc10ac5.jpg",
+      "label_path": "labels/test/31fb2c34bfc10ac5.txt",
+      "sha256": "67316771cf8a390b86ec523753ffaefeb115a8479d783bdc7b61ff64984c8451",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/3493/3205743883_536d3a2853_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/carbonnyc/3205743883",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "David Goehring",
+        "title": "Spork Plus"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "324f0b02b6a0e60a",
+      "split": "test",
+      "image_path": "images/test/324f0b02b6a0e60a.jpg",
+      "label_path": "labels/test/324f0b02b6a0e60a.txt",
+      "sha256": "dd70249092e3ce7aa653713e94f45123379b9fe0f98a929483872c21406e6663",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/3/2518/3717777990_4ca0b666ec_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/brandonthemandon/3717777990",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Brandon",
+        "title": "Post STP Tan Lines"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "335eb45678a545cc",
+      "split": "test",
+      "image_path": "images/test/335eb45678a545cc.jpg",
+      "label_path": "labels/test/335eb45678a545cc.txt",
+      "sha256": "f8200165b4529863af7858118faa273d198a8d4ba7628122d2e6cca066e98edc",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/4/3479/5706233467_1a105c58d2_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/restaurants_hamburg/5706233467",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Nina",
+        "title": "Chez Lenz"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "35847a40cdf07a7b",
+      "split": "test",
+      "image_path": "images/test/35847a40cdf07a7b.jpg",
+      "label_path": "labels/test/35847a40cdf07a7b.txt",
+      "sha256": "0ba7f345884ab9c9747baa8892251fbffe0b14d23f59a3f1b9f732c9cd999343",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/1/55/136508966_42f2f9f7a4_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/semarr/136508966",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Sarah Marriage",
+        "title": "Big Bowl of Pickles"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "36d35476667b50ae",
+      "split": "test",
+      "image_path": "images/test/36d35476667b50ae.jpg",
+      "label_path": "labels/test/36d35476667b50ae.txt",
+      "sha256": "cecf5ba345bda29deeebda9abfba90b91dc5cfe62d0b991d3895c18ae4856bf7",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/8/7063/6789471374_c1ab42bcd3_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/11045073@N05/6789471374",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Brett",
+        "title": "Strider TAD SnG CC"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "377141870cc96a71",
+      "split": "test",
+      "image_path": "images/test/377141870cc96a71.jpg",
+      "label_path": "labels/test/377141870cc96a71.txt",
+      "sha256": "96e6eb9e82f3be05802dc4654df720427aff3655370fdf2bfd71d4e8262659e9",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/8369/8451097554_3a21598d6d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/arekolek/8451097554",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Arek Olek",
+        "title": "33/365 Kert\u00e9sz megeml\u00e9kez\u00e9s"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "37b94b9f68f50be0",
+      "split": "test",
+      "image_path": "images/test/37b94b9f68f50be0.jpg",
+      "label_path": "labels/test/37b94b9f68f50be0.txt",
+      "sha256": "be9895364ed2a383d92c9267b6bb504ed135d7a065e49b8e482cda8caf4b5de5",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/4080/4946633251_bf38ea8df1_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/pearlmatic/4946633251",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Pearlmatic",
+        "title": "Chief Joseph by Moorehouse"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "397308bc2b00c668",
+      "split": "test",
+      "image_path": "images/test/397308bc2b00c668.jpg",
+      "label_path": "labels/test/397308bc2b00c668.txt",
+      "sha256": "4a70054ca546b415808b20f7c8105d7e06d3b5b2c6cbb3893fcff0c14283d45e",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/5/4117/5022540335_40ae9da6ba_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/cooks-and-kitchens/5022540335",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Cooks &amp; Kitchens",
+        "title": "Round Cake Tin Stack"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3aa28e4b22e4c85c",
+      "split": "test",
+      "image_path": "images/test/3aa28e4b22e4c85c.jpg",
+      "label_path": "labels/test/3aa28e4b22e4c85c.txt",
+      "sha256": "4100ae1faa37619118f35db14c7553308a7227c865976f8115825b9bb803ba4e",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/04dr76w"
+      ],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/1/21/28121813_a3a91fa41e_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/flissphil/28121813",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Phillip Capper",
+        "title": "ABC of Martinborough wines, Wairarapa, New Zealand, 24 July 2005"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3b23c9d7127548ac",
+      "split": "test",
+      "image_path": "images/test/3b23c9d7127548ac.jpg",
+      "label_path": "labels/test/3b23c9d7127548ac.txt",
+      "sha256": "63386080836d2afa12c4be5d438ce02180696e73c11d686e03ef8cc955a0c1e4",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/5/4152/4969715168_577cff5a52_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/capcase/4969715168",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "James Case",
+        "title": "Cold Steel SRK"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3b302e0069a54629",
+      "split": "test",
+      "image_path": "images/test/3b302e0069a54629.jpg",
+      "label_path": "labels/test/3b302e0069a54629.txt",
+      "sha256": "06c546d42737eb3576e30fa228ca2756ee4be2fad5741da7c32fc69f6f7968da",
+      "target_box_count": 5,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/2/1194/567317326_3b115c52e5_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/karpidis/567317326",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Andreas Kontokanis",
+        "title": "KIF_1924.JPG"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3b36a27911aa8403",
+      "split": "test",
+      "image_path": "images/test/3b36a27911aa8403.jpg",
+      "label_path": "labels/test/3b36a27911aa8403.txt",
+      "sha256": "3a1e26300b9aae320a1c6655aa3424e792ccbc95099acbba5b4b7db320a64a33",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/7341/11806974886_22da75401b_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/mauroescritor/11806974886",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "MAURO CATEB",
+        "title": "Pomegranate"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3c9bf8b993185c60",
+      "split": "test",
+      "image_path": "images/test/3c9bf8b993185c60.jpg",
+      "label_path": "labels/test/3c9bf8b993185c60.txt",
+      "sha256": "ac51df683bed4f73a05bd0f421c8ddfc6a18cd49cfa09668f0c98ec35b9c23e1",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/2096/2233932670_c6dab8b204_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/9677916@N03/2233932670",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "beezlebubba",
+        "title": "henry-right-arm"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3cdc3ef9a1c5f660",
+      "split": "test",
+      "image_path": "images/test/3cdc3ef9a1c5f660.jpg",
+      "label_path": "labels/test/3cdc3ef9a1c5f660.txt",
+      "sha256": "09809fca9d289cabf8869e9bf734df61a6364f135a0055c8aa242eef896f3570",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/02s195"
+      ],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/4112/5024751041_bf1e878848_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lisa_at_home/5024751041",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Lisa L",
+        "title": "White wedding"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3d9caeab1ec3876a",
+      "split": "test",
+      "image_path": "images/test/3d9caeab1ec3876a.jpg",
+      "label_path": "labels/test/3d9caeab1ec3876a.txt",
+      "sha256": "296805cc8e7136260eb1758ebc42c1bf7da2c37e71c6d151c62d93e7ac200dff",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/8/7442/8762687729_15de280a71_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/daichange2/8762687729",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "daichange2",
+        "title": "20130425-white-dish"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "3e97457907892103",
+      "split": "test",
+      "image_path": "images/test/3e97457907892103.jpg",
+      "label_path": "labels/test/3e97457907892103.txt",
+      "sha256": "ae647961dc24a1fada09ab42d715fec0008202d5e8d5ab0d512444d3fa00b3d5",
+      "target_box_count": 5,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/3930/15386335082_1d618ef0f9_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lotuspilgrim/15386335082",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Janey",
+        "title": "Untitled"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "400b8e6960a67be0",
+      "split": "test",
+      "image_path": "images/test/400b8e6960a67be0.jpg",
+      "label_path": "labels/test/400b8e6960a67be0.txt",
+      "sha256": "18bd5c1a1197db5c80ce63a297d6924b47327fab791fa35199a68012624c9ec2",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/5148/5625875561_468926ce6b_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/juxdotcom/5625875561",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jux",
+        "title": "Bowl"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "43009247663c482b",
+      "split": "test",
+      "image_path": "images/test/43009247663c482b.jpg",
+      "label_path": "labels/test/43009247663c482b.txt",
+      "sha256": "02d4d79ce13ea55f14279f1b1483b5a8331edd032eb372d1030b42d8eefc01a0",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/7/6014/6012976960_2e434bc47f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/caguard/6012976960",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "California National Guard",
+        "title": "Sgt. 1st Class Scarpella gauges the distance to the plate in preparation to throw out the first pitch"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "4595ffb9ae02fe4f",
+      "split": "test",
+      "image_path": "images/test/4595ffb9ae02fe4f.jpg",
+      "label_path": "labels/test/4595ffb9ae02fe4f.txt",
+      "sha256": "73a8616d2ef6d15aac23b808495bd4b1755d4cbf6ff716f886b85ffd32ad7ef8",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/4/3876/15109990886_da744d6695_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/johnragai/15109990886",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "John Ragai",
+        "title": "Child amongst birds | Lebuh Ampang | Aug 30"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "469704419e41662d",
+      "split": "test",
+      "image_path": "images/test/469704419e41662d.jpg",
+      "label_path": "labels/test/469704419e41662d.txt",
+      "sha256": "72513a83394321ce97112f9706085892ec7c0a8ff133c7c2f6d1aa18db5f2519",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/4/3770/10766131764_e4fb12153a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/caspargirl/10766131764/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "CasparGirl",
+        "title": "Halloween at Dick's"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "4825fedac89b9861",
+      "split": "test",
+      "image_path": "images/test/4825fedac89b9861.jpg",
+      "label_path": "labels/test/4825fedac89b9861.txt",
+      "sha256": "ad348241bac5d576ddf3d16a4ea26cc52198ed6702c5728ff30de27bbf6f2666",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/3905/14826610579_26f49bd12d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jarias74/14826610579",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Javier Arias",
+        "title": "paseos-urbanos-1-4"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "49d36ad06abf28b6",
+      "split": "test",
+      "image_path": "images/test/49d36ad06abf28b6.jpg",
+      "label_path": "labels/test/49d36ad06abf28b6.txt",
+      "sha256": "eafdf522e4a48d35a9740d41a4fa3214cd3f4af4140d4b4006e568ead42404b0",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/8125/8661147728_69e2a7864f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/mejiaperalta/8661147728",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jorge Mej\u00eda peralta",
+        "title": "IMG_2505"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "4ada17b2e107ffc1",
+      "split": "test",
+      "image_path": "images/test/4ada17b2e107ffc1.jpg",
+      "label_path": "labels/test/4ada17b2e107ffc1.txt",
+      "sha256": "1582e751554e05a057d7abb48330ae311112fd9f586144cef65ffd731a43b7df",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/2801/4404106208_c54530f0c4_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jenniferboldt/4404106208",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jennifer Boldt",
+        "title": "Jennifer Boldt - Mario Cubas"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "4b575071d23aa0dd",
+      "split": "test",
+      "image_path": "images/test/4b575071d23aa0dd.jpg",
+      "label_path": "labels/test/4b575071d23aa0dd.txt",
+      "sha256": "5bf91c5e0663231ee985f48b5ba683e5ae6dce780342ac28207977c348026959",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/4/3551/3391995198_e1f7bd6965_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/giustino/3391995198/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Justin Clements",
+        "title": "Alfeo Florio Clements - 28th March 2009 006a"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "4cb9ce10bca1ed2f",
+      "split": "test",
+      "image_path": "images/test/4cb9ce10bca1ed2f.jpg",
+      "label_path": "labels/test/4cb9ce10bca1ed2f.txt",
+      "sha256": "02a2067f696facdfa116853ce533c189f91ec36ac6602cd5dd80f8f9175df0f8",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/7/6123/5981039860_4e95bacf98_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/9976893@N04/5981039860",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "qarylla",
+        "title": "Tiny scoops only"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "4cbac998b5eb1ae4",
+      "split": "test",
+      "image_path": "images/test/4cbac998b5eb1ae4.jpg",
+      "label_path": "labels/test/4cbac998b5eb1ae4.txt",
+      "sha256": "bf0585f04d08d212ead708945a69aa6bcd78db010058b66f59b8f92dcbc6dd53",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/8581/16497741279_de7348fa31_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/tomhilton/16497741279",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Tom Hilton",
+        "title": "History Expo 07"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "50152080c0ecfb56",
+      "split": "test",
+      "image_path": "images/test/50152080c0ecfb56.jpg",
+      "label_path": "labels/test/50152080c0ecfb56.txt",
+      "sha256": "d22963299f4eb479d6aaf0a5962435efaaabeab4d4ba941187b0be15fb2f311f",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/3133/2730999404_4d09261bd7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/charkes/2730999404",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Charles Willgren",
+        "title": "SSPX0030"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "53e136b6d0236010",
+      "split": "test",
+      "image_path": "images/test/53e136b6d0236010.jpg",
+      "label_path": "labels/test/53e136b6d0236010.txt",
+      "sha256": "d2234734164393149cc4664181dd0e59c7e48dc0895f553cc515f03406e8d19f",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/2130/1642581931_ba2248b0e7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/bromley/1642581931",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "John Bromley",
+        "title": "DSC01316.JPG"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "5500c021375abb01",
+      "split": "test",
+      "image_path": "images/test/5500c021375abb01.jpg",
+      "label_path": "labels/test/5500c021375abb01.txt",
+      "sha256": "268833d7f319c9fc97fd24330afa371f4142ede09f995162635e8dc023c09e48",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/8358/8386298741_f2a6284821_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/homestilo/8386298741",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "homestilo",
+        "title": "rosslab creamer & bowl"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "5662867280c8beb9",
+      "split": "test",
+      "image_path": "images/test/5662867280c8beb9.jpg",
+      "label_path": "labels/test/5662867280c8beb9.txt",
+      "sha256": "9d0cf2f34b7dbbb03568d96759c21652e3184ab422e194091ea7f026d2de1f54",
+      "target_box_count": 4,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/9/8339/8227995437_5894f5cb85_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lucks/8227995437",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "luck_s",
+        "title": "NMFSHLE and MBC 1"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "58bac0dd7d3e7a51",
+      "split": "test",
+      "image_path": "images/test/58bac0dd7d3e7a51.jpg",
+      "label_path": "labels/test/58bac0dd7d3e7a51.txt",
+      "sha256": "ebc933c6ccaa24ef79b9fea7e0130481da0d543f17d21a6458308d05108623f0",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/7171/6417908649_b6a2970283_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jonwestra78/6417908649",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jon Westra",
+        "title": "pea on plate"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "5a52c7e3746b62a4",
+      "split": "test",
+      "image_path": "images/test/5a52c7e3746b62a4.jpg",
+      "label_path": "labels/test/5a52c7e3746b62a4.txt",
+      "sha256": "79639d9111cb834b5471963e18335e898b1df17409ccc7eab09a8dfa9c5f628e",
+      "target_box_count": 3,
+      "hard_negative_labels": [
+        "/m/02jvh9",
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/3564/3467338552_58dc427cd4_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/fuzzy/3467338552",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Fuzzy Gerdes",
+        "title": "Silverware"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "5bc21601ccdc7544",
+      "split": "test",
+      "image_path": "images/test/5bc21601ccdc7544.jpg",
+      "label_path": "labels/test/5bc21601ccdc7544.txt",
+      "sha256": "3e460e002c4ae392f2a64a49135043f30a1f1a90109e720da517f80457cc7a92",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/5496/12100603235_a3157097c7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/hm7/12100603235",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "se7en",
+        "title": "\u798f\u795e\u6f2c\u3051\u304c\u5225\u76db\u308a\u3067\u51fa\u3066\u304d\u305fw"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "5dd9ea57ca394747",
+      "split": "test",
+      "image_path": "images/test/5dd9ea57ca394747.jpg",
+      "label_path": "labels/test/5dd9ea57ca394747.txt",
+      "sha256": "c35ea0df2fdfc37d4a813481ed2edd56dfc010f5a1fc7c898abf2132456ba311",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/133/369101790_0a5338ba79_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/vmario/369101790",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Mariusz Chilmon",
+        "title": "Camillus CUDA EDC na kieszeni"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "6021c7a7b1a4df68",
+      "split": "test",
+      "image_path": "images/test/6021c7a7b1a4df68.jpg",
+      "label_path": "labels/test/6021c7a7b1a4df68.txt",
+      "sha256": "f64bade591d538eb80b77d110409f4534c3f2374edba74d75fe6d755cb258572",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/8/7226/7169324317_528681fb51_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rodeime/7169324317/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Roderick Eime",
+        "title": "Vanuatu Scuba Diving"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "617337b5e511836b",
+      "split": "test",
+      "image_path": "images/test/617337b5e511836b.jpg",
+      "label_path": "labels/test/617337b5e511836b.txt",
+      "sha256": "b1300da2c8b936a9d9d888a78b798c59525090b7237606122775eddce9765b1c",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/6/5454/8979716119_2ea97775ef_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/tpholland/8979716119/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "tpholland",
+        "title": "Nom nom"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "636040fd677df9fa",
+      "split": "test",
+      "image_path": "images/test/636040fd677df9fa.jpg",
+      "label_path": "labels/test/636040fd677df9fa.txt",
+      "sha256": "786aacc31f43a14733b82027c71b3608373250a3f1a61aadc338a9c59ab1d2b6",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/8/7594/16986896286_be69b7f323_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/onenuttymama/16986896286",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "onenuttymama",
+        "title": "Touch up #painting with a #toddler around. First time I turned my back on the lid, this happened."
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "639a593e4a78676c",
+      "split": "test",
+      "image_path": "images/test/639a593e4a78676c.jpg",
+      "label_path": "labels/test/639a593e4a78676c.txt",
+      "sha256": "87520b85191307f926984e083f50b9a538b064282e9fb6b890cd5cfb3e9b1289",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/4/3159/2544484546_aa4a79c473_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/8363028@N08/2544484546",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "DeusXFlorida (9,099,774 views) - thanks guys!",
+        "title": "knives018"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "63bba43a3b13bd48",
+      "split": "test",
+      "image_path": "images/test/63bba43a3b13bd48.jpg",
+      "label_path": "labels/test/63bba43a3b13bd48.txt",
+      "sha256": "2cacfae7620983433db622ff53d4bf20caafbc0c2b32a1e95d88fb717447cfec",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/3/2408/1535521354_35a55eb9d8_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/takaokun/1535521354",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "takaokun",
+        "title": "DSC07216.JPG"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "64188853ee8987f5",
+      "split": "test",
+      "image_path": "images/test/64188853ee8987f5.jpg",
+      "label_path": "labels/test/64188853ee8987f5.txt",
+      "sha256": "3854cdad18d88c3a4eeef3446e0345195bec118cc3868519b8fb36f8dc401c5a",
+      "target_box_count": 22,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/126/355183163_4139338bf6_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/skylerbug/355183163",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Lisa Schaffer",
+        "title": "Bach to Rock : Caryn Lin"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "64d9d0773c67dfd2",
+      "split": "test",
+      "image_path": "images/test/64d9d0773c67dfd2.jpg",
+      "label_path": "labels/test/64d9d0773c67dfd2.txt",
+      "sha256": "9bc5c26e35cc47b7e6dd4a85bfb196eb94235a88235d68dfc3348425cc549a17",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/7062/6935577787_010bc528fd_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/11045073@N05/6935577787",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Brett",
+        "title": "TAD Brian Fellhoelter Ti Compact Dauntless"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "6c64f9658923b307",
+      "split": "test",
+      "image_path": "images/test/6c64f9658923b307.jpg",
+      "label_path": "labels/test/6c64f9658923b307.txt",
+      "sha256": "81eaeee5c27beab2b8e507f6a10445acba59a7e95f378e5c7984a8235c835ba6",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/3320/4617765323_db4d450df3_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/fdctsevilla/4617765323",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Fondo Antiguo de la Universidad de Sevilla",
+        "title": "1027167"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "6c985115d83cd31a",
+      "split": "test",
+      "image_path": "images/test/6c985115d83cd31a.jpg",
+      "label_path": "labels/test/6c985115d83cd31a.txt",
+      "sha256": "1b4c6d520de24f691469b49cf4790fb3713031832969c4c0f3ea7ed5249e1a1c",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/1/8/11285673_cb5e242171_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/sa_ku_ra/11285673",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "sakura",
+        "title": "tea cups"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "6cdc340d7b04b76c",
+      "split": "test",
+      "image_path": "images/test/6cdc340d7b04b76c.jpg",
+      "label_path": "labels/test/6cdc340d7b04b76c.txt",
+      "sha256": "454d2d93df192428202812d4b3b9da13302b76240ca1df95003144bb07667c3f",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/1/91/254346095_b58855ba3d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/yassef/254346095",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Yassef Brice\u00f1o Garc\u00eda",
+        "title": "Tatuaje"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "6f5b4f3f60ab2606",
+      "split": "test",
+      "image_path": "images/test/6f5b4f3f60ab2606.jpg",
+      "label_path": "labels/test/6f5b4f3f60ab2606.txt",
+      "sha256": "48d9fed9beaf8c2ad488a9fe89950891498943576233e337bcaceb4f0edd1b30",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/3954/14953078493_0eed3f8f8b_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/stone-soup/14953078493",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "jules",
+        "title": "pea lentil 'risotto'"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "701d9f182fd8b979",
+      "split": "test",
+      "image_path": "images/test/701d9f182fd8b979.jpg",
+      "label_path": "labels/test/701d9f182fd8b979.txt",
+      "sha256": "00a2238570e3c1bd64ca13d1fdbf2ee6608e452b2b581b62f6046cf20c14da4d",
+      "target_box_count": 2,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/3/2454/3664362762_528fe2d6bf_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/pinmonkeypress/3664362762",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "pinmonkeypress",
+        "title": "Mustard Yellow B_1"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "716b259142d82f97",
+      "split": "test",
+      "image_path": "images/test/716b259142d82f97.jpg",
+      "label_path": "labels/test/716b259142d82f97.txt",
+      "sha256": "c6d86366d464cb11f32aa2efc67bc50c19e145df6f3344dbe1b3665b5d95d7a4",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/3460/4557237492_26b7389144_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/9391282@N05/4557237492",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "crazyad0boy",
+        "title": "Pocket Knife"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "720b916c3c6fee3b",
+      "split": "test",
+      "image_path": "images/test/720b916c3c6fee3b.jpg",
+      "label_path": "labels/test/720b916c3c6fee3b.txt",
+      "sha256": "312ea4e9614d563e9d0b3a089a9bbe69e6d9cf9ca0e1e93577c7f95ae9c81681",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/6/5300/5589222331_fca4895e5d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/neeta_lind/5589222331/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Neeta Lind",
+        "title": "IMG_5420"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7278be99b13cf494",
+      "split": "test",
+      "image_path": "images/test/7278be99b13cf494.jpg",
+      "label_path": "labels/test/7278be99b13cf494.txt",
+      "sha256": "729ba0945d28d352438dcb54b1aa5d4521b00ea7720d8dbffb3fbe854fab0f94",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/2525/4142751628_1d7caf801d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/angstdei/4142751628",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Timothy Tolle",
+        "title": "Johnny Mnemonic pinball machine!!!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "72b9e240ded2e5d1",
+      "split": "test",
+      "image_path": "images/test/72b9e240ded2e5d1.jpg",
+      "label_path": "labels/test/72b9e240ded2e5d1.txt",
+      "sha256": "20b4295d18a77011ba327eb1e6d47ca4ae5b483f100950b764127551cc636ee0",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/7568/15964802571_2209ffc811_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/51792270@N03/15964802571",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "twintiger007",
+        "title": "Gorham Sterling Silver Spoons-4"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "72fb8a262020b9d3",
+      "split": "test",
+      "image_path": "images/test/72fb8a262020b9d3.jpg",
+      "label_path": "labels/test/72fb8a262020b9d3.txt",
+      "sha256": "95463ae934a2d263dff29d4bfef5c67587051a89133c4cb4f70028f293d51529",
+      "target_box_count": 5,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/8603/16037070752_7b2e66ecee_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/dinnerseries/16037070752",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Didriks",
+        "title": "Artichoke Centerpiece"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "735bd6a9386ca97b",
+      "split": "test",
+      "image_path": "images/test/735bd6a9386ca97b.jpg",
+      "label_path": "labels/test/735bd6a9386ca97b.txt",
+      "sha256": "025c8568062407b08d0380d359654b71569fb1eac8340da7e38c6a181dd837f2",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/1/160/381492137_15da6df37c_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/sompops/381492137",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Sompop S",
+        "title": "Angelina Jolie"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7372d3af340280f2",
+      "split": "test",
+      "image_path": "images/test/7372d3af340280f2.jpg",
+      "label_path": "labels/test/7372d3af340280f2.txt",
+      "sha256": "f86ebebb17a45fd293e8426525941cd368745ae8ede6d98989c337a48767a608",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/7173/6400801825_9a38f10c4e_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/teedle/6400801825",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Tasha",
+        "title": "breakfastquinoa1"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7402eddf9fb8c9ec",
+      "split": "test",
+      "image_path": "images/test/7402eddf9fb8c9ec.jpg",
+      "label_path": "labels/test/7402eddf9fb8c9ec.txt",
+      "sha256": "be5fad06367d1fdcc902ff9adee268b73ae0c217ef4620dc4835de79897aa607",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/4/3245/2673380373_6b4f5b2b33_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/26923422@N07/2673380373",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ran Zwigenberg",
+        "title": "suteki 2"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7410cc2940a96eae",
+      "split": "test",
+      "image_path": "images/test/7410cc2940a96eae.jpg",
+      "label_path": "labels/test/7410cc2940a96eae.txt",
+      "sha256": "318667cd9da836d9bf8893b1baee623d0eca8eed558818a60b06637fedbc7f15",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/3/2456/3601158488_1c70cc9e81_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/mrbill/3601158488",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Bill Bradford",
+        "title": "Table Lodge"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7419a38df58790ad",
+      "split": "test",
+      "image_path": "images/test/7419a38df58790ad.jpg",
+      "label_path": "labels/test/7419a38df58790ad.txt",
+      "sha256": "1cedeaa62081a5441b5d211c05d838c396680c2f999241a89474d323008a5a47",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/4/3055/3106119556_5b0303116a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/malico/3106119556/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ian Murphy",
+        "title": "Megan Murphy (11)"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "76880c36f38c01df",
+      "split": "test",
+      "image_path": "images/test/76880c36f38c01df.jpg",
+      "label_path": "labels/test/76880c36f38c01df.txt",
+      "sha256": "12cb8bfee42d4eadaba165e3de585052b5f7ccf1051af29f51e37cf5d401bfab",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/8/7327/9152217036_c83ecbb188_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/enixii/9152217036",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "chia ying Yang",
+        "title": "IMG_3055"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "78aa63805adf7ec9",
+      "split": "test",
+      "image_path": "images/test/78aa63805adf7ec9.jpg",
+      "label_path": "labels/test/78aa63805adf7ec9.txt",
+      "sha256": "a5c510886381ea9e9feff3d276e2e9378db43748fd026b5c44a063351b0d48f7",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/6/5180/5501072823_868d4ea538_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/sunchild123/5501072823",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "sunchild123",
+        "title": "Organ Practice"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7acbf7be29f38c37",
+      "split": "test",
+      "image_path": "images/test/7acbf7be29f38c37.jpg",
+      "label_path": "labels/test/7acbf7be29f38c37.txt",
+      "sha256": "200932cdaae9a7a79c14c1470ef68afe58f92f6f2741c4c120ed3f564d2f45f2",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/2776/4240260649_e6b8402760_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/particlem/4240260649",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "particlem",
+        "title": "Spoon making"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7b5b05bc322b0ac1",
+      "split": "test",
+      "image_path": "images/test/7b5b05bc322b0ac1.jpg",
+      "label_path": "labels/test/7b5b05bc322b0ac1.txt",
+      "sha256": "9d8d962720e2fe3194df9562b8a292a6ce35aa040a7db5abac0b1160194f7817",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/3406/3261783620_8b4570a0b7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/pocarles/3261783620",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Pierre-Olivier Carles",
+        "title": "Mr Eggs"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7f00e660a2392055",
+      "split": "test",
+      "image_path": "images/test/7f00e660a2392055.jpg",
+      "label_path": "labels/test/7f00e660a2392055.txt",
+      "sha256": "9304338ff609bb88235d039e7f0106def2ae635110989a78648fae1f3d5195a6",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/02s195"
+      ],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/6176/6239758929_4f8fa2e047_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jessicatam/6239758929",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "jessicahtam",
+        "title": "Sunflowers"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "7ffc52d9669e0d61",
+      "split": "test",
+      "image_path": "images/test/7ffc52d9669e0d61.jpg",
+      "label_path": "labels/test/7ffc52d9669e0d61.txt",
+      "sha256": "eb7feefbc8ca995d3018763b1eb13fe322e5906dd3ba2cf46954a878c3c50ef8",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/8588/16104689516_67dd5c749c_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/128345822@N05/16104689516",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Lauren Quataert",
+        "title": "A Day in the Life of"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "800cfafee3e2bcfe",
+      "split": "test",
+      "image_path": "images/test/800cfafee3e2bcfe.jpg",
+      "label_path": "labels/test/800cfafee3e2bcfe.txt",
+      "sha256": "39649591ea2b32de22b5bd52cae62cf95bb2347a82b6d502bf0efcdfa71129b8",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/8/7397/9661340108_2b4563bb7d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/olegshpyrko/9661340108",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Oleg.",
+        "title": "IMG_7240"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "81a84a3ee301a246",
+      "split": "test",
+      "image_path": "images/test/81a84a3ee301a246.jpg",
+      "label_path": "labels/test/81a84a3ee301a246.txt",
+      "sha256": "217f80f9817d803fc045b9a663158d42f948f29bd53ee9de2b527d1f0807a799",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/376/17862659014_38f1af3348_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/cmrnrb/17862659014",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "cmrnrb",
+        "title": "cara_634"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8223e3dec9802fe7",
+      "split": "test",
+      "image_path": "images/test/8223e3dec9802fe7.jpg",
+      "label_path": "labels/test/8223e3dec9802fe7.txt",
+      "sha256": "654dda22c830a695513a1999ec86f273a03213159fafb584ac741c9c5aa35dad",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/3833/11016359456_9a0482693a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/vialbost/11016359456",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Fr\u00e9d\u00e9rique Voisin-Demery",
+        "title": "Bol \u00e0 oreilles"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "831fa26d4faa2df0",
+      "split": "test",
+      "image_path": "images/test/831fa26d4faa2df0.jpg",
+      "label_path": "labels/test/831fa26d4faa2df0.txt",
+      "sha256": "45996ff21bcf7d8ca3dd3e070257d56cd4f7157bf4a5e8f69d15acf50fa131d0",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/7202/7049118853_6267d7c181_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/gleepy/7049118853",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Curtis Anderson",
+        "title": "dsc_6029"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "838f0026faad30ac",
+      "split": "test",
+      "image_path": "images/test/838f0026faad30ac.jpg",
+      "label_path": "labels/test/838f0026faad30ac.txt",
+      "sha256": "c5a1b410653da666c6a89eaffc0d6d93931bc2057af8b8c9f34b42d5c5d61994",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/7/6135/6014634161_2f74d3d5ac_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/tusnelda/6014634161",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "storebukkebruse",
+        "title": "Nice knife, eh!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8925ca9fd908cd24",
+      "split": "test",
+      "image_path": "images/test/8925ca9fd908cd24.jpg",
+      "label_path": "labels/test/8925ca9fd908cd24.txt",
+      "sha256": "81723d037a0fc93f6732fd45eafaa363440749139e29fa1389d535c3fd5a9556",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/7250/6856949510_07f50724b0_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/capcase/6856949510",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "James Case",
+        "title": "Buck Ranger 113"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8ca97ce5494d7050",
+      "split": "test",
+      "image_path": "images/test/8ca97ce5494d7050.jpg",
+      "label_path": "labels/test/8ca97ce5494d7050.txt",
+      "sha256": "8f82ce1d8310fc560d01cd428a7d846d5513cf1b915274a31e990f3ac7572987",
+      "target_box_count": 5,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/5517/9447655992_d133ab272d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/clemensv/9447655992",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Clemens Vasters",
+        "title": "U-Boot Typ XXI U-2540 (&quot;Wilhelm Bauer&quot;)"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8d22a40be24bcfc1",
+      "split": "test",
+      "image_path": "images/test/8d22a40be24bcfc1.jpg",
+      "label_path": "labels/test/8d22a40be24bcfc1.txt",
+      "sha256": "0ba73785d190beb4e2923a8bd523bb466c5d46c65de4b43b368047519cb8bd4b",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/4114/4791778263_b0b241be4f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/free-stock/4791778263",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Emilian Robert Vicol",
+        "title": "Strike match"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8d7fdbe0a3ad74dd",
+      "split": "test",
+      "image_path": "images/test/8d7fdbe0a3ad74dd.jpg",
+      "label_path": "labels/test/8d7fdbe0a3ad74dd.txt",
+      "sha256": "b640724b3268d2031a8df9ced4c72f412292d9f5fe32d08b8dc900c18f206cc5",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/050k8"
+      ],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/6/5258/5460676462_090954f7fd_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/stevendepolo/5460676462",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Steven Depolo",
+        "title": "Palm Centro Verizon Cell Phone February 17, 20111"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8e5632d35c91e78d",
+      "split": "test",
+      "image_path": "images/test/8e5632d35c91e78d.jpg",
+      "label_path": "labels/test/8e5632d35c91e78d.txt",
+      "sha256": "7bf46edfae98a0ac5952cb97aaa1eaa668c3b2841100fca24e33f43c0edb3f5b",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/6/5090/5340198633_70d8f5d309_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/editor/5340198633",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Bart Everson",
+        "title": "Cuke 'til You Puke"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8e8faee8f96d8b51",
+      "split": "test",
+      "image_path": "images/test/8e8faee8f96d8b51.jpg",
+      "label_path": "labels/test/8e8faee8f96d8b51.txt",
+      "sha256": "ac0b26dbcd5dab942062c633cdcc2d4823250156b80a1f4bd2667207121c413b",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/5614/15378536839_f60c37d3df_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/kaichanvong/15378536839",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Kai Chan Vong",
+        "title": "&quot;That isn't a knife. THIS is a knife.&quot;"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "8e9fb0bc4b2ad9b9",
+      "split": "test",
+      "image_path": "images/test/8e9fb0bc4b2ad9b9.jpg",
+      "label_path": "labels/test/8e9fb0bc4b2ad9b9.txt",
+      "sha256": "6c0d3083d464130a8b906ba4c8996a999ae8d75bc9660c5d51e7561732b29650",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/8/7450/14196627711_4a09d83259_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/bonsoni_uk/14196627711",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Bonsoni.com",
+        "title": "Only on Bonsoni!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "906f1ea2cfc6bd23",
+      "split": "test",
+      "image_path": "images/test/906f1ea2cfc6bd23.jpg",
+      "label_path": "labels/test/906f1ea2cfc6bd23.txt",
+      "sha256": "0ff67d8958184fcf825326bc412bac40866fc8970d21b7cd69798f3915194059",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/3637/3356230392_f2d5e12d01_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/gusilu/3356230392/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "chispita_666",
+        "title": "Chocolate coffee mousse"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "90da3247b9538f86",
+      "split": "test",
+      "image_path": "images/test/90da3247b9538f86.jpg",
+      "label_path": "labels/test/90da3247b9538f86.txt",
+      "sha256": "6b0c059b4332bce4555fd9e0c271f238426322eb2fc013406151a881b243be32",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/7198/6789476700_86209c8333_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/11045073@N05/6789476700",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Brett",
+        "title": "Dervish Tribe Exclusive Silverfish"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "93bd25e8154bb8b9",
+      "split": "test",
+      "image_path": "images/test/93bd25e8154bb8b9.jpg",
+      "label_path": "labels/test/93bd25e8154bb8b9.txt",
+      "sha256": "c601bd53adbdfba4935b0f2667ae5065c3984cbb80b7a74ebbb51121af8570dc",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/8/7163/6723932213_8cc48f6735_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ironsidemma/6723932213",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Team Ironside",
+        "title": "Fort-Worth-BJJ-MMA-Jiu-Jitsu-Boxing-Hurst-Euless-Tx_ - 030"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "94483bfaa9014584",
+      "split": "test",
+      "image_path": "images/test/94483bfaa9014584.jpg",
+      "label_path": "labels/test/94483bfaa9014584.txt",
+      "sha256": "a4ffae15b7f6911d891920c09b36d33d1377756e369a01261975de643a260259",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/144/362273516_3ddf6607eb_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/34734375@N00/362273516/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "d2un",
+        "title": "0119200701"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "946c74a747fbb202",
+      "split": "test",
+      "image_path": "images/test/946c74a747fbb202.jpg",
+      "label_path": "labels/test/946c74a747fbb202.txt",
+      "sha256": "6d611d57d7760b2421348f5cba334f07b352b5d1e4e4037f66ebd6d49f0ad46d",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/7555/16079982696_24d8dbf67e_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/chrisbenseler/16079982696",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Christian Benseler",
+        "title": "Bolinho de bacalhau da vov\u00f3"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "947df322fb283e20",
+      "split": "test",
+      "image_path": "images/test/947df322fb283e20.jpg",
+      "label_path": "labels/test/947df322fb283e20.txt",
+      "sha256": "c35fef87fa2d722de7e25d972ded490285f5f6a1d92b0c0c6eab5bb3ba710de1",
+      "target_box_count": 3,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/3603/3376898925_3e45ef16ff_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/evmaroon/3376898925",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "EvinDC",
+        "title": "Cup of tea"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "952482f24d7d62e8",
+      "split": "test",
+      "image_path": "images/test/952482f24d7d62e8.jpg",
+      "label_path": "labels/test/952482f24d7d62e8.txt",
+      "sha256": "000ba15300b2ee163ca6330c65dd1645edf9b839170e4a2083de543e20041105",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/4/3689/13167510693_a66e21b0a6_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/stevendepolo/13167510693",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Steven Depolo",
+        "title": "Turkish coffee"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "98f254b8353a9d0c",
+      "split": "test",
+      "image_path": "images/test/98f254b8353a9d0c.jpg",
+      "label_path": "labels/test/98f254b8353a9d0c.txt",
+      "sha256": "275702ee3d8cf6fe66b700f2d7ccb5351d95329edacf174568b8b3942ec62098",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/4/3026/2856369618_7108409362_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lingdezign/2856369618",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ling Manh Nguyen Tran",
+        "title": "VERY SEXY DUYEN ANH"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "993ceb4b64a7713c",
+      "split": "test",
+      "image_path": "images/test/993ceb4b64a7713c.jpg",
+      "label_path": "labels/test/993ceb4b64a7713c.txt",
+      "sha256": "4dd67405ee537ebfe5e11e4fe3a5c31669d9bbf55c4bdbd22e0616b2c74e477f",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/1/444/19989890029_ec1559c69f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rayb777/19989890029",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "rayb777",
+        "title": "They made us eat ice cream at work today    #365"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "9deb71d5644ee395",
+      "split": "test",
+      "image_path": "images/test/9deb71d5644ee395.jpg",
+      "label_path": "labels/test/9deb71d5644ee395.txt",
+      "sha256": "8d5bced4bf750c4a1f5e3b49662fbcd5f314416b9404dc5d9d8afd8c10f4ac56",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/138/318658541_8df3ec4834_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/greggoconnell/318658541",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Gregg O&#x27;Connell",
+        "title": "Eskimo Kissing"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "9efc3484537c7580",
+      "split": "test",
+      "image_path": "images/test/9efc3484537c7580.jpg",
+      "label_path": "labels/test/9efc3484537c7580.txt",
+      "sha256": "cd2ab058585d29f1e99e95ee5cbbe0ea8b5bd3d7e00752e751bb3f3336177a19",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/5043/5268756605_067000e3ab_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/juanktru/5268756605",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Juan Camilo Trujillo",
+        "title": "Manuela"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "9f2e428aade556fa",
+      "split": "test",
+      "image_path": "images/test/9f2e428aade556fa.jpg",
+      "label_path": "labels/test/9f2e428aade556fa.txt",
+      "sha256": "f195d08421c42ceefba013c09765f74fd3a6599c52a824db9f3e700d0be2caf6",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02jvh9",
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/5/4060/4409577407_006771642a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/xandra_lee/4409577407/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "alexandra_sklar",
+        "title": "."
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "9fab37c451471955",
+      "split": "test",
+      "image_path": "images/test/9fab37c451471955.jpg",
+      "label_path": "labels/test/9fab37c451471955.txt",
+      "sha256": "afcb6fca3fa20d197ae40c291ea4029352ae9868cd3461a64f79d6c152621d6b",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/225/507340315_b2bcb770ae_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/s_e_i/507340315",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "S_e_i",
+        "title": "P1040340"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a117028b816da528",
+      "split": "test",
+      "image_path": "images/test/a117028b816da528.jpg",
+      "label_path": "labels/test/a117028b816da528.txt",
+      "sha256": "5dad62d123819a12c6600a2d2af3d7a071f58e077995c0b48d2a37a1d8337559",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/9/8294/7729993048_4b91852069_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/kenglye/7729993048",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Keng Lye",
+        "title": "Acrylic on clear resin"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a175a6c85643e38d",
+      "split": "test",
+      "image_path": "images/test/a175a6c85643e38d.jpg",
+      "label_path": "labels/test/a175a6c85643e38d.txt",
+      "sha256": "1bc94dcece95f9aabfbb555d22501b0a534daca8e5d9b28c99b341746ea34f07",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/5/4103/5017871533_d0730e19f2_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/tomitapio/5017871533",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Tomi Tapio K",
+        "title": "Medieval plastic"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a213938c0bbea64f",
+      "split": "test",
+      "image_path": "images/test/a213938c0bbea64f.jpg",
+      "label_path": "labels/test/a213938c0bbea64f.txt",
+      "sha256": "b83ad6a662fa017866e465c1597d056b9df48fd66a73de06677c9283e4c3f84a",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/1/216/458284452_fa06e29a76_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jehervey/458284452/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "james",
+        "title": "seasoned steaks"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a3e1d2417cbbb3a6",
+      "split": "test",
+      "image_path": "images/test/a3e1d2417cbbb3a6.jpg",
+      "label_path": "labels/test/a3e1d2417cbbb3a6.txt",
+      "sha256": "51690c6ac8b0ab041e3369d54623b2e4c7291ddfbb01cce495f784d64c5bf181",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/2831/10830173406_f37a1d1997_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/marismith/10830173406",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Mari Smith",
+        "title": "Mari Smith"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a588fae416de13cd",
+      "split": "test",
+      "image_path": "images/test/a588fae416de13cd.jpg",
+      "label_path": "labels/test/a588fae416de13cd.txt",
+      "sha256": "c15b1fed05937c26cd607ed6e9448ba6f4f979be188db62cfcee52fdda2832fb",
+      "target_box_count": 2,
+      "hard_negative_labels": [
+        "/m/04dr76w"
+      ],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/8/7441/11694905373_b8a854d26e_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/tomhilton/11694905373",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Tom Hilton",
+        "title": "Drunk Rat"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a6abbe6e0eca9a68",
+      "split": "test",
+      "image_path": "images/test/a6abbe6e0eca9a68.jpg",
+      "label_path": "labels/test/a6abbe6e0eca9a68.txt",
+      "sha256": "8c124f204801661dff5a9fecd41a5ab4d5b41a9d535f4554825fe0c66ca7b67c",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/1/175/420692423_1b187fdf57_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/uits/420692423",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "John",
+        "title": "NYTimes No Knead Bread"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a6b837f3efdacbfe",
+      "split": "test",
+      "image_path": "images/test/a6b837f3efdacbfe.jpg",
+      "label_path": "labels/test/a6b837f3efdacbfe.txt",
+      "sha256": "73d022d5463bd538d87f19a65b01c445a577e77a99a96a9afaa28562949674b7",
+      "target_box_count": 4,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/8/7081/7309900536_e430bcbfa2_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/amywindsor/7309900536",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Amy Spreitzer Windsor",
+        "title": "We've taken over the Fantastic Sam's haircuttery\u2014all three boys at once!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a6dd3fce67c70565",
+      "split": "test",
+      "image_path": "images/test/a6dd3fce67c70565.jpg",
+      "label_path": "labels/test/a6dd3fce67c70565.txt",
+      "sha256": "b3d0abe0c156c8b5756914155c91c65cc7477290b7ac7a9afe4da543121b1531",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/2732/4121918001_1a0b8333a1_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rbowen/4121918001",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Rich Bowen",
+        "title": "Schrade USAF issue officer's knife"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "a72efb841a698318",
+      "split": "test",
+      "image_path": "images/test/a72efb841a698318.jpg",
+      "label_path": "labels/test/a72efb841a698318.txt",
+      "sha256": "96c47cd67eea0ad39dbcdf1c54b05db91f44520df1a4aea88b4b963d839b790c",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/9/8100/8453971762_083bbae950_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/decor8/8453971762",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "decor8 holly",
+        "title": "Delicious Bites: Plum Crumble Cake"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "aa759d605dc75af6",
+      "split": "test",
+      "image_path": "images/test/aa759d605dc75af6.jpg",
+      "label_path": "labels/test/aa759d605dc75af6.txt",
+      "sha256": "763d92aaaa155c15bf2684363b69b5620bcb9e8f574fbd88ba20264fb92e7b01",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02jvh9",
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/32/95973013_0d80bd8c9f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/geishaboy500/95973013",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "THOR",
+        "title": "quick java hit"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ad26a68fa6e2dea7",
+      "split": "test",
+      "image_path": "images/test/ad26a68fa6e2dea7.jpg",
+      "label_path": "labels/test/ad26a68fa6e2dea7.txt",
+      "sha256": "cee83c250204f748d2c3b397c5f8f0a4f4b42ae31e33fcaf027a10759b28373e",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/7009/6639566515_5e36514141_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/noramorgan/6639566515",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Nora Morgan",
+        "title": "London Nov 2011 010"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ae1e5fe814d7d1d7",
+      "split": "test",
+      "image_path": "images/test/ae1e5fe814d7d1d7.jpg",
+      "label_path": "labels/test/ae1e5fe814d7d1d7.txt",
+      "sha256": "402ed92568f141551f983e7e90048c0f0562550624fb99c58208981415cc967f",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/4027/4381388394_b4b7158129_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/tanozzo/4381388394",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Marcelo C\u00e9sar Augusto Romeo",
+        "title": "Cuts Like a Knife"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ae5aba73dba01c43",
+      "split": "test",
+      "image_path": "images/test/ae5aba73dba01c43.jpg",
+      "label_path": "labels/test/ae5aba73dba01c43.txt",
+      "sha256": "50aba5b7f4ce60197a1ad16345b3b22a177ccebf87b557b57b1e267f2a51f019",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/6042/6341658001_a6cc4f3930_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/11045073@N05/6341658001",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Brett",
+        "title": "Brian Fellhoelter TAD Gear Ti EDC Dauntless"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "b00eae37ec5fbc1a",
+      "split": "test",
+      "image_path": "images/test/b00eae37ec5fbc1a.jpg",
+      "label_path": "labels/test/b00eae37ec5fbc1a.txt",
+      "sha256": "ccaf6e8e90ff0d191e2efe001927514f560a4113a15004aed5234c48aa9bc99c",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/5/4047/4676784391_93608423c0_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/nordique/4676784391",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Peter Stevens",
+        "title": "Bavette a l'\u00e9chalotte"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "b2d1e27e8765b54c",
+      "split": "test",
+      "image_path": "images/test/b2d1e27e8765b54c.jpg",
+      "label_path": "labels/test/b2d1e27e8765b54c.txt",
+      "sha256": "0e05e7ca48686e5e2634ac021f0dcee6dec71a8dee62768165b1f17339a215e2",
+      "target_box_count": 3,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/8/7014/13896281326_d7b8b7d472_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ultrakml/13896281326",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Katherine Lim",
+        "title": "Coffee time at Fitzrovia in St Kilda"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "b94f6d895cb63fbd",
+      "split": "test",
+      "image_path": "images/test/b94f6d895cb63fbd.jpg",
+      "label_path": "labels/test/b94f6d895cb63fbd.txt",
+      "sha256": "4ff6aae255e17546dea5afab2d494c36de4921296c567d00b468ac960c806d8a",
+      "target_box_count": 4,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/3/2321/2266277881_e9866750e8_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/hdptcar/2266277881",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "hdptcar",
+        "title": "Pygmy women in Mbaiki"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "bd6d898c1efdcbb9",
+      "split": "test",
+      "image_path": "images/test/bd6d898c1efdcbb9.jpg",
+      "label_path": "labels/test/bd6d898c1efdcbb9.txt",
+      "sha256": "fc878eed932b7dc2ec9801404dea8676a9288d26eb2d63ae6992bd5b8ff2b65e",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/9/8273/8709877364_82f1cbff07_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/thecssdiv/8709877364",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ross Bruniges",
+        "title": "Broad bean velout\u00e9"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c0e9084ae8cf0512",
+      "split": "test",
+      "image_path": "images/test/c0e9084ae8cf0512.jpg",
+      "label_path": "labels/test/c0e9084ae8cf0512.txt",
+      "sha256": "95734980a5e08158a585c662d0e0546be87da28029d5aaf5c99d59ba15863001",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/6198/6025947778_6476d39af7_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/armymedicine/6025947778",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Army Medicine",
+        "title": "KnoxOR 0318"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c0fca5f2017d26c1",
+      "split": "test",
+      "image_path": "images/test/c0fca5f2017d26c1.jpg",
+      "label_path": "labels/test/c0fca5f2017d26c1.txt",
+      "sha256": "76d75aa33cdbaf073b0d19088a3dd759dc5059ee65684f0e83d048db04834ee4",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/1/123198978_bcf8fdba58_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/marcodede/123198978",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Marcos Andr\u00e9",
+        "title": "Pin Up"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c25b1ed9cb0f1b12",
+      "split": "test",
+      "image_path": "images/test/c25b1ed9cb0f1b12.jpg",
+      "label_path": "labels/test/c25b1ed9cb0f1b12.txt",
+      "sha256": "65cfb283927ecd71d5c8b060ec3d066008f0228ce81c453e0addcfdb01dd8d37",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/2825/11022285636_3e70af2c1a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/maxkiesler/11022285636/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Max Kiesler",
+        "title": "Snacks & watching &quot;Happy Beach&quot; :)"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c28ec01703f01d4c",
+      "split": "test",
+      "image_path": "images/test/c28ec01703f01d4c.jpg",
+      "label_path": "labels/test/c28ec01703f01d4c.txt",
+      "sha256": "a8173f2641e58bdee675d6a4c53105cdbdced32887ca148bb84e9e80766590b9",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/5/4097/4764968299_8899f202eb_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/handvapensamlingen/4764968299",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Askild Antonsen",
+        "title": "FMU.008639"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c4e41a478dd5e7e6",
+      "split": "test",
+      "image_path": "images/test/c4e41a478dd5e7e6.jpg",
+      "label_path": "labels/test/c4e41a478dd5e7e6.txt",
+      "sha256": "9cd3aa5ccf50b75b3dbb2ba205bc99bcfed970b6abffb156883c017f7e47ff71",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/2798/4334582134_996cccfcd1_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/telemax/4334582134",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Tilemahos Efthimiadis",
+        "title": "Egyptian Antiquities - Clay magic bowl with Aramaic writing. National Archaeological Museum, Athens, Greece"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c7472c6bd79741c9",
+      "split": "test",
+      "image_path": "images/test/c7472c6bd79741c9.jpg",
+      "label_path": "labels/test/c7472c6bd79741c9.txt",
+      "sha256": "9bc47274738442e0b2f7d94ec105b8e064a7a5258ee8401263f7c0273151fcc2",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/4/3740/14105061800_2e40c438f0_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rafiats/14105061800",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Rafia T",
+        "title": "IMG_8275"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c8e79ea5ff4aa4c8",
+      "split": "test",
+      "image_path": "images/test/c8e79ea5ff4aa4c8.jpg",
+      "label_path": "labels/test/c8e79ea5ff4aa4c8.txt",
+      "sha256": "ce9df6011979401a4907e9404699e6d853c4a30326ac7069ac67df8b94859b2e",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c1.staticflickr.com/4/3450/3395862829_e57b96452f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jonolave/3395862829",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jon Olav Eikenes",
+        "title": "Messy coffee"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c8f0ee69a667df9d",
+      "split": "test",
+      "image_path": "images/test/c8f0ee69a667df9d.jpg",
+      "label_path": "labels/test/c8f0ee69a667df9d.txt",
+      "sha256": "bd9b3ae27e960364da6b60feb5abfc6c1f54fa39d1b361d0195219e157d4b52d",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/4/3450/3256136400_c617655e89_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/libargutxi/3256136400",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "libargutxi",
+        "title": "Oier Moreno alias &quot;El Botas&quot;"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "c9499b29b88d1001",
+      "split": "test",
+      "image_path": "images/test/c9499b29b88d1001.jpg",
+      "label_path": "labels/test/c9499b29b88d1001.txt",
+      "sha256": "b62fdf545c3d30e9df2caf352e232b8fe65ae4e216cdc39b1ce06b49066928d8",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/5598/15450791491_79c76698ca_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/josecamoessilva/15450791491",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jose Cam\u00f5es Silva",
+        "title": "Lunch Oct 5 2014"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "cb9a338c89c50e94",
+      "split": "test",
+      "image_path": "images/test/cb9a338c89c50e94.jpg",
+      "label_path": "labels/test/cb9a338c89c50e94.txt",
+      "sha256": "c8b0ec0b81f0bfde15283a246116b2ab1c40dab1feb21eb656278dd21cdb75a2",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm5.staticflickr.com/7152/6411848643_73a5f4c535_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/moverelbigote/6411848643",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Mover el Bigote",
+        "title": "Bitoriano | Izarra Taberna | Goxua"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ccc90cefa02c802d",
+      "split": "test",
+      "image_path": "images/test/ccc90cefa02c802d.jpg",
+      "label_path": "labels/test/ccc90cefa02c802d.txt",
+      "sha256": "395fef31184e80f9bc3ae0b171ad145144896d09e3f3c44473e134af79fb9106",
+      "target_box_count": 5,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/5/4018/4615453288_9026a14cdc_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ishane/4615453288",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Shane Adams",
+        "title": "Place Setting"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ccce42ca018f7cea",
+      "split": "test",
+      "image_path": "images/test/ccce42ca018f7cea.jpg",
+      "label_path": "labels/test/ccce42ca018f7cea.txt",
+      "sha256": "d9d5975b7f206ebc6a8ef3301dddc10524d576b878bf3c187822b8d0f5e37afc",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/2/1184/534696962_bf3a83c696_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/genvessel/534696962",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "klndonnelly",
+        "title": "benchpress"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "cce3a42b28de451f",
+      "split": "test",
+      "image_path": "images/test/cce3a42b28de451f.jpg",
+      "label_path": "labels/test/cce3a42b28de451f.txt",
+      "sha256": "55e4fbcef877ea4c73d747cd3b2ea2d4c9a9c7e0e6fcd9e0caaaf5b2a59d87c7",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/5/4116/4759557471_3f56013de5_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/greenron/4759557471",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ron",
+        "title": "Bioenergy Apple Sexappeal"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ce84a5071bdc6fa6",
+      "split": "test",
+      "image_path": "images/test/ce84a5071bdc6fa6.jpg",
+      "label_path": "labels/test/ce84a5071bdc6fa6.txt",
+      "sha256": "a993c8eba6a8f3420c2aa02b0ce272a94ed62e9b7e16e76d82c46323f8f77864",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/8541/8875312126_d4bf0c8324_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rckcstr/8875312126",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Rafa Castillo",
+        "title": "Seven Hives teaser 1"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "cf0ea126c32f9421",
+      "split": "test",
+      "image_path": "images/test/cf0ea126c32f9421.jpg",
+      "label_path": "labels/test/cf0ea126c32f9421.txt",
+      "sha256": "a5fa3ed5129d30c4970bfad2d5e4bb04b1bcfbf6adf94ddd57d99611bc3d30bb",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/3694/9425129506_74ea50958f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ilove9and23/9425129506",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Debbie Tingzon",
+        "title": "Yang Chow fried rice"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d051668f2ac7f827",
+      "split": "test",
+      "image_path": "images/test/d051668f2ac7f827.jpg",
+      "label_path": "labels/test/d051668f2ac7f827.txt",
+      "sha256": "adeefa37b94081b547bd21d767678f82dc37da3c31aaeaff65224092539c7bc3",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/2176/2521270916_7c93fd770a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/sherrysrosecottage/2521270916",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Sherry&#x27;s Rose Cottage",
+        "title": "One of my favorite rose plates!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d12cab39fe1934d7",
+      "split": "test",
+      "image_path": "images/test/d12cab39fe1934d7.jpg",
+      "label_path": "labels/test/d12cab39fe1934d7.txt",
+      "sha256": "17ff81a118c9530dda01c94111a71b95d3d923fb6e3c3851d165efdacb1ef6a8",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/3119/2771873218_3eecffea13_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/shredded77/2771873218",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "shredded77",
+        "title": "Rocksmith Ol' Dirty Bastard Warhol hoodie"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d1e5138e3f47ecee",
+      "split": "test",
+      "image_path": "images/test/d1e5138e3f47ecee.jpg",
+      "label_path": "labels/test/d1e5138e3f47ecee.txt",
+      "sha256": "6d3a4f9b2e3a205cf8f4ab0482802802ecc83e9fab2de4c42f02340234120362",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/3/2212/1987983565_ef863479fa_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/saintpo798/1987983565",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "saintpo2007@yahoo.com",
+        "title": "Smiths Knife (1942) The Traditional Scandinavian Knife"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d287c50b746c0d41",
+      "split": "test",
+      "image_path": "images/test/d287c50b746c0d41.jpg",
+      "label_path": "labels/test/d287c50b746c0d41.txt",
+      "sha256": "9eef0200c230bd558457b41d0233a7dd4661b35645bd00af53fe5450978d2ad3",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/8491/8322194178_3472d3b99c_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/danielbye/8322194178",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Daniel Bye",
+        "title": "A memento of childhood on its last eggs."
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d5ddefc8089d3c72",
+      "split": "test",
+      "image_path": "images/test/d5ddefc8089d3c72.jpg",
+      "label_path": "labels/test/d5ddefc8089d3c72.txt",
+      "sha256": "22815968c0013c1b64bec259574d6a59c15a7b738a618e4de34502db5cdba65d",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02jvh9",
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/3733/9354020436_fd140b23c3_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/seo2/9354020436",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Cristian Borquez",
+        "title": "Jah rasta coffee!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d72f34fe24ca6320",
+      "split": "test",
+      "image_path": "images/test/d72f34fe24ca6320.jpg",
+      "label_path": "labels/test/d72f34fe24ca6320.txt",
+      "sha256": "1670a761bfdadf0cad3afaba1f9693a9d9df08a9fe101b1d7a8983d68670be77",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm1.staticflickr.com/5164/5726317152_c11d8170e3_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/roanish/5726317152",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Roanish",
+        "title": "Ed Schempp Navaja"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d7e0b4a738689e83",
+      "split": "test",
+      "image_path": "images/test/d7e0b4a738689e83.jpg",
+      "label_path": "labels/test/d7e0b4a738689e83.txt",
+      "sha256": "a7eec7fd8b601a8a45c5105e9c3e3a507c1d5d1335846942a691035902f308c9",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/538/18863025138_39450b698a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/biheta/18863025138",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Biheta",
+        "title": "cerdo con pur\u00e9 de patatas y salsa agria"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "d80eb121feafee49",
+      "split": "test",
+      "image_path": "images/test/d80eb121feafee49.jpg",
+      "label_path": "labels/test/d80eb121feafee49.txt",
+      "sha256": "5840d2179bca5b55cb4d58c08ee3c39f1b4730e4c16423196359ced2a396b931",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/1/322/18658775235_6c12ff357a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/lelivingandco/18658775235",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Le living and co",
+        "title": "IMG_4547"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "db9ee053c5fa8997",
+      "split": "test",
+      "image_path": "images/test/db9ee053c5fa8997.jpg",
+      "label_path": "labels/test/db9ee053c5fa8997.txt",
+      "sha256": "425aa4b8bcd5a5fa6fb00fa1a5620bca20445bd375b8f9122361a5958663e44d",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/5488/11814736223_a604d2d1a3_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/cityfoodsters/11814736223",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "City Foodsters",
+        "title": "Langoustine, Suruga Bay / Seasonal Vegetables"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "dc77f4e27dbb3e52",
+      "split": "test",
+      "image_path": "images/test/dc77f4e27dbb3e52.jpg",
+      "label_path": "labels/test/dc77f4e27dbb3e52.txt",
+      "sha256": "200add3f34a285090e900a43dede6a9ea8f40628ff249f5232e809f1f007defa",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/3333/3261808283_4bfdbd235f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/maxkiesler/3261808283",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Max Kiesler",
+        "title": "Corn Soup at Loving Hut"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "df0dd42256be334f",
+      "split": "test",
+      "image_path": "images/test/df0dd42256be334f.jpg",
+      "label_path": "labels/test/df0dd42256be334f.txt",
+      "sha256": "85da7b63f2c7862f47197b0c23e73945dc10726b807be3d6679ac0aa999aa81b",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/4/3813/9607234901_fa46ce3b75_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ninara/9607234901",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Ninara",
+        "title": "IMG_2360"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "e0a92942a82676df",
+      "split": "test",
+      "image_path": "images/test/e0a92942a82676df.jpg",
+      "label_path": "labels/test/e0a92942a82676df.txt",
+      "sha256": "19988e755a52df8e00544bd6f3d417d2add983166c444071e20e35a75954fa0c",
+      "target_box_count": 8,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/4/3029/2633975531_bce03e350d_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/rodrigofavera/2633975531",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Rodrigo Della F\u00e1vera",
+        "title": "Nikkei Rio Expo - Apresenta\u00e7\u00f5es de artes marciais"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "e58f977d2ffa6585",
+      "split": "test",
+      "image_path": "images/test/e58f977d2ffa6585.jpg",
+      "label_path": "labels/test/e58f977d2ffa6585.txt",
+      "sha256": "f37f96feca72ed4ffc7ef914aea35e17fc562cd7b07555b73ffe8f66ba7cea38",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/5580/14138584645_2c1a22a46c_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/17747424@N08/14138584645",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "velopax",
+        "title": "DSCN6524"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "e6e6c29e3af412df",
+      "split": "test",
+      "image_path": "images/test/e6e6c29e3af412df.jpg",
+      "label_path": "labels/test/e6e6c29e3af412df.txt",
+      "sha256": "c54cb4f2fdee7780c7b96681fecf156191247c0325dec289e13ea2f95d621e43",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/02p5f1q"
+      ],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/6/5491/10500529266_295dbcc2eb_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/michalo/10500529266",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Anna &amp; Michal",
+        "title": "Luwak coffee"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "e8322fefb94b809a",
+      "split": "test",
+      "image_path": "images/test/e8322fefb94b809a.jpg",
+      "label_path": "labels/test/e8322fefb94b809a.txt",
+      "sha256": "86abc495272105062631edc4c36b24cbc5c81616fe6828997b4dac98fcb9f3f0",
+      "target_box_count": 6,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/6/5467/8784522992_81b2dc64cc_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/mehgrapher/8784522992",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Lauren Liston",
+        "title": "I'm in Charge!"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ea2fd28bd1d9e55e",
+      "split": "test",
+      "image_path": "images/test/ea2fd28bd1d9e55e.jpg",
+      "label_path": "labels/test/ea2fd28bd1d9e55e.txt",
+      "sha256": "4630c187fe490d53b771075dcfa47a963fc1d482a081ff6c3b6552574c53855d",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/3/2746/4087467091_4b8608b37a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/asgushi/4087467091",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Alexandre Gushi",
+        "title": "Charik"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ea464f26f1e4b6ec",
+      "split": "test",
+      "image_path": "images/test/ea464f26f1e4b6ec.jpg",
+      "label_path": "labels/test/ea464f26f1e4b6ec.txt",
+      "sha256": "722cbec95673fdd8514b79040ea450d6f9dec2ee56d3aac4a39f28b38c16047f",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c5.staticflickr.com/3/2724/4269027413_318b848fa5_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/nayukim/4269027413",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Nayuki",
+        "title": "Dessert"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "ea551d008e9eb05d",
+      "split": "test",
+      "image_path": "images/test/ea551d008e9eb05d.jpg",
+      "label_path": "labels/test/ea551d008e9eb05d.txt",
+      "sha256": "696c2766732734fecd1009f1f701e62d181a6f415bd1b1856208c5e927ac5f32",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c6.staticflickr.com/8/7364/15841558034_81c7001797_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/map/15841558034",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "map",
+        "title": "Sugarwater. #indianpandaale"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "eae67ce148e4b791",
+      "split": "test",
+      "image_path": "images/test/eae67ce148e4b791.jpg",
+      "label_path": "labels/test/eae67ce148e4b791.txt",
+      "sha256": "ca4527d4d9bba3156c62a641fffdce05893fc75b0b34a14baed563ea87e490b0",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/8215/8378917280_cedd186a3a_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/stone-soup/8378917280",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "jules",
+        "title": "refrigerator soup"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "edca3dccc2f66aee",
+      "split": "test",
+      "image_path": "images/test/edca3dccc2f66aee.jpg",
+      "label_path": "labels/test/edca3dccc2f66aee.txt",
+      "sha256": "d098bce120213df7ce43c944074c53109cafbab02a7bc4638635ad225cd1f1b1",
+      "target_box_count": 10,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/3/2760/5799138329_e744ed3f31_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/wordridden/5799138329",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jessica Spengler",
+        "title": "365.359: Christmas dinner"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f03603f55f196816",
+      "split": "test",
+      "image_path": "images/test/f03603f55f196816.jpg",
+      "label_path": "labels/test/f03603f55f196816.txt",
+      "sha256": "f2242cd6a709d932616a67b12664280f3d0e2fecb9efd5676f5ebd189daab712",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm7.staticflickr.com/2785/4417902201_5152c00206_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/48265939@N08/4417902201",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Olaf Torsu",
+        "title": "123408077288NpXe6"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f06256108e8b294e",
+      "split": "test",
+      "image_path": "images/test/f06256108e8b294e.jpg",
+      "label_path": "labels/test/f06256108e8b294e.txt",
+      "sha256": "397a9ca6862643f1f0e6cc98fd0985c2197fa4c77156dc265c98449244e93704",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/050k8"
+      ],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/3/2511/4154031629_9477d3c7e1_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/aheram/4154031629",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Jayel Aheram",
+        "title": "Facebook App"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f0c69346cf2fdefa",
+      "split": "test",
+      "image_path": "images/test/f0c69346cf2fdefa.jpg",
+      "label_path": "labels/test/f0c69346cf2fdefa.txt",
+      "sha256": "8ba2e9f253cda2b86bdb13aeb6968c0a21db3eb6c7490e3f56a1a81bc647c164",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c3.staticflickr.com/6/5099/5506190691_9dc4cf7ff2_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ssicore/5506190691/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Stephanie Sicore",
+        "title": "We washed our hands first"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f2b2242238646bd7",
+      "split": "test",
+      "image_path": "images/test/f2b2242238646bd7.jpg",
+      "label_path": "labels/test/f2b2242238646bd7.txt",
+      "sha256": "8c7ef8b9e8f4ba94505c8b93151510d51bdc1bf289c1112fc97069b300b699dd",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm8.staticflickr.com/4040/4466596145_8c338ce145_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/sjumilakliv/4466596145",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Sjumilakliv .",
+        "title": "Present eller pik?"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f351efbc9ae278f1",
+      "split": "test",
+      "image_path": "images/test/f351efbc9ae278f1.jpg",
+      "label_path": "labels/test/f351efbc9ae278f1.txt",
+      "sha256": "d15d07b6daad7b3d8ae549a02ac3d73c26720f90b40740d51a0329a66124c751",
+      "target_box_count": 1,
+      "hard_negative_labels": [
+        "/m/04dr76w"
+      ],
+      "attribution": {
+        "original_url": "https://farm2.staticflickr.com/5288/5382115399_3ea3fee329_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/juliegomoll/5382115399",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "juliegomoll",
+        "title": "Henna tattoo"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f36970fa2b884743",
+      "split": "test",
+      "image_path": "images/test/f36970fa2b884743.jpg",
+      "label_path": "labels/test/f36970fa2b884743.txt",
+      "sha256": "da6dbe498588f0dce1804259aa1d9dd37beb1df1c6d47dbbbf3ed3587df21f88",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/2568/4185274121_79bd8da631_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/vagueonthehow/4185274121",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "vagueonthehow",
+        "title": "Jewel Staite & Sean Maher"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f3e925aaa5e98689",
+      "split": "test",
+      "image_path": "images/test/f3e925aaa5e98689.jpg",
+      "label_path": "labels/test/f3e925aaa5e98689.txt",
+      "sha256": "142099ee76033727a3ce2592ef485a84a310f4142ee0ffdb86e806dab3a4c793",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c2.staticflickr.com/1/121/275411684_580054a8ca_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/adamcaudill/275411684",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Adam Caudill",
+        "title": "PA211003"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f3eca6060c7b4f7e",
+      "split": "test",
+      "image_path": "images/test/f3eca6060c7b4f7e.jpg",
+      "label_path": "labels/test/f3eca6060c7b4f7e.txt",
+      "sha256": "be4d6592d1da43ee31b95c1c4cbcdedea8bc93329a9677c035c4c04969164a2c",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c7.staticflickr.com/6/5337/17902998282_347f557a1f_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ed_lefler/17902998282",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Eduard Lefler",
+        "title": "***"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "f6fbd6fae9d6c62f",
+      "split": "test",
+      "image_path": "images/test/f6fbd6fae9d6c62f.jpg",
+      "label_path": "labels/test/f6fbd6fae9d6c62f.txt",
+      "sha256": "8db051793a3e5a0255e65ffe8e4199b3ff71084943a9c7a2f00e1c84ca0bcc9b",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c8.staticflickr.com/2/1040/688116576_502ccc0dc6_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/midnightcomm/688116576",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "midnightcomm",
+        "title": "Sour Cream"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "fa7ec5058ec82af3",
+      "split": "test",
+      "image_path": "images/test/fa7ec5058ec82af3.jpg",
+      "label_path": "labels/test/fa7ec5058ec82af3.txt",
+      "sha256": "548831bbda5722e121fd0ab52babf139167c1a482cab10e3b2c88c1d4f6d503e",
+      "target_box_count": 0,
+      "hard_negative_labels": [
+        "/m/04dr76w",
+        "/m/0p833"
+      ],
+      "attribution": {
+        "original_url": "https://farm4.staticflickr.com/6163/6223169981_a1ae2cb788_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/phoebe_photo/6223169981",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Phoebe Baker",
+        "title": "Parfum"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "fbbe049b9997e225",
+      "split": "test",
+      "image_path": "images/test/fbbe049b9997e225.jpg",
+      "label_path": "labels/test/fbbe049b9997e225.txt",
+      "sha256": "9df595276414e0dc5e5ac88d70b19ae7146ceafb24c9dfc8d161636c6f79dffc",
+      "target_box_count": 2,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm6.staticflickr.com/3746/18240955783_f60198fdb1_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/corpmjo/18240955783",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "MNJSports",
+        "title": "Tyrone Garland"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "fbd89964681c5a32",
+      "split": "test",
+      "image_path": "images/test/fbd89964681c5a32.jpg",
+      "label_path": "labels/test/fbd89964681c5a32.txt",
+      "sha256": "c760512fba546a728ad7dc5c3f3c97b5d981502d2709597270fe1362e57a6c1d",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/2755/4454816510_ed2ec88f20_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/ymrl/4454816510",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "ymrl",
+        "title": "\u304a\u308d\u3057\u306a\u3081\u3053\u304b\u304d\u63da\u3052\u305d\u3070"
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "fc23678d1f1cea12",
+      "split": "test",
+      "image_path": "images/test/fc23678d1f1cea12.jpg",
+      "label_path": "labels/test/fc23678d1f1cea12.txt",
+      "sha256": "a3e78015fae8df18769f9775acb0a4677abda786801ed1069e08333848ad8ed8",
+      "target_box_count": 3,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://farm3.staticflickr.com/2178/2149853696_07f22ea47c_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/barretthall/2149853696",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "popofatticus",
+        "title": "the mr. and mrs."
+      },
+      "requires_manual_audit": true
+    },
+    {
+      "image_id": "fe284064ee9a31db",
+      "split": "test",
+      "image_path": "images/test/fe284064ee9a31db.jpg",
+      "label_path": "labels/test/fe284064ee9a31db.txt",
+      "sha256": "5328c039a8a23bcfa0fb5a06ff00ba49a9c96ba0aab98994d92c5056188c8b18",
+      "target_box_count": 1,
+      "hard_negative_labels": [],
+      "attribution": {
+        "original_url": "https://c4.staticflickr.com/9/8488/8208840501_5d20cff4a4_o.jpg",
+        "landing_url": "https://www.flickr.com/photos/jumfer/8208840501",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "author": "Rikard Elofsson",
+        "title": "Whip it"
+      },
+      "requires_manual_audit": true
+    }
+  ],
+  "hard_negative_audit": {
+    "method": "local_zero_shot_object_detection",
+    "model_id": "IDEA-Research/grounding-dino-tiny",
+    "model_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "audit_report": "data/open_images/hard_negative_audit/autolabel_report.json",
+    "flagged_images_quarantined": true
+  }
+}

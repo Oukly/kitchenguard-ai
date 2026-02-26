@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "method": "local_zero_shot_object_detection",
+  "model_id": "IDEA-Research/grounding-dino-tiny",
+  "model_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "model_license": "Apache-2.0",
+  "transformers_version": "5.14.1",
+  "target_prompts": [
+    "a human hand",
+    "a metal dining fork",
+    "a metal spoon",
+    "a table knife",
+    "a white ceramic plate",
+    "a bowl"
+  ],
+  "hard_negative_prompts": [
+    "a perfume bottle",
+    "a cosmetic bottle"
+  ],
+  "selection_thresholds": {
+    "hand": 0.35,
+    "utensil": 0.4,
+    "food_container": 0.35,
+    "hard_negative": 0.5,
+    "nms_iou": 0.5,
+    "nms_containment_overlap": 0.8,
+    "hard_negative_overlap": 0.6
+  },
+  "split": "test",
+  "images": 18,
+  "labels_by_class": {
+    "hand": 10,
+    "utensil": 6,
+    "food_container": 18
+  },
+  "requires_human_review": true,
+  "previews": [
+    "previews/page_001.jpg",
+    "previews/page_002.jpg"
+  ],
+  "records": [
+    {
+      "image": "IMG_5666_000000.jpg",
+      "labels": [
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.61938685,
+          "box_xyxy": [
+            200.027,
+            663.8371,
+            993.6368,
+            944.0198
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000027.jpg",
+      "labels": [
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.63220197,
+          "box_xyxy": [
+            199.6813,
+            664.1431,
+            993.3329,
+            943.903
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000049.jpg",
+      "labels": [
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.61725438,
+          "box_xyxy": [
+            200.2174,
+            663.9868,
+            993.3673,
+            943.5517
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000060.jpg",
+      "labels": [
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.62070757,
+          "box_xyxy": [
+            200.1391,
+            664.0639,
+            993.4728,
+            943.603
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000137.jpg",
+      "labels": [
+        {
+          "class_id": 1,
+          "class_name": "utensil",
+          "confidence": 0.78702408,
+          "box_xyxy": [
+            2.273,
+            237.8978,
+            547.9185,
+            565.7535
+          ],
+          "source_prompt": "a metal dining fork"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.64384061,
+          "box_xyxy": [
+            200.0972,
+            665.1649,
+            993.2256,
+            943.371
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000142.jpg",
+      "labels": [
+        {
+          "class_id": 1,
+          "class_name": "utensil",
+          "confidence": 0.73777342,
+          "box_xyxy": [
+            2.1509,
+            243.2756,
+            608.8519,
+            627.8975
+          ],
+          "source_prompt": "a metal dining fork"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.64197958,
+          "box_xyxy": [
+            199.1997,
+            665.4504,
+            993.3129,
+            943.3285
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000159.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.67978948,
+          "box_xyxy": [
+            0.9103,
+            133.5322,
+            73.0618,
+            382.6894
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 1,
+          "class_name": "utensil",
+          "confidence": 0.65330374,
+          "box_xyxy": [
+            26.8605,
+            339.5483,
+            615.3717,
+            801.4166
+          ],
+          "source_prompt": "a metal dining fork"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.6120584,
+          "box_xyxy": [
+            199.4442,
+            664.0974,
+            993.3389,
+            943.705
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000164.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.71027261,
+          "box_xyxy": [
+            1.0093,
+            87.9162,
+            93.3171,
+            407.5699
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 1,
+          "class_name": "utensil",
+          "confidence": 0.65931153,
+          "box_xyxy": [
+            46.5954,
+            364.5807,
+            614.403,
+            820.2329
+          ],
+          "source_prompt": "a metal dining fork"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.60730243,
+          "box_xyxy": [
+            199.1465,
+            664.2283,
+            993.07,
+            943.5109
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000186.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.75552523,
+          "box_xyxy": [
+            1.336,
+            64.073,
+            119.5319,
+            434.8123
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 1,
+          "class_name": "utensil",
+          "confidence": 0.68251216,
+          "box_xyxy": [
+            71.8136,
+            379.2232,
+            632.3782,
+            822.6596
+          ],
+          "source_prompt": "a metal dining fork"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.60557675,
+          "box_xyxy": [
+            199.6866,
+            664.1721,
+            993.0732,
+            943.3425
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000219.jpg",
+      "labels": [
+        {
+          "class_id": 1,
+          "class_name": "utensil",
+          "confidence": 0.71406615,
+          "box_xyxy": [
+            2.1382,
+            376.2079,
+            360.494,
+            538.3053
+          ],
+          "source_prompt": "a metal dining fork"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.66912097,
+          "box_xyxy": [
+            200.2607,
+            665.5999,
+            993.1837,
+            943.4607
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000346.jpg",
+      "labels": [
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.61314899,
+          "box_xyxy": [
+            199.5034,
+            664.2564,
+            993.582,
+            943.9237
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000390.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.85821247,
+          "box_xyxy": [
+            1543.7595,
+            446.3374,
+            1914.8042,
+            796.9937
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.59814519,
+          "box_xyxy": [
+            200.2009,
+            664.5446,
+            993.4053,
+            944.1329
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000533.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.83853543,
+          "box_xyxy": [
+            2.1403,
+            338.5245,
+            243.7807,
+            588.6757
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.60865635,
+          "box_xyxy": [
+            199.8223,
+            664.1393,
+            993.5733,
+            944.0276
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000544.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.90049356,
+          "box_xyxy": [
+            4.0447,
+            305.3743,
+            557.2083,
+            693.564
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.62340236,
+          "box_xyxy": [
+            199.7916,
+            664.7631,
+            993.5035,
+            943.8352
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000566.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.85968202,
+          "box_xyxy": [
+            4.301,
+            426.4886,
+            706.2141,
+            859.6237
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.57732356,
+          "box_xyxy": [
+            322.6086,
+            664.0997,
+            993.5685,
+            943.1852
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000588.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.89078939,
+          "box_xyxy": [
+            4.1595,
+            286.8955,
+            632.2645,
+            682.0334
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.62824196,
+          "box_xyxy": [
+            199.5607,
+            664.9319,
+            993.4083,
+            943.6948
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000593.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.89210826,
+          "box_xyxy": [
+            3.2215,
+            69.2206,
+            412.2501,
+            461.9037
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.61390942,
+          "box_xyxy": [
+            199.2508,
+            664.2825,
+            993.399,
+            943.6832
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    },
+    {
+      "image": "IMG_5666_000599.jpg",
+      "labels": [
+        {
+          "class_id": 0,
+          "class_name": "hand",
+          "confidence": 0.55460435,
+          "box_xyxy": [
+            0.9992,
+            160.3514,
+            93.0279,
+            280.6286
+          ],
+          "source_prompt": "a human hand"
+        },
+        {
+          "class_id": 2,
+          "class_name": "food_container",
+          "confidence": 0.60422736,
+          "box_xyxy": [
+            199.0023,
+            664.3495,
+            993.5923,
+            943.5975
+          ],
+          "source_prompt": "a white ceramic plate"
+        }
+      ]
+    }
+  ]
+}

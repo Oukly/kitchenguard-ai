@@ -1,0 +1,362 @@
+{
+  "split": "validation",
+  "images": 35,
+  "ground_truth_instances": 54,
+  "predictions": 51,
+  "map50": 0.60182488837119,
+  "map50_95": 0.5825476910436141,
+  "per_class_at_iou_0_50": {
+    "hand": {
+      "ground_truth": 19,
+      "predictions": 17,
+      "true_positives": 16,
+      "false_positives": 1,
+      "false_negatives": 3,
+      "precision": 0.9411764705882353,
+      "recall": 0.8421052631578947,
+      "average_precision": 0.8351776354105998
+    },
+    "utensil": {
+      "ground_truth": 0,
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "average_precision": 0.0
+    },
+    "food_container": {
+      "ground_truth": 35,
+      "predictions": 34,
+      "true_positives": 34,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 1.0,
+      "recall": 0.9714285714285714,
+      "average_precision": 0.9702970297029703
+    }
+  },
+  "per_iou_threshold": {
+    "0.50": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "precision": 0.9411764705882353,
+        "recall": 0.8421052631578947,
+        "average_precision": 0.8351776354105998
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.55": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "precision": 0.9411764705882353,
+        "recall": 0.8421052631578947,
+        "average_precision": 0.8351776354105998
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.60": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "precision": 0.9411764705882353,
+        "recall": 0.8421052631578947,
+        "average_precision": 0.8351776354105998
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.65": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "precision": 0.9411764705882353,
+        "recall": 0.8421052631578947,
+        "average_precision": 0.8351776354105998
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.70": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "precision": 0.9411764705882353,
+        "recall": 0.8421052631578947,
+        "average_precision": 0.8351776354105998
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.75": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "precision": 0.9411764705882353,
+        "recall": 0.8421052631578947,
+        "average_precision": 0.8351776354105998
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.80": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 15,
+        "false_positives": 2,
+        "false_negatives": 4,
+        "precision": 0.8823529411764706,
+        "recall": 0.7894736842105263,
+        "average_precision": 0.7627506448123804
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.85": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 15,
+        "false_positives": 2,
+        "false_negatives": 4,
+        "precision": 0.8823529411764706,
+        "recall": 0.7894736842105263,
+        "average_precision": 0.7627506448123804
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.90": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 14,
+        "false_positives": 3,
+        "false_negatives": 5,
+        "precision": 0.8235294117647058,
+        "recall": 0.7368421052631579,
+        "average_precision": 0.7187057991513437
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 34,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "average_precision": 0.9702970297029703
+      }
+    },
+    "0.95": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "true_positives": 12,
+        "false_positives": 5,
+        "false_negatives": 7,
+        "precision": 0.7058823529411765,
+        "recall": 0.631578947368421,
+        "average_precision": 0.5478905033360479
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 34,
+        "true_positives": 33,
+        "false_positives": 1,
+        "false_negatives": 2,
+        "precision": 0.9705882352941176,
+        "recall": 0.9428571428571428,
+        "average_precision": 0.9405940594059405
+      }
+    }
+  }
+}

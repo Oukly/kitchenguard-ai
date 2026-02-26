@@ -9,7 +9,6 @@
 #include <stdexcept>
 
 #include <CommonCrypto/CommonDigest.h>
-#include <opencv2/dnn.hpp>
 #include <opencv2/imgproc.hpp>
 
 namespace kitchenguard {
@@ -107,8 +106,24 @@ PreprocessedFrame preprocess_bgr(const cv::Mat& frame,
       cv::BORDER_CONSTANT,
       cv::Scalar(manifest.padding_color[0], manifest.padding_color[1],
                  manifest.padding_color[2]));
-  cv::Mat blob = cv::dnn::blobFromImage(padded, 1.0 / 255.0, cv::Size(),
-                                        cv::Scalar(), true, false, CV_32F);
+  const int tensor_sizes[] = {1, 3, manifest.input_height,
+                              manifest.input_width};
+  cv::Mat blob(4, tensor_sizes, CV_32F);
+  float* red = blob.ptr<float>();
+  const std::size_t plane =
+      static_cast<std::size_t>(manifest.input_width) * manifest.input_height;
+  float* green = red + plane;
+  float* blue = green + plane;
+  for (int row = 0; row < manifest.input_height; ++row) {
+    const cv::Vec3b* pixels = padded.ptr<cv::Vec3b>(row);
+    for (int column = 0; column < manifest.input_width; ++column) {
+      const std::size_t offset =
+          static_cast<std::size_t>(row) * manifest.input_width + column;
+      red[offset] = static_cast<float>(pixels[column][2]) / 255.0F;
+      green[offset] = static_cast<float>(pixels[column][1]) / 255.0F;
+      blue[offset] = static_cast<float>(pixels[column][0]) / 255.0F;
+    }
+  }
   return {
       blob,
       LetterboxTransform{frame.cols, frame.rows, manifest.input_width,

@@ -101,6 +101,24 @@ def test_yolo_dataset_validation_rejects_out_of_range_box(tmp_path: Path) -> Non
         validate_yolo_dataset(tmp_path)
 
 
+def test_yolo_dataset_validation_allows_serialized_edge_rounding(
+    tmp_path: Path,
+) -> None:
+    image_dir = tmp_path / "images" / "train"
+    label_dir = tmp_path / "labels" / "train"
+    image_dir.mkdir(parents=True)
+    label_dir.mkdir(parents=True)
+    cv2.imwrite(str(image_dir / "a.jpg"), np.zeros((20, 20, 3), dtype=np.uint8))
+    (label_dir / "a.txt").write_text(
+        "0 0.70108697 0.23632812 0.20031053 0.47265625\n",
+        encoding="utf-8",
+    )
+
+    report = validate_yolo_dataset(tmp_path)
+
+    assert report["images"] == 1
+
+
 def test_yolo_dataset_validation_rejects_duplicate_content_across_splits(
     tmp_path: Path,
 ) -> None:

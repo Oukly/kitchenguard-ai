@@ -17,6 +17,7 @@ models/*.task
 models/*.onnx
 models/*.pt
 models/*.torchscript
+/yolo*.pt
 data/open_images/
 data/ml_dataset/
 data/annotations/

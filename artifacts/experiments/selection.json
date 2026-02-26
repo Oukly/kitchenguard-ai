@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "selected_experiment": "experiment_2",
+  "selected_model": "kitchenguard_yolo26n",
+  "selection_rule": [
+    "highest target-validation macro recall over represented classes",
+    "if within one percentage point, fewer false positives",
+    "if still tied, lower p95 inference latency"
+  ],
+  "experiment_1": {
+    "training_data": "Open Images only",
+    "best_epoch": 45,
+    "confidence_threshold": 0.3,
+    "target_validation": {
+      "represented_classes": [
+        "hand",
+        "food_container"
+      ],
+      "macro_recall": 0.868421052631579,
+      "false_positives": 1,
+      "hand_recall": 0.7368421052631579,
+      "food_container_recall": 1.0
+    },
+    "staged_held_out_hand_recall": 0.0,
+    "showcase_hand_recall": 0.1111111111111111
+  },
+  "experiment_2": {
+    "training_data": "Open Images plus 180 KitchenGuard training frames",
+    "best_epoch": 1,
+    "confidence_threshold": 0.25,
+    "target_validation": {
+      "represented_classes": [
+        "hand",
+        "food_container"
+      ],
+      "macro_recall": 0.9067669172932332,
+      "false_positives": 1,
+      "hand_recall": 0.8421052631578947,
+      "food_container_recall": 0.9714285714285714
+    },
+    "staged_held_out_hand_recall": 1.0,
+    "showcase_hand_recall": 0.4444444444444444
+  },
+  "decision": "Experiment 2 has higher target-validation macro recall with the same false-positive count.",
+  "artifacts": {
+    "onnx_sha256": "1af28593ef19c0180dc426f3fe31aea40efdcc9cc6a684beb1e77be919147de7",
+    "pytorch_sha256": "ba1572f7864641cbfbd22d978e5aeb61fb81fb1c8b8e22da2c5564239f626aa0"
+  },
+  "claim_boundary": "Results are staged case-study measurements, not evidence of broad kitchen accuracy or physical contact."
+}

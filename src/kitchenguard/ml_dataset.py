@@ -6,8 +6,11 @@ import csv
 import hashlib
 import io
 import json
+import os
 import random
 import re
+import shutil
+import zipfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -40,9 +43,7 @@ OPEN_IMAGES_HARD_NEGATIVE_LABELS = {
     "/m/02s195",  # Vase
 }
 CLASS_IDS = {"hand": 0, "utensil": 1, "food_container": 2}
-OPEN_IMAGES_IMAGE_URL = (
-    "https://open-images-dataset.s3.amazonaws.com/{split}/{image_id}.jpg"
-)
+OPEN_IMAGES_IMAGE_URL = "https://open-images-dataset.s3.amazonaws.com/{split}/{image_id}.jpg"
 CC_BY_2_MARKER = "creativecommons.org/licenses/by/2.0"
 
 
@@ -121,10 +122,7 @@ def iter_open_images_groups(source: str | Path) -> Iterator[OpenImagesGroup]:
                 current_image_id = image_id
                 relevant_rows = []
             label_mid = row["LabelName"]
-            if (
-                label_mid in OPEN_IMAGES_CLASS_MAP
-                or label_mid in OPEN_IMAGES_HARD_NEGATIVE_LABELS
-            ):
+            if label_mid in OPEN_IMAGES_CLASS_MAP or label_mid in OPEN_IMAGES_HARD_NEGATIVE_LABELS:
                 relevant_rows.append(_box_from_row(row))
         if current_image_id is not None and relevant_rows:
             yield _group_relevant_rows(current_image_id, relevant_rows)
@@ -136,13 +134,7 @@ def _group_relevant_rows(
 ) -> OpenImagesGroup:
     target_boxes = tuple(row for row in rows if row.class_name is not None)
     negative_labels = tuple(
-        sorted(
-            {
-                row.label_mid
-                for row in rows
-                if row.label_mid in OPEN_IMAGES_HARD_NEGATIVE_LABELS
-            }
-        )
+        sorted({row.label_mid for row in rows if row.label_mid in OPEN_IMAGES_HARD_NEGATIVE_LABELS})
     )
     return OpenImagesGroup(image_id, target_boxes, negative_labels)
 
@@ -210,9 +202,7 @@ def select_open_images(
     if shortages:
         raise ValueError(f"Open Images source did not satisfy class quotas: {shortages}")
     selected = {
-        group.image_id: group
-        for values in (*reservoirs.values(), negatives)
-        for group in values
+        group.image_id: group for values in (*reservoirs.values(), negatives) for group in values
     }
     return tuple(selected[image_id] for image_id in sorted(selected))
 
@@ -244,9 +234,7 @@ def load_selected_metadata(
                 break
     missing = sorted(selected_image_ids - set(metadata))
     if missing:
-        raise ValueError(
-            f"Missing attribution metadata for {len(missing)} selected images"
-        )
+        raise ValueError(f"Missing attribution metadata for {len(missing)} selected images")
     return metadata
 
 
@@ -341,6 +329,470 @@ def materialize_open_images_dataset(
     return manifest_path
 
 
+def _link_or_copy(source: Path, destination: Path) -> None:
+    try:
+        os.link(source, destination)
+    except OSError:
+        shutil.copy2(source, destination)
+
+
+def assemble_yolo_dataset(
+    public_root: Path,
+    output_dir: Path,
+    *,
+    additional_train_root: Path | None = None,
+    overwrite: bool = False,
+) -> Path:
+    """Assemble public-only or target-adapted splits without changing sources."""
+    if output_dir.resolve() in {
+        public_root.resolve(),
+        additional_train_root.resolve() if additional_train_root else None,
+    }:
+        raise ValueError("Assembly output must differ from every source dataset")
+    if output_dir.exists() and any(output_dir.iterdir()) and not overwrite:
+        raise FileExistsError(
+            f"Dataset assembly output is not empty: {output_dir}. Pass --overwrite."
+        )
+    if overwrite and output_dir.exists():
+        for directory_name in ("images", "labels"):
+            generated_directory = output_dir / directory_name
+            if generated_directory.exists():
+                shutil.rmtree(generated_directory)
+        for filename in ("dataset.yaml", "dataset_manifest.json"):
+            generated_file = output_dir / filename
+            if generated_file.exists():
+                generated_file.unlink()
+
+    records: list[dict[str, object]] = []
+    counts = {name: 0 for name in CLASS_IDS}
+    for split in ("train", "validation", "test"):
+        split_sources = [("open_images", public_root)]
+        if split == "train" and additional_train_root is not None:
+            split_sources.append(("target", additional_train_root))
+        image_output = output_dir / "images" / split
+        label_output = output_dir / "labels" / split
+        image_output.mkdir(parents=True, exist_ok=True)
+        label_output.mkdir(parents=True, exist_ok=True)
+        for source_name, source_root in split_sources:
+            image_source = source_root / "images" / split
+            label_source = source_root / "labels" / split
+            if not image_source.is_dir() or not label_source.is_dir():
+                raise FileNotFoundError(f"Missing {split} split in source dataset: {source_root}")
+            for image_path in sorted(image_source.iterdir()):
+                if image_path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+                    continue
+                source_label = label_source / f"{image_path.stem}.txt"
+                if not source_label.is_file():
+                    raise FileNotFoundError(f"Missing source label for assembly: {source_label}")
+                destination_stem = f"{source_name}_{image_path.stem}"
+                destination_image = image_output / f"{destination_stem}{image_path.suffix.lower()}"
+                destination_label = label_output / f"{destination_stem}.txt"
+                _link_or_copy(image_path, destination_image)
+                _link_or_copy(source_label, destination_label)
+                for line in source_label.read_text(encoding="utf-8").splitlines():
+                    if not line:
+                        continue
+                    class_id = int(line.split(maxsplit=1)[0])
+                    class_name = next(
+                        name for name, mapped_id in CLASS_IDS.items() if mapped_id == class_id
+                    )
+                    counts[class_name] += 1
+                records.append(
+                    {
+                        "split": split,
+                        "source": source_name,
+                        "source_image": str(image_path.relative_to(source_root)),
+                        "image": str(destination_image.relative_to(output_dir)),
+                        "label": str(destination_label.relative_to(output_dir)),
+                        "image_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                        "label_sha256": hashlib.sha256(source_label.read_bytes()).hexdigest(),
+                    }
+                )
+
+    dataset_yaml = (
+        f"path: {output_dir.resolve()}\n"
+        "train: images/train\n"
+        "val: images/validation\n"
+        "test: images/test\n"
+        "names:\n"
+        "  0: hand\n"
+        "  1: utensil\n"
+        "  2: food_container\n"
+    )
+    (output_dir / "dataset.yaml").write_text(dataset_yaml, encoding="utf-8")
+    manifest = {
+        "schema_version": 1,
+        "kind": "open_images_plus_target_adaptation"
+        if additional_train_root
+        else "open_images_only",
+        "class_ids": CLASS_IDS,
+        "manual_audit_complete": False,
+        "images": len(records),
+        "instances_by_class": counts,
+        "records": records,
+    }
+    manifest_path = output_dir / "dataset_manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return manifest_path
+
+
+def merge_reviewed_yolo_export(
+    base_root: Path,
+    reviewed_zip: Path,
+    output_dir: Path,
+    *,
+    split: str = "test",
+    overwrite: bool = False,
+) -> Path:
+    """Merge reviewed classes from a CVAT YOLO ZIP with remaining AI proposals.
+
+    A class is considered reviewed only when it appears at least once anywhere
+    in the export. For those classes, the reviewed file is authoritative on
+    every exported image, including files where the class is absent. Classes
+    never used in the export retain their base AI-assisted labels.
+    """
+    image_source = base_root / "images" / split
+    label_source = base_root / "labels" / split
+    if not image_source.is_dir() or not label_source.is_dir():
+        raise FileNotFoundError(f"Missing {split} split in base dataset: {base_root}")
+    if not reviewed_zip.is_file():
+        raise FileNotFoundError(f"Reviewed annotation ZIP does not exist: {reviewed_zip}")
+    if output_dir.exists() and any(output_dir.iterdir()) and not overwrite:
+        raise FileExistsError(f"Merge output is not empty: {output_dir}. Pass --overwrite.")
+    if overwrite and output_dir.exists():
+        shutil.rmtree(output_dir)
+
+    with zipfile.ZipFile(reviewed_zip) as archive:
+        label_members = sorted(
+            name
+            for name in archive.namelist()
+            if name.endswith(".txt") and "/labels/" in f"/{name}"
+        )
+        if not label_members:
+            raise ValueError("Reviewed annotation ZIP contains no YOLO label files")
+        reviewed_by_stem: dict[str, list[str]] = {}
+        reviewed_class_ids: set[int] = set()
+        for member in label_members:
+            lines = [
+                line.strip()
+                for line in archive.read(member).decode("utf-8").splitlines()
+                if line.strip()
+            ]
+            for line in lines:
+                fields = line.split()
+                if len(fields) != 5:
+                    raise ValueError(f"Invalid YOLO label in {member}: {line}")
+                class_id = int(fields[0])
+                if class_id not in CLASS_IDS.values():
+                    raise ValueError(f"Unknown class {class_id} in {member}")
+                reviewed_class_ids.add(class_id)
+            stem = Path(member).stem
+            if stem in reviewed_by_stem:
+                raise ValueError(f"Duplicate reviewed label stem: {stem}")
+            reviewed_by_stem[stem] = lines
+
+    base_images = {
+        path.stem: path
+        for path in image_source.iterdir()
+        if path.suffix.lower() in {".jpg", ".jpeg", ".png"}
+    }
+    if set(reviewed_by_stem) != set(base_images):
+        missing = sorted(set(base_images) - set(reviewed_by_stem))
+        extra = sorted(set(reviewed_by_stem) - set(base_images))
+        raise ValueError(f"Reviewed/base image mismatch: missing={missing}, extra={extra}")
+
+    output_images = output_dir / "images" / split
+    output_labels = output_dir / "labels" / split
+    output_images.mkdir(parents=True, exist_ok=True)
+    output_labels.mkdir(parents=True, exist_ok=True)
+    retained_class_ids = set(CLASS_IDS.values()) - reviewed_class_ids
+    output_counts = {name: 0 for name in CLASS_IDS}
+    for stem, image_path in sorted(base_images.items()):
+        base_label = label_source / f"{stem}.txt"
+        if not base_label.is_file():
+            raise FileNotFoundError(f"Missing base label: {base_label}")
+        retained_lines = [
+            line
+            for line in base_label.read_text(encoding="utf-8").splitlines()
+            if line.strip() and int(line.split(maxsplit=1)[0]) in retained_class_ids
+        ]
+        reviewed_lines = [
+            line
+            for line in reviewed_by_stem[stem]
+            if int(line.split(maxsplit=1)[0]) in reviewed_class_ids
+        ]
+        merged_lines = sorted(
+            reviewed_lines + retained_lines,
+            key=lambda line: (int(line.split(maxsplit=1)[0]), line),
+        )
+        for line in merged_lines:
+            class_id = int(line.split(maxsplit=1)[0])
+            class_name = next(
+                name for name, mapped_id in CLASS_IDS.items() if mapped_id == class_id
+            )
+            output_counts[class_name] += 1
+        _link_or_copy(image_path, output_images / image_path.name)
+        (output_labels / f"{stem}.txt").write_text(
+            "\n".join(merged_lines) + ("\n" if merged_lines else ""),
+            encoding="utf-8",
+        )
+
+    (output_dir / "dataset.yaml").write_text(
+        f"path: {output_dir.resolve()}\n"
+        f"test: images/{split}\n"
+        "names:\n"
+        "  0: hand\n"
+        "  1: utensil\n"
+        "  2: food_container\n",
+        encoding="utf-8",
+    )
+    report = {
+        "schema_version": 1,
+        "kind": "human_reviewed_plus_ai_unreviewed_classes",
+        "base_dataset": str(base_root),
+        "reviewed_export": str(reviewed_zip),
+        "split": split,
+        "images": len(base_images),
+        "reviewed_classes": [
+            name for name, class_id in CLASS_IDS.items() if class_id in reviewed_class_ids
+        ],
+        "ai_retained_classes": [
+            name for name, class_id in CLASS_IDS.items() if class_id in retained_class_ids
+        ],
+        "instances_by_class": output_counts,
+    }
+    report_path = output_dir / "merge_report.json"
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report_path
+
+
+def _review_thumbnail(
+    image_path: Path,
+    label_path: Path,
+    *,
+    width: int = 320,
+    height: int = 240,
+) -> tuple[NDArray[np.uint8], dict[str, int]]:
+    image = cv2.imread(str(image_path))
+    if image is None:
+        raise ValueError(f"Unreadable review image: {image_path}")
+    source_height, source_width = image.shape[:2]
+    scale = min(width / source_width, height / source_height)
+    resized_width = max(1, round(source_width * scale))
+    resized_height = max(1, round(source_height * scale))
+    resized = cv2.resize(image, (resized_width, resized_height))
+    canvas = np.full((height, width, 3), 32, dtype=np.uint8)
+    offset_x = (width - resized_width) // 2
+    offset_y = (height - resized_height) // 2
+    canvas[
+        offset_y : offset_y + resized_height,
+        offset_x : offset_x + resized_width,
+    ] = resized
+    colors = {
+        CLASS_IDS["hand"]: (0, 0, 255),
+        CLASS_IDS["utensil"]: (255, 0, 255),
+        CLASS_IDS["food_container"]: (0, 220, 0),
+    }
+    reverse_classes = {class_id: name for name, class_id in CLASS_IDS.items()}
+    counts = {name: 0 for name in CLASS_IDS}
+    lines = label_path.read_text(encoding="utf-8").splitlines()
+    for line in lines:
+        class_text, center_x, center_y, box_width, box_height = line.split()
+        class_id = int(class_text)
+        normalized = tuple(float(value) for value in (center_x, center_y, box_width, box_height))
+        x_min = round(offset_x + (normalized[0] - normalized[2] / 2) * resized_width)
+        y_min = round(offset_y + (normalized[1] - normalized[3] / 2) * resized_height)
+        x_max = round(offset_x + (normalized[0] + normalized[2] / 2) * resized_width)
+        y_max = round(offset_y + (normalized[1] + normalized[3] / 2) * resized_height)
+        color = colors[class_id]
+        cv2.rectangle(canvas, (x_min, y_min), (x_max, y_max), color, 2)
+        class_name = reverse_classes[class_id]
+        counts[class_name] += 1
+        cv2.putText(
+            canvas,
+            class_name.upper(),
+            (max(0, x_min), max(18, y_min - 4)),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.45,
+            color,
+            1,
+            cv2.LINE_AA,
+        )
+    title = image_path.stem
+    if not lines:
+        title += "  HARD NEGATIVE"
+    cv2.putText(
+        canvas,
+        title[:42],
+        (6, height - 8),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.42,
+        (0, 255, 255),
+        1,
+        cv2.LINE_AA,
+    )
+    return canvas, counts
+
+
+def write_yolo_review_pages(
+    dataset_root: Path,
+    split: str,
+    output_dir: Path,
+) -> Path:
+    """Render every YOLO annotation into compact pages for manual auditing."""
+    image_dir = dataset_root / "images" / split
+    label_dir = dataset_root / "labels" / split
+    if not image_dir.is_dir() or not label_dir.is_dir():
+        raise FileNotFoundError(f"Missing YOLO split directories for {split}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    image_paths = sorted(
+        path for path in image_dir.iterdir() if path.suffix.lower() in {".jpg", ".jpeg", ".png"}
+    )
+    thumbnails: list[NDArray[np.uint8]] = []
+    counts = {name: 0 for name in CLASS_IDS}
+    hard_negatives = 0
+    for image_path in image_paths:
+        label_path = label_dir / f"{image_path.stem}.txt"
+        if not label_path.is_file():
+            raise FileNotFoundError(f"Missing review label: {label_path}")
+        thumbnail, image_counts = _review_thumbnail(image_path, label_path)
+        thumbnails.append(thumbnail)
+        for class_name, count in image_counts.items():
+            counts[class_name] += count
+        if not label_path.read_text(encoding="utf-8").strip():
+            hard_negatives += 1
+    page_paths: list[str] = []
+    blank = np.zeros((240, 320, 3), dtype=np.uint8)
+    for page_start in range(0, len(thumbnails), 20):
+        page = list(thumbnails[page_start : page_start + 20])
+        while len(page) < 20:
+            page.append(blank)
+        rows = [np.hstack(page[row_start : row_start + 5]) for row_start in range(0, 20, 5)]
+        page_path = output_dir / f"{split}_{page_start // 20 + 1:03d}.jpg"
+        if not cv2.imwrite(str(page_path), np.vstack(rows)):
+            raise RuntimeError(f"Could not write review page: {page_path}")
+        page_paths.append(page_path.name)
+    report = {
+        "schema_version": 1,
+        "dataset": str(dataset_root),
+        "split": split,
+        "images": len(image_paths),
+        "instances_by_class": counts,
+        "hard_negative_images": hard_negatives,
+        "pages": page_paths,
+        "audit_complete": False,
+    }
+    report_path = output_dir / f"{split}_review_report.json"
+    report_path.write_text(
+        json.dumps(report, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return report_path
+
+
+def quarantine_flagged_hard_negatives(
+    dataset_root: Path,
+    audit_report_path: Path,
+    quarantine_dir: Path,
+) -> Path:
+    """Move AI-flagged negative images aside and update split manifests."""
+    audit = json.loads(audit_report_path.read_text(encoding="utf-8"))
+    flagged = [cast("dict[str, Any]", record) for record in audit["records"] if record["labels"]]
+    manifests: dict[str, tuple[Path, dict[str, Any]]] = {}
+    for split in ("train", "validation", "test"):
+        manifest_path = dataset_root / f"open_images_{split}_manifest.json"
+        manifests[split] = (
+            manifest_path,
+            cast(
+                "dict[str, Any]",
+                json.loads(manifest_path.read_text(encoding="utf-8")),
+            ),
+        )
+    removed: list[dict[str, object]] = []
+    for audit_record in flagged:
+        audit_name = str(audit_record["image"])
+        matching_split = next(
+            (
+                split
+                for split in ("train", "validation", "test")
+                if audit_name.startswith(f"{split}_")
+            ),
+            None,
+        )
+        if matching_split is None:
+            raise ValueError(f"Audit image does not identify a split: {audit_name}")
+        original_name = audit_name.removeprefix(f"{matching_split}_")
+        image_id = Path(original_name).stem
+        manifest_path, manifest = manifests[matching_split]
+        matching_records = [
+            cast("dict[str, Any]", record)
+            for record in manifest["images"]
+            if str(record["image_id"]) == image_id
+        ]
+        if len(matching_records) != 1:
+            raise ValueError(f"Expected one {matching_split} manifest record for {image_id}")
+        source_record = matching_records[0]
+        if int(source_record["target_box_count"]) != 0:
+            raise ValueError(f"Refusing to quarantine positive image: {image_id}")
+        source_image = dataset_root / str(source_record["image_path"])
+        source_label = dataset_root / str(source_record["label_path"])
+        destination_image = quarantine_dir / "images" / matching_split / source_image.name
+        destination_label = quarantine_dir / "labels" / matching_split / source_label.name
+        destination_image.parent.mkdir(parents=True, exist_ok=True)
+        destination_label.parent.mkdir(parents=True, exist_ok=True)
+        if source_image.exists():
+            shutil.move(source_image, destination_image)
+        elif not destination_image.exists():
+            raise FileNotFoundError(f"Missing flagged image: {source_image}")
+        if source_label.exists():
+            shutil.move(source_label, destination_label)
+        elif not destination_label.exists():
+            raise FileNotFoundError(f"Missing flagged label: {source_label}")
+        manifest["images"] = [
+            record for record in manifest["images"] if str(record["image_id"]) != image_id
+        ]
+        manifest["hard_negative_audit"] = {
+            "method": str(audit["method"]),
+            "model_id": str(audit["model_id"]),
+            "model_revision": audit["model_revision"],
+            "audit_report": str(audit_report_path),
+            "flagged_images_quarantined": True,
+        }
+        removed.append(
+            {
+                "split": matching_split,
+                "image_id": image_id,
+                "source_record": source_record,
+                "flagged_predictions": audit_record["labels"],
+                "quarantine_image": str(destination_image),
+                "quarantine_label": str(destination_label),
+            }
+        )
+        manifests[matching_split] = (manifest_path, manifest)
+    for manifest_path, manifest in manifests.values():
+        manifest_path.write_text(
+            json.dumps(manifest, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    report = {
+        "schema_version": 1,
+        "audit_report": str(audit_report_path),
+        "quarantined_images": len(removed),
+        "remaining_clean_candidates": int(audit["images"]) - len(removed),
+        "records": removed,
+    }
+    report_path = quarantine_dir / "quarantine_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
+        json.dumps(report, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return report_path
+
+
 def _difference_hash(frame: NDArray[np.uint8]) -> int:
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     resized = cv2.resize(gray, (9, 8), interpolation=cv2.INTER_AREA)
@@ -371,9 +823,7 @@ def sample_video_frames(
     fps = float(capture.get(cv2.CAP_PROP_FPS))
     if frame_count <= 0 or fps <= 0:
         capture.release()
-        raise RuntimeError(
-            f"Video reported invalid metadata: frames={frame_count}, fps={fps}"
-        )
+        raise RuntimeError(f"Video reported invalid metadata: frames={frame_count}, fps={fps}")
     requested_indices = np.linspace(
         0,
         frame_count - 1,
@@ -405,18 +855,14 @@ def sample_video_frames(
                 num=max_frames,
                 dtype=np.int64,
             )
-            selected_candidates = [
-                retained_candidates[int(index)] for index in retained_indices
-            ]
+            selected_candidates = [retained_candidates[int(index)] for index in retained_indices]
         else:
             selected_candidates = retained_candidates
         for frame_index, perceptual_hash in selected_candidates:
             capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
             readable, frame = capture.read()
             if not readable:
-                raise RuntimeError(
-                    f"Could not reread selected frame {frame_index}: {video_path}"
-                )
+                raise RuntimeError(f"Could not reread selected frame {frame_index}: {video_path}")
             typed_frame = cast("NDArray[np.uint8]", frame)
             filename = f"{video_path.stem}_{int(frame_index):06d}.jpg"
             frame_path = output_dir / filename
@@ -462,8 +908,7 @@ def freeze_target_candidate_manifests(
     """Write a portable registry of sampled timestamps and hashes."""
     split_contract = json.loads(split_contract_path.read_text(encoding="utf-8"))
     videos = {
-        str(video["filename"]): cast("dict[str, Any]", video)
-        for video in split_contract["videos"]
+        str(video["filename"]): cast("dict[str, Any]", video) for video in split_contract["videos"]
     }
     frozen: list[dict[str, object]] = []
     found_videos: set[str] = set()
@@ -556,8 +1001,7 @@ def validate_yolo_dataset(dataset_root: Path) -> dict[str, object]:
                 for other_split, other_stems in video_stems_by_split.items():
                     if other_split != split and video_stem in other_stems:
                         errors.append(
-                            f"Source video {video_stem} appears in both "
-                            f"{other_split} and {split}"
+                            f"Source video {video_stem} appears in both {other_split} and {split}"
                         )
                 video_stems_by_split.setdefault(split, set()).add(video_stem)
             label_path = label_dir / f"{image_path.stem}.txt"
@@ -588,19 +1032,18 @@ def validate_yolo_dataset(dataset_root: Path) -> dict[str, object]:
                     errors.append(f"{label_path}:{line_number}: non-positive box size")
                     continue
                 center_x, center_y, width, height = coordinates
+                # CVAT exports six decimal places, which can move an edge by
+                # up to 5e-7 when a box touches the image boundary.
+                serialization_tolerance = 1e-6
                 if (
-                    center_x - width / 2 < 0
-                    or center_x + width / 2 > 1
-                    or center_y - height / 2 < 0
-                    or center_y + height / 2 > 1
+                    center_x - width / 2 < -serialization_tolerance
+                    or center_x + width / 2 > 1 + serialization_tolerance
+                    or center_y - height / 2 < -serialization_tolerance
+                    or center_y + height / 2 > 1 + serialization_tolerance
                 ):
-                    errors.append(
-                        f"{label_path}:{line_number}: box extends outside image"
-                    )
+                    errors.append(f"{label_path}:{line_number}: box extends outside image")
                     continue
-                class_name = next(
-                    name for name, value in CLASS_IDS.items() if value == class_id
-                )
+                class_name = next(name for name, value in CLASS_IDS.items() if value == class_id)
                 class_counts[class_name] += 1
     if errors:
         raise ValueError("Dataset validation failed:\n" + "\n".join(errors[:50]))

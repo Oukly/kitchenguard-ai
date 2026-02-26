@@ -1,0 +1,363 @@
+{
+  "split": "validation",
+  "images": 35,
+  "ground_truth_instances": 54,
+  "predictions": 15,
+  "map50": 0.1419141914191419,
+  "map50_95": 0.1367161716171617,
+  "per_class_at_iou_0_50": {
+    "hand": {
+      "ground_truth": 19,
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 19,
+      "precision": 0.0,
+      "recall": 0.0,
+      "average_precision": 0.0
+    },
+    "utensil": {
+      "ground_truth": 0,
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "average_precision": 0.0
+    },
+    "food_container": {
+      "ground_truth": 35,
+      "predictions": 15,
+      "true_positives": 15,
+      "false_positives": 0,
+      "false_negatives": 20,
+      "precision": 1.0,
+      "recall": 0.42857142857142855,
+      "average_precision": 0.42574257425742573
+    }
+  },
+  "per_iou_threshold": {
+    "0.50": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.55": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.60": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.65": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.70": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.75": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.80": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.85": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.90": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "average_precision": 0.42574257425742573
+      }
+    },
+    "0.95": {
+      "hand": {
+        "ground_truth": 19,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "utensil": {
+        "ground_truth": 0,
+        "predictions": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "average_precision": 0.0
+      },
+      "food_container": {
+        "ground_truth": 35,
+        "predictions": 15,
+        "true_positives": 10,
+        "false_positives": 5,
+        "false_negatives": 25,
+        "precision": 0.6666666666666666,
+        "recall": 0.2857142857142857,
+        "average_precision": 0.2698019801980198
+      }
+    }
+  },
+  "taxonomy_note": "The unmodified COCO baseline has no hand or plate category; unsupported classes therefore have zero recall."
+}

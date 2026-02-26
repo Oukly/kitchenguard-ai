@@ -172,16 +172,25 @@ more than one split.
 
 ## Dataset workflow
 
-Acquire each official Open Images split separately. The full train CSV is large
-and is streamed instead of loaded into memory:
+Acquire each official Open Images split separately. The 2.15 GB train annotation
+CSV and 608 MB attribution CSV should be downloaded with resume support first:
 
 ```text
+mkdir -p data/open_images/cache
+curl -L --retry 5 --continue-at - \
+  --output data/open_images/cache/oidv6-train-annotations-bbox.csv \
+  https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv
+
+curl -L --retry 5 --continue-at - \
+  --output data/open_images/cache/train-images-boxable-with-rotation.csv \
+  https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv
+
 uv run python -m kitchenguard.dataset_cli open-images \
-  --annotations https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv \
-  --metadata https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv \
+  --annotations data/open_images/cache/oidv6-train-annotations-bbox.csv \
+  --metadata data/open_images/cache/train-images-boxable-with-rotation.csv \
   --split train \
-  --per-class-images 300 \
-  --hard-negative-images 150 \
+  --per-class-images 250 \
+  --hard-negative-images 80 \
   --output data/open_images
 ```
 
@@ -207,7 +216,38 @@ human review.
 
 Review the contact sheets for missed objects and wrong boxes instead of drawing
 every box. Imported Open Images positives and hard negatives also need this
-audit. Build separate dataset roots for:
+audit. Generate the public-data review sheets with:
+
+```text
+uv run python -m kitchenguard.dataset_cli review-pages \
+  --dataset data/open_images \
+  --split train \
+  --output data/open_images/review
+```
+
+The initial 120 Open Images hard-negative candidates were also checked with
+Grounding DINO. It flagged 99 images containing a possible target object; those
+files were moved to `data/open_images/quarantine/` instead of deleted. The 21
+remaining negatives were visually checked.
+
+CVAT's YOLO export can be merged with the AI-assisted labels without discarding
+classes that were not reviewed. In the showcase export, `hand` and
+`food_container` are human-reviewed while `utensil` remains an AI proposal:
+
+```text
+uv run python -m kitchenguard.dataset_cli merge-reviewed \
+  --base data/ml_dataset/autolabeled/showcase \
+  --reviewed-zip "data/ml_dataset/annotated show case.zip" \
+  --split test \
+  --output data/ml_dataset/showcase_reviewed
+```
+
+After the public-only experiment, one improvement round added 40 nonduplicate
+frames—10 from each adaptation-training video. The reviewed result contains 180
+target training frames total. No validation, held-out, or showcase frames are
+included in training.
+
+Build separate dataset roots for:
 
 - Open Images only;
 - Open Images plus adaptation-training frames.
@@ -215,8 +255,17 @@ audit. Build separate dataset roots for:
 Do not put 5662, 5665, or 5666 into training. Run:
 
 ```text
+uv run python -m kitchenguard.dataset_cli assemble \
+  --public data/open_images \
+  --output data/ml_dataset/public_only
+
+uv run python -m kitchenguard.dataset_cli assemble \
+  --public data/open_images \
+  --additional-train data/ml_dataset/autolabeled/adaptation_improved \
+  --output data/ml_dataset/adapted_improved
+
 uv run python -m kitchenguard.dataset_cli validate \
-  --dataset data/ml_dataset/merged
+  --dataset data/ml_dataset/adapted_improved
 ```
 
 The manifests begin with `manual_audit_complete: false`. Change that only after
@@ -241,7 +290,7 @@ Train public-data and adapted models with the same seed and settings:
 
 ```text
 uv run python -m kitchenguard.ml_cli train \
-  --data data/ml_dataset/open_images/dataset.yaml \
+  --data data/ml_dataset/public_only/dataset.yaml \
   --model yolo26n.pt \
   --name experiment_1_public \
   --output runs/training
@@ -434,21 +483,43 @@ blind test as `not_recorded`.
 
 ## Current verified state
 
-`artifacts/ml_environment_gate.json` records the completed compatibility smoke
-gate on Apple M3 Pro:
+The selected detector is Experiment 2: Open Images plus 180 frames from the four
+adaptation-training videos. Its threshold is `0.25`.
 
-- Python 3.14 import and inference;
-- one real MPS training epoch;
-- NMS-free opset-17 ONNX export;
-- Python and C++ ONNX inference;
-- exact Python/C++ detection parity on two lossless fixture frames.
+| Evaluation | Public-only hand recall | Adapted hand recall |
+|---|---:|---:|
+| Target validation (5665) | 73.7% | 84.2% |
+| Staged held-out (5662) | 0% | 100% |
+| Showcase (5666) | 11.1% | 44.4% |
 
-That smoke model used a tiny synthetic dataset and is not a trained
-KitchenGuard result. Grounding DINO has generated first-pass labels for all 213
-target frames, and their review sheets have been checked for systematic errors.
-Public-data acquisition and audit, full experiments, tracker annotations, final
-benchmarks, showcase acceptance, and the blind recording remain experiment work
-rather than completed results.
+These are staged case-study measurements from small, correlated recordings.
+The target-validation split contains no utensil instances, so utensil is not
+included in its macro recall. Both trained experiments produced one false
+positive on that split. The adapted checkpoint was selected because its
+represented-class macro recall was 90.7%, compared with 86.8% for public-only.
+
+PyTorch and ONNX parity passed on 179 public-validation images and all 407
+frames of the target-validation video. On the latter, the maximum score
+difference was `0.00001681` and the minimum box IoU was `1.0`. Python and C++
+ONNX inference also matched exactly on a fixed lossless frame. Compressed MOV
+decoding is kept outside that C++ parity claim because the Python wheel and
+native OpenCV build can decode the same compressed frame slightly differently.
+
+The 500-frame, 30-warm-up, five-run Apple M3 Pro measurements were:
+
+| Runtime | FPS | End-to-end p50 | End-to-end p95 | Peak RSS |
+|---|---:|---:|---:|---:|
+| PyTorch CPU | 15.72 | 63.41 ms | 66.93 ms | 398.0 MB |
+| PyTorch MPS | 66.18 | 14.91 ms | 16.33 ms | 564.1 MB |
+| Python ONNX Runtime CPU | 48.74 | 20.02 ms | 24.20 ms | 649.7 MB |
+| C++ ONNX Runtime CPU | 46.02 | 21.01 ms | 25.38 ms | 182.8 MB |
+
+C++ did not produce a speedup over Python ONNX on this machine, but used much
+less resident memory. Raw metrics, parity reports, hashes, and the selection
+decision are under `artifacts/experiments/`.
+
+The new blind recording remains intentionally incomplete. It must be captured
+after this freeze and run once without retraining or threshold changes.
 
 ## Claim boundary
 

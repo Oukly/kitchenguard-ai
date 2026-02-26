@@ -78,12 +78,14 @@ PyTorch and ONNX inference, ByteTrack, tracking metrics, parity checks, and a
 small C++ ONNX runner.
 
 Python 3.14, MPS training, ONNX export, Python inference, C++ inference, and
-Python/C++ parity have passed a real smoke gate. The final detector experiments
-have not been run yet. Grounding DINO has generated the first-pass boxes for all
-213 target frames, and their contact sheets have been checked for obvious
-errors. The public-image set still needs to be acquired and reviewed. The blind
-video is intentionally recorded only after the dataset, model, threshold,
-tracker, and ONNX file are frozen.
+Python/C++ parity have passed. The selected detector was trained on 1,125 Open
+Images examples plus 180 frames from the training videos. On target validation,
+hand recall improved from 73.7% with public data alone to 84.2% after
+adaptation. The frozen model and threshold are in `models/kitchenguard_yolo26n.json`;
+the large model files stay outside Git.
+
+The only intentionally unfinished evaluation is the new blind video. It must be
+recorded after this model freeze so it remains genuinely unseen.
 
 The code map and exact experiment commands are in
 [`docs/architecture.md`](docs/architecture.md).
@@ -100,7 +102,7 @@ cmake --build cpp/build
 ctest --test-dir cpp/build --output-on-failure
 ```
 
-The current Python suite has 92 tests. The repository is licensed under
+The current Python suite has 98 tests. The repository is licensed under
 AGPL-3.0-only.
 
 ## Limits

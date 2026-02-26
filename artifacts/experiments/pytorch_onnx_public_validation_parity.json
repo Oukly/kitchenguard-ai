@@ -1,0 +1,9 @@
+{
+  "frames": 179,
+  "matched_detections": 253,
+  "minimum_box_iou": 0.9982486865148862,
+  "maximum_score_difference": 8.110000000005613e-06,
+  "required_minimum_box_iou": 0.99,
+  "allowed_maximum_score_difference": 0.0001,
+  "passed": true
+}
