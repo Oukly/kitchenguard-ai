@@ -51,8 +51,7 @@ Contact runs also create evidence clips.
 ## Project status
 
 The contact demo, trained YOLO detector, tracking, ONNX export, Python/C++
-inference, parity checks, and benchmarks are working. The remaining evaluation
-step is a newly recorded blind test video.
+inference, parity checks, and benchmarks are working. 
 
 Run the checks with:
 
