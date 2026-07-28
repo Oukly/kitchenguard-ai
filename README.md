@@ -1,13 +1,13 @@
 # KitchenGuard AI
 
 KitchenGuard reviews recorded kitchen video for possible hand contact with a
-configured food area.
+detected food-container region.
 
-The contact pipeline uses MediaPipe hand landmarks and checks a padded hand
-outline against a fixed polygon. If the overlap lasts long enough, it creates a
-review event and evidence clip. A separate YOLO model detects and tracks hands,
-utensils, and food containers for the video overlay. Those detections do not
-control the contact events.
+The contact pipeline uses MediaPipe hand landmarks to make a padded hand proxy
+and the trained YOLO detector to make tracked food-container regions. Persistent
+2D overlap creates a review event and evidence clip. Learned hand and utensil
+detections remain explanatory overlays; tracked `food_container` boxes define
+the monitored regions.
 
 ## Setup
 
@@ -29,6 +29,8 @@ uv run python -m kitchenguard.contact_cli \
   --input /path/to/video.mov \
   --config configs/contact_demo.json \
   --model models/hand_landmarker.task \
+  --object-model models/kitchenguard_yolo26n.onnx \
+  --object-manifest models/kitchenguard_yolo26n.json \
   --output runs/contact_demo
 ```
 
@@ -63,6 +65,7 @@ uv run pyright
 More details and experiment results are in
 [`docs/architecture.md`](docs/architecture.md).
 
-KitchenGuard only measures 2D overlap in fixed-camera video. It does not prove
-physical contact or contamination and does not make safety or compliance
-decisions.
+KitchenGuard only measures 2D overlap with a detected rectangular
+food-container region. That box is not food segmentation, and the event does
+not prove physical contact or contamination or make a safety/compliance
+decision.

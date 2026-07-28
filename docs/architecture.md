@@ -12,14 +12,14 @@ automatic compliance decision.
 There are three pipelines:
 
 1. An HSV demo that tracks a staged object between configured zones.
-2. A MediaPipe pipeline that measures possible 2D hand overlap with one
-   configured food region.
-3. A learned detector for `hand`, `utensil`, and `food_container`, followed by
-   temporary object tracking.
+2. A contact pipeline that combines a MediaPipe hand proxy with dynamically
+   tracked learned `food_container` regions.
+3. A standalone learned detector pipeline for `hand`, `utensil`, and
+   `food_container`, followed by temporary object tracking.
 
-The third pipeline does not control the second one. Learned detections are
-overlay-only when added to a contact run. This keeps existing contact events
-stable while the learned model is trained and evaluated independently.
+In a contact run, tracked `food_container` boxes define the monitored regions
+and therefore affect events. Learned `hand` and `utensil` detections remain
+explanatory overlays; MediaPipe landmarks remain the source of hand geometry.
 
 ## Code map
 
@@ -28,7 +28,8 @@ src/kitchenguard/
 ├── cli.py                       HSV zone command
 ├── pipeline.py                  HSV video loop
 ├── contact_cli.py               MediaPipe contact command
-├── contact_pipeline.py          contact video loop and optional object overlay
+├── contact_pipeline.py          fused hand/container contact video loop
+├── food_container_region.py     dynamic region deduplication and continuity
 ├── hand_landmarker.py           MediaPipe adapter and model validation
 ├── hand_geometry.py             landmarks, hand proxy, overlap, fingertips
 ├── contact_engine.py            contact timing and uncertainty state machine
@@ -78,22 +79,30 @@ BGR frame
   → 21 normalized landmarks
   → clipped pixel landmarks
   → padded convex-hull hand mask
-  → temporary centroid track
-  → food-region overlap and fingertip membership
-  → ContactEventEngine
+  → temporary hand centroid track
+  + YOLO food-container detections
+  → class-aware object tracking
+  → duplicate suppression, stabilization, and region continuity
+  → hand/container overlap and fingertip membership per track pair
+  → pairwise ContactEventEngine
   → annotations, JSON event, and evidence clip
 ```
 
 The hand mask, not its display contour, is the source of truth for overlap:
 
 ```text
-area(hand proxy AND food region) / area(hand proxy)
+area(hand proxy AND detected container box) / area(hand proxy)
 ```
 
-The state machine starts a candidate only with reliable continuity. Persistent
-overlap emits `review`; visibility loss, ambiguous association, track loss, or
-video end during a candidate emits `unclear`. An emitted temporary track is
-consumed so it cannot create duplicate events.
+Container boxes must be continuously visible for 0.25 seconds before they are
+eligible. Same-frame duplicates at IoU 0.90 or greater collapse into one
+region. A missing established region retains its last box for at most 0.75
+seconds, but contact timing is suspended until it is detected again.
+
+The state machine owns one candidate per hand/container pair. Persistent
+confirmed overlap emits `review`; hand or region ambiguity, expired continuity,
+or video end during a candidate emits `unclear`. An emitted pair is consumed so
+it cannot create duplicate events.
 
 The MediaPipe task binary is checked against
 `models/hand_landmarker.json` before a run starts.
@@ -439,9 +448,9 @@ This runs PyTorch CPU, PyTorch MPS, and Python ONNX Runtime CPU. Combine it with
 the C++ timing JSON; do not claim a speedup or real-time rate until the frozen
 model has been measured.
 
-## Showcase overlay
+## Detector-driven showcase
 
-Add learned labels to a contact run:
+Run the fused contact path:
 
 ```text
 uv run python -m kitchenguard.contact_cli \
@@ -450,16 +459,17 @@ uv run python -m kitchenguard.contact_cli \
   --model models/hand_landmarker.task \
   --output runs/contact_showcase_learned \
   --object-model models/kitchenguard_yolo26n.onnx \
-  --object-manifest models/kitchenguard_yolo26n.json \
-  --show-object-tracks
+  --object-manifest models/kitchenguard_yolo26n.json
 ```
 
 The named acceptance check is: label the hand, fork, and plate/bowl; do not give
-the perfume bottle a KitchenGuard class; keep the existing direct-hand review
-event; and produce no contact event from fork or perfume motion.
+the perfume bottle a KitchenGuard class; derive the monitored region from the
+plate/bowl track; emit one hand/container review event; and produce no contact
+event from fork or perfume motion.
 
-The test suite verifies that enabling the overlay leaves contact-event JSON
-unchanged.
+The resulting event means that a hand proxy persistently overlapped a detected
+rectangular food-container region in 2D. The box is not a food segmentation and
+the event is not proof of physical contact.
 
 ## Freeze and blind video
 

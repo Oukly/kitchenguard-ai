@@ -1,4 +1,4 @@
-"""Complete recorded-video pipeline for possible hand-food-region contact review."""
+"""Recorded-video pipeline for possible hand-container-region contact review."""
 
 from __future__ import annotations
 
@@ -25,12 +25,16 @@ from kitchenguard.contact_engine import (
     HandObservation,
 )
 from kitchenguard.detector import Detector
+from kitchenguard.food_container_region import (
+    FoodContainerRegion,
+    FoodContainerRegionManager,
+)
 from kitchenguard.hand_geometry import (
     FINGERTIP_INDICES,
     HandProxy,
     build_hand_proxy,
     fingertips_inside_polygon,
-    hand_food_overlap_ratio,
+    hand_region_overlap_ratio,
     normalized_landmarks_to_pixels,
     polygon_mask,
 )
@@ -47,7 +51,7 @@ from kitchenguard.run_output import RunPaths, prepare_output
 from kitchenguard.tracker import CentroidTracker
 from kitchenguard.types import Detection
 
-DISPLAY_REVIEW_BANNER = "POSSIBLE DIRECT HAND–FOOD REGION CONTACT — REVIEW"
+DISPLAY_REVIEW_BANNER = "POSSIBLE HAND–FOOD CONTAINER REGION CONTACT — REVIEW"
 _EVENT_FONT_CANDIDATES = (
     Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
     Path("/System/Library/Fonts/Helvetica.ttc"),
@@ -59,9 +63,9 @@ _EVENT_FONT_CANDIDATES = (
 @dataclass(frozen=True, slots=True)
 class RenderedHand:
     observation: HandObservation
-    measurement: ContactMeasurement
+    measurements: tuple[ContactMeasurement, ...]
     proxy: HandProxy
-    state: str
+    states: tuple[tuple[int, str], ...]
     handedness: str | None
 
 
@@ -81,7 +85,7 @@ class ContactPipelineRunResult:
     clip_results: tuple[EvidenceClipResult, ...]
     config: ContactConfig
     model_metadata: ModelAssetMetadata | None
-    learned_overlay_model: dict[str, object] | None
+    detector_model_metadata: dict[str, object]
 
     def to_summary_dict(self) -> dict[str, object]:
         model: dict[str, object]
@@ -93,7 +97,7 @@ class ContactPipelineRunResult:
                 "path": str(self.model_path),
             }
         return {
-            "event_type": "possible_direct_hand_food_contact",
+            "event_type": "possible_direct_hand_food_container_contact",
             "input_video": str(self.input_path),
             "contact_config": str(self.config_path),
             "frames_processed": self.frames_processed,
@@ -107,10 +111,11 @@ class ContactPipelineRunResult:
             "clips_written": len(self.clip_results),
             "complete_clips": sum(result.complete for result in self.clip_results),
             "model": model,
-            "learned_overlay": {
-                "enabled": self.learned_overlay_model is not None,
-                "model": self.learned_overlay_model,
-                "affects_contact_events": False,
+            "contact_detector": {
+                "required": True,
+                "model": self.detector_model_metadata,
+                "affects_contact_events": True,
+                "region_source": "learned_food_container_box",
             },
             "packages": {
                 "mediapipe": mp.__version__,
@@ -124,9 +129,10 @@ class ContactPipelineRunResult:
                 "run_summary": str(self.paths.run_summary),
             },
             "claim_boundary": (
-                "A temporary hand proxy persistently overlapped a configured food "
-                "region in 2D and should be reviewed; this is not proof of physical "
-                "contact, food detection, contamination, wrongdoing, or noncompliance."
+                "A temporary hand proxy persistently overlapped a detected rectangular "
+                "food-container region in 2D and should be reviewed; the box is not "
+                "food segmentation or proof of physical contact, contamination, "
+                "wrongdoing, or noncompliance."
             ),
         }
 
@@ -147,36 +153,63 @@ def _write_events(
     return review, unclear
 
 
-def _overlay_model_metadata(detector: Detector | None) -> dict[str, object] | None:
-    if detector is None:
-        return None
+def _detector_model_metadata(detector: Detector) -> dict[str, object]:
     manifest = getattr(detector, "manifest", None)
     if isinstance(manifest, ModelManifest):
         return manifest.to_dict()
     return {"adapter": "injected_test_double"}
 
 
-def _draw_food_region(
+def _draw_food_container_regions(
     frame: NDArray[np.uint8],
-    config: ContactConfig,
+    regions: tuple[FoodContainerRegion, ...],
 ) -> NDArray[np.uint8]:
     annotated = frame.copy()
     fill = frame.copy()
-    contour = np.asarray(config.food_region.polygon, dtype=np.int32)
-    cv2.fillPoly(fill, [contour], (0, 120, 255))
+    for region in regions:
+        contour = np.asarray(region.polygon, dtype=np.int32)
+        color = (0, 90, 220) if region.status == "temporarily_missing" else (0, 120, 255)
+        cv2.fillPoly(fill, [contour], color)
     cv2.addWeighted(fill, 0.16, annotated, 0.84, 0.0, annotated)
-    cv2.polylines(annotated, [contour], True, (0, 165, 255), 2)
-    x, y = config.food_region.polygon[0]
-    cv2.putText(
-        annotated,
-        f"CONFIGURED FOOD REGION: {config.food_region.name}",
-        (x + 5, max(y - 8, 18)),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.5,
-        (0, 165, 255),
-        2,
-        cv2.LINE_AA,
-    )
+    for region in regions:
+        contour = np.asarray(region.polygon, dtype=np.int32)
+        color = (0, 90, 220) if region.status == "temporarily_missing" else (0, 165, 255)
+        thickness = 1 if region.status == "temporarily_missing" else 2
+        cv2.polylines(annotated, [contour], True, color, thickness)
+        state = (
+            "TEMPORARILY MISSING"
+            if region.status == "temporarily_missing"
+            else "AMBIGUOUS"
+            if region.status == "ambiguous"
+            else "ACTIVE"
+            if region.stable
+            else "STABILIZING"
+        )
+        label = f"{state} CONTACT REGION: track {region.temporary_track_id}"
+        origin = (region.box.x_min + 5, region.box.y_min + 20)
+        (text_width, text_height), baseline = cv2.getTextSize(
+            label,
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.5,
+            2,
+        )
+        cv2.rectangle(
+            annotated,
+            (origin[0] - 3, origin[1] - text_height - 4),
+            (origin[0] + text_width + 3, origin[1] + baseline + 3),
+            (20, 20, 20),
+            thickness=-1,
+        )
+        cv2.putText(
+            annotated,
+            label,
+            origin,
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.5,
+            color,
+            2,
+            cv2.LINE_AA,
+        )
     return annotated
 
 
@@ -198,14 +231,28 @@ def _draw_hands(
             radius = 4 if index in FINGERTIP_INDICES else 2
             cv2.circle(annotated, point, radius, point_color, thickness=-1)
         box = hand.proxy.box
+        state_labels = {
+            "REVIEW_EMITTED": "REVIEW",
+            "UNCLEAR_EMITTED": "UNCLEAR",
+        }
+        states = dict(hand.states)
+        pair_parts = []
+        for measurement in hand.measurements:
+            state = states[measurement.temporary_food_container_track_id]
+            pair_parts.append(
+                f"c{measurement.temporary_food_container_track_id}:"
+                f"{state_labels.get(state, state)} "
+                f"ov={measurement.hand_container_overlap_ratio:.3f} "
+                f"tips={len(measurement.fingertips_inside)}"
+            )
         label = (
-            f"hand_proxy track {hand.observation.temporary_track_id} | "
-            f"{hand.observation.continuity} | {hand.state} | "
-            f"overlap={hand.measurement.hand_food_overlap_ratio:.3f} | "
-            f"tips={len(hand.measurement.fingertips_inside)}"
+            f"hand_proxy {hand.observation.temporary_track_id} | "
+            f"{hand.observation.continuity}"
         )
+        if pair_parts:
+            label += " | " + " | ".join(pair_parts)
         if hand.handedness:
-            label += f" | handedness={hand.handedness} (diagnostic)"
+            label += f" | {hand.handedness} (diagnostic)"
         cv2.putText(
             annotated,
             label,
@@ -243,7 +290,7 @@ def _draw_event_banner(
         text = (
             DISPLAY_REVIEW_BANNER
             if event.status == "review"
-            else "POSSIBLE DIRECT HAND–FOOD REGION CONTACT — UNCLEAR"
+            else "POSSIBLE HAND–FOOD CONTAINER REGION CONTACT — UNCLEAR"
         )
         color = (255, 165, 0) if event.status == "review" else (255, 0, 0)
         y = 30 + row * 28
@@ -269,6 +316,10 @@ def run_contact_pipeline(
     """Run the full recorded-video contact path and write its output bundle."""
     started_at = time.perf_counter()
     config = load_contact_config(config_path)
+    if object_detector is None:
+        raise ValueError(
+            "object_detector is required for detector-driven food-container regions"
+        )
     model_metadata: ModelAssetMetadata | None = None
     owns_landmarker = landmarker is None
     if landmarker is None:
@@ -339,7 +390,6 @@ def run_contact_pipeline(
         ambiguity_margin_px=config.tracker.ambiguity_margin_px,
     )
     engine = ContactEventEngine(
-        food_region=config.food_region.name,
         minimum_overlap_ratio=config.minimum_overlap_ratio,
         minimum_contact_duration_s=config.minimum_contact_duration_s,
     )
@@ -347,13 +397,17 @@ def run_contact_pipeline(
         object_tracker
         if object_tracker is not None
         else ClassAwareByteTracker()
-        if object_detector is not None
-        else None
     )
-    food_mask = polygon_mask(
-        config.food_region.polygon,
-        frame_width=width,
-        frame_height=height,
+    region_manager = FoodContainerRegionManager(
+        duplicate_iou_threshold=(
+            config.food_container_region.duplicate_iou_threshold
+        ),
+        minimum_presence_duration_s=(
+            config.food_container_region.minimum_presence_duration_s
+        ),
+        max_missing_duration_s=(
+            config.food_container_region.max_missing_duration_s
+        ),
     )
     clip_writer = EvidenceClipWriter(
         output_dir=paths.clips_dir,
@@ -388,17 +442,16 @@ def run_contact_pipeline(
                     cv2.cvtColor(typed_frame, cv2.COLOR_BGR2RGB),
                 )
                 detected_hands = active_landmarker.detect(rgb_frame, timestamp_ms)
-                object_detections: list[Detection] = []
-                object_tracks = ()
-                if object_detector is not None:
-                    if active_object_tracker is None:
-                        raise RuntimeError("Object tracker was not initialized")
-                    object_detections = object_detector.detect(typed_frame)
-                    object_update = active_object_tracker.update(
-                        object_detections,
-                        frame_shape=(height, width),
-                    )
-                    object_tracks = object_update.tracked_detections
+                object_detections = object_detector.detect(typed_frame)
+                object_update = active_object_tracker.update(
+                    object_detections,
+                    frame_shape=(height, width),
+                )
+                object_tracks = object_update.tracked_detections
+                region_update = region_manager.update(
+                    object_tracks,
+                    timestamp_s=timestamp_s,
+                )
                 proxies: list[HandProxy] = []
                 for hand in detected_hands:
                     landmarks_px = normalized_landmarks_to_pixels(
@@ -418,9 +471,20 @@ def run_contact_pipeline(
                     [Detection(proxy.box, label="hand_proxy") for proxy in proxies]
                 )
                 frame_events: list[ContactEventRecord] = []
+                for region_id in region_update.lost_region_ids:
+                    frame_events.extend(
+                        engine.mark_container_unclear(
+                            region_id,
+                            timestamp_s,
+                            reason=(
+                                "food-container region was not reacquired within "
+                                "the configured grace period"
+                            ),
+                        )
+                    )
                 for track_id in tracker_update.ambiguous_track_ids:
                     frame_events.extend(
-                        engine.mark_track_unclear(
+                        engine.mark_hand_unclear(
                             track_id,
                             timestamp_s,
                             reason=(
@@ -430,7 +494,16 @@ def run_contact_pipeline(
                         )
                     )
                 for track_id in tracker_update.lost_track_ids:
-                    frame_events.extend(engine.mark_track_lost(track_id, timestamp_s))
+                    frame_events.extend(
+                        engine.mark_hand_unclear(
+                            track_id,
+                            timestamp_s,
+                            reason=(
+                                "temporary hand-track continuity was lost during "
+                                "possible overlap"
+                            ),
+                        )
+                    )
 
                 rendered_hands: list[RenderedHand] = []
                 visible_track_ids: set[int] = set()
@@ -449,49 +522,75 @@ def run_contact_pipeline(
                         proxy_polygon=proxy.proxy_polygon,
                         continuity=continuity,
                     )
-                    measurement = ContactMeasurement(
-                        temporary_track_id=tracked.track_id,
-                        timestamp_s=timestamp_s,
-                        hand_food_overlap_ratio=hand_food_overlap_ratio(
-                            proxy.mask, food_mask
-                        ),
-                        fingertips_inside=fingertips_inside_polygon(
-                            proxy.landmarks_px, config.food_region.polygon
-                        ),
-                        hand_visible=True,
-                        continuity=continuity,
-                    )
-                    frame_events.extend(engine.observe(measurement))
+                    measurements: list[ContactMeasurement] = []
+                    states: list[tuple[int, str]] = []
+                    for region in region_update.regions:
+                        if not region.stable:
+                            continue
+                        region_mask = polygon_mask(
+                            region.polygon,
+                            frame_width=width,
+                            frame_height=height,
+                        )
+                        measurement = ContactMeasurement(
+                            temporary_hand_track_id=tracked.track_id,
+                            temporary_food_container_track_id=(
+                                region.temporary_track_id
+                            ),
+                            timestamp_s=timestamp_s,
+                            hand_container_overlap_ratio=hand_region_overlap_ratio(
+                                proxy.mask, region_mask
+                            ),
+                            fingertips_inside=fingertips_inside_polygon(
+                                proxy.landmarks_px, region.polygon
+                            ),
+                            hand_visible=True,
+                            hand_continuity=continuity,
+                            container_region_status=region.status,
+                        )
+                        frame_events.extend(engine.observe(measurement))
+                        measurements.append(measurement)
+                        states.append(
+                            (
+                                region.temporary_track_id,
+                                engine.state_for(
+                                    tracked.track_id,
+                                    region.temporary_track_id,
+                                ),
+                            )
+                        )
                     visible_track_ids.add(tracked.track_id)
                     rendered_hands.append(
                         RenderedHand(
                             observation=observation,
-                            measurement=measurement,
+                            measurements=tuple(measurements),
                             proxy=proxy,
-                            state=engine.state_for(tracked.track_id),
+                            states=tuple(states),
                             handedness=detected.handedness,
                         )
                     )
 
                 handled_missing = set(tracker_update.ambiguous_track_ids)
                 handled_missing.update(tracker_update.lost_track_ids)
-                for track_id in engine.pending_track_ids:
+                for track_id in engine.pending_hand_track_ids:
                     if track_id not in visible_track_ids and track_id not in handled_missing:
                         frame_events.extend(
-                            engine.mark_track_unclear(
+                            engine.mark_hand_unclear(
                                 track_id,
                                 timestamp_s,
                                 reason="hand visibility was lost during possible overlap",
                             )
                         )
 
-                annotated_base = _draw_food_region(typed_frame, config)
-                if object_detector is not None:
-                    annotated_base = draw_learned_objects(
-                        annotated_base,
-                        object_detections,
-                        object_tracks,
-                    )
+                annotated_base = draw_learned_objects(
+                    typed_frame,
+                    object_detections,
+                    object_tracks,
+                )
+                annotated_base = _draw_food_container_regions(
+                    annotated_base,
+                    region_update.regions,
+                )
                 annotated = _draw_event_banner(
                     _draw_hands(annotated_base, rendered_hands),
                     frame_events,
@@ -509,10 +608,10 @@ def run_contact_pipeline(
                 final_frame_index = frames_processed - 1
                 final_timestamp_s = final_frame_index / fps
                 end_events: list[ContactEventRecord] = []
-                for track_id in engine.pending_track_ids:
+                for pair in engine.pending_pairs:
                     end_events.extend(
-                        engine.mark_track_unclear(
-                            track_id,
+                        engine.mark_pair_unclear(
+                            pair,
                             final_timestamp_s,
                             reason="video ended during possible overlap",
                         )
@@ -544,7 +643,7 @@ def run_contact_pipeline(
         clip_results=clip_writer.completed_clips,
         config=config,
         model_metadata=model_metadata,
-        learned_overlay_model=_overlay_model_metadata(object_detector),
+        detector_model_metadata=_detector_model_metadata(object_detector),
     )
     paths.run_summary.write_text(
         json.dumps(result.to_summary_dict(), indent=2) + "\n",

@@ -1,4 +1,4 @@
-"""Pixel geometry for sparse hand landmarks and configured food regions."""
+"""Pixel geometry for sparse hand landmarks and monitored container regions."""
 
 from __future__ import annotations
 
@@ -106,16 +106,16 @@ def build_hand_proxy(
     )
 
 
-def hand_food_overlap_ratio(
+def hand_region_overlap_ratio(
     hand_proxy_mask: NDArray[np.uint8],
-    food_region_mask: NDArray[np.uint8],
+    monitored_region_mask: NDArray[np.uint8],
 ) -> float:
-    if hand_proxy_mask.shape != food_region_mask.shape:
-        raise ValueError("Hand and food masks must have the same shape")
+    if hand_proxy_mask.shape != monitored_region_mask.shape:
+        raise ValueError("Hand and monitored-region masks must have the same shape")
     hand_area = int(cv2.countNonZero(hand_proxy_mask))
     if hand_area == 0:
         raise ValueError("Hand proxy mask must have positive area")
-    intersection = cv2.bitwise_and(hand_proxy_mask, food_region_mask)
+    intersection = cv2.bitwise_and(hand_proxy_mask, monitored_region_mask)
     return cv2.countNonZero(intersection) / hand_area
 
 

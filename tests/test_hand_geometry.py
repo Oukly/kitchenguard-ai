@@ -7,7 +7,7 @@ import pytest
 from kitchenguard.hand_geometry import (
     build_hand_proxy,
     fingertips_inside_polygon,
-    hand_food_overlap_ratio,
+    hand_region_overlap_ratio,
     normalized_landmarks_to_pixels,
     polygon_mask,
 )
@@ -86,7 +86,7 @@ def test_overlap_ratio_uses_hand_area_as_denominator() -> None:
     hand[2:6, 2:6] = 255
     food[2:6, 2:4] = 255
 
-    assert hand_food_overlap_ratio(hand, food) == 0.5
+    assert hand_region_overlap_ratio(hand, food) == 0.5
 
 
 def test_fingertips_on_boundary_count_as_inside() -> None:
